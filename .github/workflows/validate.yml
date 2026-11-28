@@ -131,7 +131,7 @@ jobs:
       # it the guard cannot find its subject and fails — it never skips.
       - name: Interop check against the main repo
         env:
-          ACOWORK_HUB_DIR: ${{ github.workspace }}/agents
+          ACOWORK_HUB_DIR: ${{ github.workspace }}/bots
         run: |
           command -v cargo >/dev/null || { echo "cargo not found on this runner" >&2; exit 1; }
           cp tools/interop-test/main_repo_interop.rs ../main-repo/core/acowork-core/tests/hub_interop.rs

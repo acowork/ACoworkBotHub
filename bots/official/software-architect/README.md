@@ -39,9 +39,9 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.software-architect`
-- **Version**: `1.1.6`
+- **Version**: `1.1.9`
 - **Author**: ACowork Team
-- **Source**: [`agents/software-architect-agent`](https://github.com/acowork/ACowork/tree/master/agents/software-architect-agent) in the ACowork main repo
+- **Source**: [`bots/software-architect-bot`](https://github.com/acowork/ACowork/tree/master/bots/software-architect-bot) in the ACowork main repo
 - **License**: Apache-2.0
 
 This package is a verbatim copy of the main repo's agent source,

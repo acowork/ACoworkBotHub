@@ -8,7 +8,7 @@
   "repository": "https://github.com/acowork/ACowork",
   "mirror": {
     "source_repo": "acowork/ACowork",
-    "source_path": "agents/android-node-agent",
-    "source_commit": "a0c048bcf79f0726883e956b90014887f0f05bb7"
+    "source_path": "bots/android-node-bot",
+    "source_commit": "a29ae806236b4606c588d8a764c792c8ecb4f3cf"
   }
 }

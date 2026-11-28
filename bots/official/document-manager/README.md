@@ -42,9 +42,9 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.document-manager`
-- **Version**: `1.1.6`
+- **Version**: `1.1.9`
 - **Author**: ACowork Team
-- **Source**: [`agents/document-manager-agent`](https://github.com/acowork/ACowork/tree/master/agents/document-manager-agent) in the ACowork main repo
+- **Source**: [`bots/document-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/document-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0
 
 This package is a verbatim copy of the main repo's agent source,
