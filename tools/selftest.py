@@ -36,7 +36,7 @@ import pack as pack_module  # noqa: E402
 from pack import pack_agent  # noqa: E402
 from validate import Report, load_json, validate_agent_dir  # noqa: E402
 
-AGENT_DIR = ROOT / "agents" / "nicholas" / "research-agent"
+AGENT_DIR = ROOT / "bots" / "nicholas" / "research-agent"
 
 
 def find_verify_binary(explicit: str | None) -> Path | None:
