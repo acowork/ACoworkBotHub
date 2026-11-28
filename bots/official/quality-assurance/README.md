@@ -42,9 +42,9 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.quality-assurance`
-- **Version**: `1.1.6`
+- **Version**: `1.1.9`
 - **Author**: ACowork Team
-- **Source**: [`agents/quality-assurance-agent`](https://github.com/acowork/ACowork/tree/master/agents/quality-assurance-agent) in the ACowork main repo
+- **Source**: [`bots/quality-assurance-bot`](https://github.com/acowork/ACowork/tree/master/bots/quality-assurance-bot) in the ACowork main repo
 - **License**: Apache-2.0
 
 This package is a verbatim copy of the main repo's agent source,
