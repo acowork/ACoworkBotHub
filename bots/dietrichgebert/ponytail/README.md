@@ -38,7 +38,7 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `github.ponytail`
-- **Version**: `1.0.3`
+- **Version**: `1.0.4`
 - **Author**: DietrichGebert
 - **Source**: [`bots/ponytail-bot`](https://github.com/acowork/ACowork/tree/master/bots/ponytail-bot) in the ACowork main repo
 - **License**: MIT

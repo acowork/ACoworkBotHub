@@ -6,6 +6,7 @@
   "agents": [
     "com.acowork.android-node",
     "com.acowork.document-manager",
+    "com.acowork.frontend-engineer",
     "com.acowork.product-manager",
     "com.acowork.project-manager",
     "com.acowork.quality-assurance",

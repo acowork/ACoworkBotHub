@@ -42,7 +42,7 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.project-manager`
-- **Version**: `1.2.7`
+- **Version**: `1.2.8`
 - **Author**: ACowork Team
 - **Source**: [`bots/project-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/project-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0
