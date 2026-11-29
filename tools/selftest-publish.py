@@ -671,6 +671,70 @@ def main() -> int:
           "the same commit means the site is not deployed again", body[-300:])
     deployed.unlink(missing_ok=True)
 
+    # ---- 14. the "has upstream moved?" report never blocks ------------
+    # `sync-official.py --check --report-only` asks a question that by nature
+    # fires on every commit upstream makes: "is master ahead of what we
+    # publish?". It must report and exit 0, always.
+    #
+    # It used to hard-fail on one input: a whitelisted package that the
+    # compared ref does not carry. That is not a mirror problem, it is the
+    # answer to the question being asked ("upstream does not have this yet"),
+    # and failing on it blocked the very PR that was bringing the hub up to
+    # date - the PR that whitelisted the package in the first place.
+    #
+    # The fixture is a real git repo, because the tool reads the main repo
+    # through `git archive` and a ref that does not exist must stay an error
+    # (that is a broken checkout, not "upstream moved").
+    print("\n14) the 'has upstream moved?' report never blocks")
+    fake_main = root / ".selftest" / "fake-main-repo"
+    fake_main.mkdir(parents=True, exist_ok=True)
+
+    def git_in(repo: Path, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(repo), *args],
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace")
+
+    git_in(fake_main, "init", "-q", "-b", "master")
+    git_in(fake_main, "config", "user.email", "selftest@example.invalid")
+    git_in(fake_main, "config", "user.name", "selftest")
+    # A main repo whose bots/ tree holds NONE of the whitelisted packages -
+    # the "upstream is behind" shape, and the case that used to be fatal.
+    (fake_main / "bots").mkdir(exist_ok=True)
+    (fake_main / "README.md").write_text("empty upstream\n", encoding="utf-8")
+    git_in(fake_main, "add", "-A")
+    git_in(fake_main, "commit", "-q", "-m", "upstream with no bots")
+    empty_sha = git_in(fake_main, "rev-parse", "HEAD").stdout.strip()
+
+    r = run_tool(root, "sync-official.py", "--main-repo", str(fake_main),
+                 "--main-ref", empty_sha, "--check", "--report-only")
+    body = r.stdout + r.stderr
+    check(r.returncode == 0,
+          "report-only exits 0 even when the compared ref has none of the "
+          "packages", body[-400:])
+    check("::warning" in body,
+          "report-only reports the lag as a warning, not an error", body[-400:])
+
+    # The strict mode is the hand-edit alarm. It MUST still fail when the
+    # mirror does not match - weakening it to fix the report-only bug would
+    # remove the alarm that catches a hand-edited mirror.
+    r = run_tool(root, "sync-official.py", "--main-repo", str(fake_main),
+                 "--main-ref", empty_sha, "--check")
+    body = r.stdout + r.stderr
+    check(r.returncode != 0,
+          "the strict --check still fails when the mirror does not match",
+          body[-400:])
+
+    # A ref that does not exist is an environment error, not "upstream moved" -
+    # it must stay an error in BOTH modes, or a broken clone would look like a
+    # clean bill of health.
+    for mode in (["--check", "--report-only"], ["--check"]):
+        r = run_tool(root, "sync-official.py", "--main-repo", str(fake_main),
+                     "--main-ref", "no-such-ref", *mode)
+        body = r.stdout + r.stderr
+        check(r.returncode != 0,
+              f"a ref that does not exist is still an error ({' '.join(mode)})",
+              body[-400:])
+
     if not args.keep:
         shutil.rmtree(work, ignore_errors=True)
     else:

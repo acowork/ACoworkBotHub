@@ -27,8 +27,15 @@ one noisy one:
 
   * `--check`                  — does the mirror match the commit it claims?
                                  (a hand-edit alarm; blocks publishing)
-  * `--check --main-ref master` — is master ahead of what we publish?
-                                 (a sync-me alarm; report-only)
+  * `--check --report-only --main-ref master` — is master ahead of what we
+                                 publish? (a sync-me alarm; never blocks)
+
+The two are different questions, so they are answered by different flags, and
+`--report-only` means what it says: it reports and exits 0. It is the "has
+upstream moved?" signal, which by nature fires on every commit upstream makes
+that the hub has not yet mirrored. A check that hard-fails on that signal
+teaches everyone to ignore it — and worse, it blocks the very PR that is
+bringing the hub up to date.
 
 Content is always read from a committed ref through `git archive`, never from
 a working tree: an uncommitted edit in someone else's checkout cannot leak
@@ -182,12 +189,19 @@ def resolve_ref(main_repo: Path, ref: str) -> str:
     return out.stdout.strip()
 
 
-def source_dirs_at(main_repo: Path, sha: str) -> dict[str, str]:
+def source_dirs_at(
+    main_repo: Path, sha: str, report_only: bool = False
+) -> dict[str, str]:
     """`whitelist key -> its path in the main repo at `sha``, across the rename.
 
     A key names the current spelling (`bots/<name>-bot`); a commit from before
     the rename spells the same package `<name>-agent`, so the suffix is probed
     as well. Directories outside the whitelist are never picked up.
+
+    `report_only` relaxes one thing: a ref that carries none of the
+    whitelisted packages is reported instead of fatal. That is the "upstream
+    moved" question, and it has a legitimate answer ("upstream carries none of
+    these packages yet") that must not abort the report.
     """
     listing: set[str] = set()
     for root in SOURCE_ROOTNAMES:
@@ -206,7 +220,7 @@ def source_dirs_at(main_repo: Path, sha: str) -> dict[str, str]:
                     break
             if key in found:
                 break
-    if not found:
+    if not found and not report_only:
         fail(
             f"none of the whitelisted packages exist at {sha[:12]} under "
             f"{' or '.join(f'{r}/<name>{s}' for r in SOURCE_ROOTNAMES for s in DIR_SUFFIXES)} "
@@ -215,7 +229,9 @@ def source_dirs_at(main_repo: Path, sha: str) -> dict[str, str]:
     return found
 
 
-def materialize(main_repo: Path, sha: str, tmp_root: Path) -> tuple[Path, dict[str, str]]:
+def materialize(
+    main_repo: Path, sha: str, tmp_root: Path, report_only: bool = False
+) -> tuple[Path, dict[str, str]]:
     """Export the paths this script needs at commit `sha` into `tmp_root`.
 
     `git archive` gives a clean tree of exactly those paths, so neither the
@@ -223,13 +239,27 @@ def materialize(main_repo: Path, sha: str, tmp_root: Path) -> tuple[Path, dict[s
     Returns the exported tree and, per whitelist key, the path it came from —
     which is what the generated `hub.json` records as the source.
     """
-    dirs = source_dirs_at(main_repo, sha)
+    dirs = source_dirs_at(main_repo, sha, report_only)
     paths = [LICENSE_FILENAME] + list(dirs.values())
+    # `git archive` fails outright if any path is missing from the tree, so a
+    # ref that carries no LICENSE (or no bots/ at all) would abort the export.
+    # In report-only mode that is an upstream state, not an error: the export
+    # is only used to compare, and there is nothing to compare.
+    if report_only:
+        present = git(main_repo, "ls-tree", "--name-only", sha, "--", *paths)
+        if present.returncode == 0:
+            have = {line.strip() for line in present.stdout.splitlines() if line.strip()}
+            paths = [p for p in paths if p in have]
     out = subprocess.run(
         ["git", "-C", str(main_repo), "archive", "--format=tar", sha, *paths],
         capture_output=True,
     )
     if out.returncode != 0:
+        if report_only:
+            # Nothing to compare against. The caller reports this as lag.
+            dest = tmp_root / sha
+            dest.mkdir(parents=True, exist_ok=True)
+            return dest, dirs
         fail(
             f"git archive {sha} failed: {out.stderr.decode(errors='replace').strip()}",
             code=2,
@@ -514,6 +544,7 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="sync-official-"))
     all_diffs: list[str] = []
     lagging: list[str] = []
+    missing: list[str] = []
     synced = 0
     try:
         # One ref can be shared by every package (a sync run); per-package
@@ -529,13 +560,31 @@ def main() -> int:
             ref = default_ref or recorded_claim(target) or "HEAD"
             sha = resolve_ref(main_repo, ref)
             if sha not in per_ref_cache:
-                per_ref_cache[sha] = materialize(main_repo, sha, tmp)
+                per_ref_cache[sha] = materialize(
+                    main_repo, sha, tmp, args.check and args.report_only
+                )
             src_root, source_dirs = per_ref_cache[sha]
 
             source_path = source_dirs.get(pkg)
             if source_path is None or not (
                 src_root / source_path / "manifest.toml"
             ).is_file():
+                if args.check and args.report_only:
+                    # A package the whitelist names but the compared ref does
+                    # not have is not a mirror problem — it is upstream having
+                    # not caught up with our whitelist yet (or a ref that
+                    # predates the package entirely). That is exactly the
+                    # question this mode asks, so it is reported, not fatal:
+                    # a missing package is a legitimate "upstream has moved"
+                    # answer, and failing here would block the mirror PR that
+                    # is bringing the hub up to date.
+                    print(
+                        f"[sync-official] NOTE: {pkg} has no manifest.toml in "
+                        f"{sha[:12]} — upstream does not carry it yet (or the "
+                        "ref predates it)"
+                    )
+                    missing.append(rel)
+                    continue
                 fail(
                     f"{pkg} is in MAIN_TO_HUB_NAME but has no manifest.toml in "
                     f"{sha[:12]} — the whitelist and the main repo disagree, and "
@@ -562,15 +611,37 @@ def main() -> int:
             # count here: hub.json records the commit it was made from, so it
             # differs against any other ref by construction, and counting it
             # would fire on every run and teach everyone to ignore the signal.
-            if lagging:
+            #
+            # A package the compared ref does not carry at all is a third
+            # thing: it is not "identical" and it is not "differs" — it is
+            # absent. It counts as lag, because the hub publishes it and the
+            # compared ref does not have it. Reporting "bytes match" for a
+            # package that is missing on one side would be a false all-clear.
+            if lagging or missing:
+                absent_note = ""
+                if missing:
+                    absent_note = (
+                        f", and {len(missing)} is absent from it"
+                        if len(missing) == 1
+                        else f", and {len(missing)} are absent from it"
+                    )
                 print(
                     f"::warning title=Published bytes lag {args.main_ref}::"
                     f"{len(lagging)} package(s) differ from {args.main_ref} in "
-                    "content that ships. Re-sync: python tools/sync-official.py "
+                    f"content that ships{absent_note}. Re-sync: python "
+                    "tools/sync-official.py "
                     f"--main-repo <path> --main-ref {args.main_ref}, then open a "
                     "mirror PR."
                 )
-                print(f"[sync-official] NOTE: {len(lagging)} package(s) behind {args.main_ref}")
+                print(
+                    f"[sync-official] NOTE: {len(lagging)} package(s) behind "
+                    f"{args.main_ref}"
+                    + (
+                        f", {len(missing)} absent from it"
+                        if missing
+                        else ""
+                    )
+                )
             else:
                 print(f"[sync-official] OK: published bytes match {args.main_ref}")
             return 0
