@@ -84,6 +84,7 @@ LICENSE_FILENAME = "LICENSE"
 MAIN_TO_HUB_NAME = {
     "android-node-bot": "android-node",
     "document-manager-bot": "document-manager",
+    "frontend-engineer-bot": "frontend-engineer",
     "product-manager-bot": "product-manager",
     "project-manager-bot": "project-manager",
     "quality-assurance-bot": "quality-assurance",
