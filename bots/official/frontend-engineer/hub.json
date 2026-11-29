@@ -1,0 +1,14 @@
+{
+  "publisher": {
+    "id": "acowork:official",
+    "display_name": "ACowork",
+    "homepage": "https://acowork.ai"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/acowork/ACowork",
+  "mirror": {
+    "source_repo": "acowork/ACowork",
+    "source_path": "bots/frontend-engineer-bot",
+    "source_commit": "64861b848c2bf0d2c0c7210f562232cd4f88b75e"
+  }
+}
