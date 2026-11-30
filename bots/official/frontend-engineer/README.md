@@ -43,7 +43,7 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.frontend-engineer`
-- **Version**: `1.0.0`
+- **Version**: `1.0.1`
 - **Author**: ACowork Team
 - **Source**: [`bots/frontend-engineer-bot`](https://github.com/acowork/ACowork/tree/master/bots/frontend-engineer-bot) in the ACowork main repo
 - **License**: Apache-2.0
