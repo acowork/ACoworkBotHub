@@ -277,7 +277,13 @@
       if (caps.length > 2) add(cl, 'span', 'ah-card__more', '+' + (caps.length - 2));
     }
 
+    // The version is on the card, not only in the detail panel: "is the
+    // installed bot current?" is the question a reader asks while scanning
+    // the list, and the foot already answers the neighbouring one ("how
+    // big is the download?"). Monospaced, because a version is an exact
+    // string and a proportional font makes 1.10 look like 1.1.
     var foot = add(card, 'div', 'ah-card__foot');
+    if (a.version) add(foot, 'span', 'ah-card__version', 'v' + a.version);
     add(foot, 'span', 'ah-card__size', formatBytes(a.size_bytes));
     var dl = add(foot, 'a', 'btn btn--ghost btn--sm', 'Download');
     dl.href = a.file || '#';

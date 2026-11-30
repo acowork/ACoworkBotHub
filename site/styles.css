@@ -235,6 +235,11 @@ code.inline {
   display: flex; align-items: center; gap: 8px;
 }
 .ah-card__size { font-size: .8rem; color: var(--text-mute); }
+.ah-card__version {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .76rem;
+  color: var(--text-dim); background: var(--bg-3);
+  border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 7px;
+}
 .ah-card__sha { font-size: .72rem; color: var(--text-mute); }
 .ah-card__foot .btn { margin-left: auto; }
 
