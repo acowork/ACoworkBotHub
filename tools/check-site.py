@@ -192,6 +192,20 @@ def check_real(page, base: str, expected: int, errors: list[str]) -> None:
     if page.locator(".ah-alpha").count():
         errors.append("the alpha disclaimer is back on the page")
 
+    # The version is on every card. "Is the bot I installed current?" is a
+    # question the list has to answer, not only the detail modal: the foot
+    # already carries the download size, and a version is the same kind of
+    # fact — one glance, no click. The check is per-card, because a page
+    # where nine of ten cards show a version is a bug, not a design.
+    card_versions = page.evaluate(
+        "() => [...document.querySelectorAll('.ah-card__version')]"
+        ".map(e => e.textContent.trim())"
+    )
+    if not card_versions:
+        errors.append("no card shows a version number")
+    elif any(not v.startswith("v") or len(v) < 2 for v in card_versions):
+        errors.append(f"a card shows a malformed version: {card_versions!r}")
+
     # The detail is a modal, not a block that appears under the grid. A card
     # that opens something below the fold reads as a click that did nothing.
     if not page.locator("#ah-modal").count():
