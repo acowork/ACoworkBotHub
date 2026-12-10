@@ -19,14 +19,45 @@
   <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script>
+  // Theme: follow the system until the visitor chooses, then remember it.
+  // Runs before paint so a dark visitor never sees a white flash.
+  (function () {
+    var KEY = 'acowork-theme', root = document.documentElement;
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    // ?theme=dark|light lets a link or a review pass force a scheme for that load.
+    var param = new URLSearchParams(location.search).get('theme');
+    var forced = (param === 'dark' || param === 'light') ? param : null;
+    function apply(t) { root.setAttribute('data-theme', t); }
+    function label(t) {
+      var b = root.querySelector('.theme-toggle');
+      if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    apply(forced || stored() || (mq.matches ? 'dark' : 'light'));
+    // the button does not exist yet up here, so label it once the body is parsed
+    document.addEventListener('DOMContentLoaded', function () { label(root.getAttribute('data-theme')); });
+    mq.addEventListener('change', function (e) {
+      if (!stored() && !forced) { apply(e.matches ? 'dark' : 'light'); label(e.matches ? 'dark' : 'light'); }
+    });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.theme-toggle');
+      if (!b) return;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next); label(next);
+      try { localStorage.setItem(KEY, next); } catch (err) {}
+    });
+  })();
+  </script>
 </head>
 <body>
 
   <header class="nav">
     <div class="container nav__inner">
       <a class="nav__brand" href="https://acowork.ai" aria-label="ACowork home">
-        <img src="assets/logo.svg" alt="ACowork" class="nav__logo" height="40" />
+        <img src="assets/logo.svg" alt="ACowork" class="nav__logo nav__logo--light" height="40" />
+          <img src="assets/logo-dark.svg" alt="" aria-hidden="true" class="nav__logo nav__logo--dark" height="40" />
         <span class="nav__tag">Bot Hub</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
@@ -36,6 +67,11 @@
         <a href="https://github.com/acowork/ACoworkBotHub" target="_blank" rel="noopener">Submit</a>
       </nav>
       <div class="nav__actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        </button>
+
         <div class="nav__social" aria-label="Community">
           <a class="nav__icon" href="https://github.com/acowork/ACowork" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.1-.74.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.08 1.85 2.84 1.31 3.53 1 .11-.78.42-1.31.77-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>

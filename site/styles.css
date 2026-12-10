@@ -433,3 +433,50 @@ select {
   padding-right: 38px;
 }
 select::-ms-expand { display: none; }
+
+/* ---------- dark surface: mirrors the desktop clean-style dark tokens ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:      hsl(240 3.8% 8%);
+  --bg-1:    hsl(240 5% 10%);
+  --bg-2:    hsl(240 3.8% 12%);
+  --bg-3:    hsl(240 3.8% 16.7%);
+  --line:    hsl(0 0% 13%);
+  --line-2:  hsl(0 0% 20%);
+  --text:    hsl(0 0% 90%);
+  --text-dim:hsl(0 0% 80%);
+  --text-mute:hsl(0 0% 65%);
+  --mint-soft: hsl(166 45% 14%);
+  --ok:      hsl(152 48% 52%);
+  --warn:    hsl(45 96% 60%);
+  --danger:  hsl(0 91% 71%);
+  --green:   hsl(152 48% 52%);
+  --blue:    hsl(217 91% 68%);
+  --primary-hover: #f5b340;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);
+}
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm); color: var(--text-mute);
+  transition: background .18s ease, color .18s ease;
+}
+.theme-toggle:hover { background: var(--bg-2); color: var(--text); }
+.theme-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* dark nav plate — the translucent white one reads as a glare band */
+html[data-theme="dark"] .nav { background: hsl(240 3.8% 8% / .78); }
+
+/* wordmark: the light one is dark ink and disappears on the dark nav */
+.nav__logo--dark { display: none; }
+html[data-theme="dark"] .nav__logo--light { display: none; }
+html[data-theme="dark"] .nav__logo--dark { display: block; }
