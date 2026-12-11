@@ -1,4 +1,4 @@
-# Research Agent
+# Researcher
 
 Turns a research question into a sourced, structured research brief.
 

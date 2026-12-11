@@ -1,12 +1,12 @@
-# Research Agent — an example community agent.
+# Researcher — an example community agent.
 #
 # manifest.toml is a faithful mirror of the main repo's AgentManifest
 # (core/acowork-core/src/manifest.rs). Do not add hub-only fields here:
 # they live in hub.json, next to this file.
 
 agent_id = "io.github.nicholas.research-agent"
-version = "0.1.1"
-name = "Research Agent"
+version = "0.1.2"
+name = "Researcher"
 role = "Research Analyst"
 description = "Turns a question into a sourced, structured research brief with citations, confidence levels and open questions."
 author = "Nicholas"
