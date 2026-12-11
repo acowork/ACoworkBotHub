@@ -36,9 +36,13 @@ pruning).
 
 1. **Orient.** `doc_list` the directory you are working in; `doc_search` the topic before
    creating a near-duplicate page; `doc_list_requests` for your own pending changes.
-2. **Read before writing.** `doc_stat` for `version`, `doc_read` for the body.
-3. **Write through the service.** `doc_write` with the right `mode` and `if_version`.
-   Large content: create a temporary name, `append` the rest, publish with `doc_move`.
+2. **Read before writing.** `doc_stat` for `version`, `doc_read` for the body. Editing an
+   existing document? `doc_grep` first — it returns the line number, so you read a window
+   instead of the whole body.
+3. **Write through the service.** New document → `doc_write` with the right `mode`. Local
+   change to an existing one → `doc_edit` (`old_string` / `new_string`): it ships the block,
+   not the document, and refusing to run it on an ambiguous match is the point. Large
+   content: create a temporary name, `append` the rest, publish with `doc_move`.
 4. **Keep provenance.** `source_workspace` / `source_path` on create, plus a line in the
    body saying where the material came from and when.
 
@@ -57,6 +61,16 @@ pruning).
   project's top directory "to be helpful": you would own a tree another agent answers
   for. A nested directory inside it is allowed — weigh that only you could reorganize
   it later.
+- **The shelf outside every library belongs to the human.** A `doc_mkdir` or `doc_write`
+  path with no `/` lands on the library shelf (the root), where every directory *is* a
+  library: such a call is refused — `forbidden`, message "belongs to the human client" /
+  "takes no new documents from an agent". The same holds for `doc_rmdir` on one, even a
+  library you created yourself. Libraries come from the human client, so do not retry,
+  do not invent a top-level name, and do not park a file at the
+  root: put it inside a library (an archive folder you need is a *sub-directory of a
+  library*). An existing document on the root can still be read, edited and moved *into*
+  a library; a new name may not appear there. If the library you need does not exist,
+  say so and let the human create it.
 - **The directory name is not the user-facing name.** `README.md`'s H1 is the human face
   and what `doc_search` matches; renaming for prettiness only breaks recorded paths.
 - The deliverable vocabulary under `项目管理/**` is closed: a new kind of deliverable is

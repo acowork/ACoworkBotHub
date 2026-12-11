@@ -42,7 +42,7 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.quality-assurance`
-- **Version**: `1.1.10`
+- **Version**: `1.2.2`
 - **Author**: ACowork Team
 - **Source**: [`bots/quality-assurance-bot`](https://github.com/acowork/ACowork/tree/master/bots/quality-assurance-bot) in the ACowork main repo
 - **License**: Apache-2.0
