@@ -44,7 +44,7 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.product-manager`
-- **Version**: `1.2.9`
+- **Version**: `1.3.2`
 - **Author**: ACowork Team
 - **Source**: [`bots/product-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/product-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0

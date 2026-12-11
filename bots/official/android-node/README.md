@@ -38,7 +38,7 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `com.acowork.android-node`
-- **Version**: `0.1.4`
+- **Version**: `0.1.7`
 - **Author**: ACowork Team
 - **Source**: [`bots/android-node-bot`](https://github.com/acowork/ACowork/tree/master/bots/android-node-bot) in the ACowork main repo
 - **License**: Apache-2.0

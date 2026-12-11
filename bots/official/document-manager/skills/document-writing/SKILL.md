@@ -11,6 +11,8 @@ triggers:
   - guide
 tool_deps:
   - doc_read
+  - doc_edit
+  - doc_grep
   - doc_write
   - doc_stat
   - doc_move
@@ -34,7 +36,8 @@ Write for a specific reader and task. Do not create generic documentation withou
 - **Extend, do not echo.** When a page already covers the topic, `doc_write` the delta with
   `if_version`; a second page that restates the first is duplication, not organization.
 
-Write into the library, with the concurrency guard.
+Write into the library, with the concurrency guard — always inside one: a `ref` with no
+library in its path lands on the root shelf and is refused (`forbidden`).
 
 - `doc_stat` for the current `version`, then `doc_write` with `if_version` on
   overwrite. A version conflict means someone else edited the document — re-read and
