@@ -18,6 +18,7 @@ the app verifies the signature on install.
 - **risk assessment** — Identify, evaluate, and create mitigation plans for project risks
 - **task decomposition** — Break down project goals into actionable tasks with estimates and dependencies
 - **task dispatch** — Assign work to an agent through the PM service: roster, start time, approval gate, and reading dispatch state
+- **workflow authoring** — Build and run a workflow through the workflow service: templates, canvas, membership, the human start gate, and following a run
 
 ## Permissions
 
@@ -38,11 +39,12 @@ Read them before you install:
 - `stakeholder-communication`
 - `task-decomposition`
 - `task-dispatch`
+- `workflow-authoring`
 
 ## Provenance
 
 - **Agent id**: `com.acowork.project-manager`
-- **Version**: `1.5.6`
+- **Version**: `1.6.0`
 - **Author**: ACowork Team
 - **Source**: [`bots/project-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/project-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0
