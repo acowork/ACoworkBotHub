@@ -396,6 +396,33 @@ def check_hub_file(hub: dict, agent_dir: Path, owner: str, where: str, report: R
         )
 
 
+def check_origin(hub: dict, agent_dir: Path, where: str, report: Report) -> None:
+    """A package that declares third-party content must ship its license notice.
+
+    `origin` says the content came from outside this repository. The upstream
+    license is the terms under which that is allowed at all, so the notice has
+    to travel with the bytes the user installs: the README tells it to whoever
+    is reading the hub, the LICENSE inside the package tells it to whoever ends
+    up with the copy.
+    """
+    origin = hub.get("origin") if isinstance(hub, dict) else None
+    if not isinstance(origin, dict) or origin.get("kind") != "third-party":
+        return
+    if not str(origin.get("upstream_url", "")).strip():
+        report.error(
+            where,
+            "origin.kind `third-party` needs a non-empty origin.upstream_url - "
+            "the site links to it so a visitor can see who wrote the thing",
+        )
+    if not (agent_dir / "LICENSE").is_file():
+        report.error(
+            where,
+            "declares third-party content but ships no `LICENSE` - the upstream "
+            "copyright and license notice belongs inside the package, not only "
+            "next to it",
+        )
+
+
 def check_official_claim(manifest: dict | None, hub: dict | None, owner: str,
                          where: str, report: Report) -> None:
     """Only the platform may publish as the official channel.
@@ -495,6 +522,7 @@ def validate_agent_dir(agent_dir: Path, schema: dict, hub_schema: dict,
         hub = load_json(hub_path)
         check_hub_schema(hub, hub_schema, where, report)
         check_hub_file(hub, agent_dir, owner, where, report)
+        check_origin(hub, agent_dir, where, report)
         check_official_claim(manifest, hub, owner, where, report)
 
     check_layout(agent_dir, owner, name, manifest, hub, report)

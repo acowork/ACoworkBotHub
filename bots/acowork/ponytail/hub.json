@@ -1,0 +1,20 @@
+{
+  "publisher": {
+    "id": "github:acowork",
+    "display_name": "ACowork",
+    "homepage": "https://github.com/acowork"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/acowork/ACowork",
+  "origin": {
+    "kind": "third-party",
+    "upstream_url": "https://github.com/DietrichGebert/ponytail",
+    "upstream_author": "DietrichGebert",
+    "summary": "A third-party MIT derivative, packaged and distributed by ACowork. It is not an official release of the upstream project."
+  },
+  "mirror": {
+    "source_repo": "acowork/ACowork",
+    "source_path": "bots/ponytail-bot",
+    "source_commit": "ee20a539e8de51ed6dee78c437a8b1c80c498345"
+  }
+}

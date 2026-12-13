@@ -160,6 +160,7 @@
       a.category_label, a.license
     ];
     if (a.publisher) parts.push(a.publisher.display_name, a.publisher.id);
+    if (a.origin) parts.push(a.origin.upstream_author, a.origin.upstream_url);
     (a.labels || []).forEach(function (l) { parts.push(l, prettyKey(l)); });
     (a.capability_keys || []).forEach(function (c) { parts.push(c, prettyKey(c)); });
     (a.skills || []).forEach(function (s) { parts.push(s, prettyKey(s)); });
@@ -259,6 +260,14 @@
     var pub = (a.publisher && a.publisher.display_name) || a.author || 'unknown';
     add(meta2, 'span', 'ah-chip ah-chip--pub', 'by ' + pub);
     if (a.license) add(meta2, 'span', 'ah-chip', a.license);
+    // `by <publisher>` says who put the package here. When the content came
+    // from somewhere else that has to be said too, or the publisher line reads
+    // as authorship. The chip is short by design: the detail panel carries the
+    // link and what was changed.
+    if (a.origin && a.origin.kind === 'third-party') {
+      add(meta2, 'span', 'ah-chip ah-chip--origin',
+          a.origin.upstream_author ? 'from ' + a.origin.upstream_author : 'third-party');
+    }
     // The signing channel is not on the card: eight agents in a row all saying
     // "official channel" is noise, and the browser's own trust is not what a
     // badge grants. It stays in the detail panel and in the channel filter.
@@ -395,6 +404,24 @@
         add(ids, 'dd', null, row[1]);
       });
 
+      var org = a.origin;
+      if (org && org.kind === 'third-party') {
+        var os = add(detailEl, 'section', 'ah-detail__section ah-detail__origin');
+        add(os, 'h4', null, 'Provenance');
+        var ot = add(os, 'p', null);
+        add(ot, 'strong', null, 'Third-party content. ');
+        add(ot, 'span', null,
+            (org.upstream_author ? 'Derived from ' + org.upstream_author + "'s project" : 'Derived from an external project')
+            + (org.summary ? ' \u2014 ' + org.summary : '')
+            + '. Published to this hub by the platform under the upstream license, which ships inside the package as LICENSE.');
+        if (org.upstream_url) {
+          var ou = add(os, 'a', 'ah-link', 'Upstream project');
+          ou.href = org.upstream_url;
+          ou.target = '_blank';
+          ou.rel = 'noopener';
+        }
+      }
+
       add(detailEl, 'p', 'ah-detail__desc', a.description || '');
 
       var caps = a.capabilities || [];
@@ -450,7 +477,12 @@
 
       if (a.repository) {
         var ln = add(detailEl, 'div', 'ah-detail__links');
-        var repo = add(ln, 'a', 'ah-link', 'Source repository');
+        // For a derived package `repository` is where the *packaged* source
+        // lives, not who wrote the content — the upstream link above answers
+        // that. One label that quietly means both is how a derivative ends up
+        // looking like the original's official release.
+        var repo = add(ln, 'a', 'ah-link',
+            (org && org.kind === 'third-party') ? 'Packaged source repository' : 'Source repository');
         repo.href = a.repository;
         repo.target = '_blank';
         repo.rel = 'noopener';

@@ -3,10 +3,17 @@
 
 The main repo's `bots/<name>-bot/` is the single source of truth for the
 platform agents. This script projects those directories into
-`bots/official/<name>/` (and the one community package into
-`bots/dietrichgebert/<name>/`) byte for byte, so the hub publishes exactly
-what the app ships, under the same `agent_id` — an installed package stays
-upgradeable instead of forking into a second, differently-named agent.
+`bots/official/<name>/`, and a third-party package into the directory of the
+account that publishes it here (`bots/acowork/<name>/`) — byte for byte, so the
+hub publishes exactly what the app ships, under the same `agent_id` — an
+installed package stays upgradeable instead of forking into a second,
+differently-named agent.
+
+The owner directory follows `publisher.id`, because `tools/validate.py` requires
+the two to agree: a package the platform republishes under its own account lives
+under the platform's account, never under the upstream author's. Upstream
+authorship is a separate claim, recorded in `origin` and in the manifest's
+`author`, and rendered next to the publisher rather than underneath it.
 
 THE MIRROR IS GENERATED. Never hand-edit `bots/official/**`: the next sync
 overwrites you, and `--check` turns your edit red before then. A content
@@ -100,10 +107,34 @@ MAIN_TO_HUB_NAME = {
     "ponytail-bot": "ponytail",
 }
 
-#: `ponytail` is a community contribution that happens to live in the main
-#: repo. It is published under its author's own account, not as a platform
-#: agent, so the hub never claims it.
-COMMUNITY_PACKAGES = {"ponytail-bot"}
+#: Third-party packages the platform repackages, and the upstream each one
+#: comes from.
+#:
+#: The upstream author never authorised these for ACowork - the upstream
+#: repositories carry no mention of ACowork at all. So the hub publishes them
+#: under the PLATFORM's own account: `publisher` answers "who published this"
+#: (the platform), `manifest.author` keeps the upstream attribution, and
+#: `origin` points at the upstream project. Publishing under the upstream
+#: author's account would claim a provenance nobody granted.
+COMMUNITY_SOURCES = {
+    "ponytail-bot": {
+        "upstream_url": "https://github.com/DietrichGebert/ponytail",
+        "upstream_author": "DietrichGebert",
+        "summary": (
+            "A third-party MIT derivative, packaged and distributed by ACowork. "
+            "It is not an official release of the upstream project."
+        ),
+    },
+}
+
+#: The packages the hub publishes as third-party repackages.
+COMMUNITY_PACKAGES = frozenset(COMMUNITY_SOURCES)
+
+#: The platform's own hub account. It owns every third-party repackage, so
+#: the publisher handle and the owner directory below stay in step.
+PLATFORM_PUBLISHER_ID = "github:acowork"
+PLATFORM_PUBLISHER_NAME = "ACowork"
+PLATFORM_PUBLISHER_HOMEPAGE = "https://github.com/acowork"
 
 #: The manifest author string that marks a package as the platform's own.
 PLATFORM_AUTHOR = "ACowork Team"
@@ -112,10 +143,12 @@ PLATFORM_AUTHOR = "ACowork Team"
 SOURCE_REPO = "acowork/ACowork"
 SOURCE_REPO_URL = "https://github.com/acowork/ACowork"
 
-#: The license a community package carries under its author's own name.
+#: The license a third-party repackage carries: the upstream's own MIT
+#: notice, verbatim - including the upstream copyright year, which the hub
+#: must not "correct" to the year it happened to repackage it in.
 COMMUNITY_MIT_LICENSE = """MIT License
 
-Copyright (c) 2025 DietrichGebert
+Copyright (c) 2026 DietrichGebert
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -158,8 +191,16 @@ def fail(msg: str, code: int = 1) -> None:
 
 
 def hub_owner_dir(pkg: str) -> str:
-    """Which `bots/<owner>/` a mirrored package belongs under."""
-    return "dietrichgebert" if pkg in COMMUNITY_PACKAGES else "official"
+    """Which `bots/<owner>/` a mirrored package belongs under.
+
+    A third-party repackage lives under the platform's own account: the hub
+    published it, so the publisher handle and the directory have to be the
+    platform's - `validate.py` rejects a submission whose publisher id does
+    not match its owner directory.
+    """
+    if pkg in COMMUNITY_PACKAGES:
+        return PLATFORM_PUBLISHER_ID.partition(":")[2]
+    return "official"
 
 
 def read_manifest(path: Path) -> dict:
@@ -283,12 +324,13 @@ def recorded_claim(target: Path) -> str | None:
     return (hub.get("mirror") or {}).get("source_commit")
 
 
-def build_hub_json(manifest: dict, source_path: str, source_commit: str) -> str:
+def build_hub_json(manifest: dict, pkg: str, source_path: str, source_commit: str) -> str:
     """The hub-owned metadata for a mirrored package.
 
-    The platform's own agents carry the main repo's Apache-2.0; the community
-    package carries its own. `mirror` is what makes the generated tree
-    auditable: it names the exact upstream commit the bytes came from.
+    The platform's own agents carry the main repo's Apache-2.0; a third-party
+    repackage carries its upstream's license and points at the upstream
+    project. `mirror` is what makes the generated tree auditable: it names
+    the exact upstream commit the bytes came from.
     """
     official = manifest.get("author") == PLATFORM_AUTHOR
     if official:
@@ -302,14 +344,28 @@ def build_hub_json(manifest: dict, source_path: str, source_commit: str) -> str:
             "repository": SOURCE_REPO_URL,
         }
     else:
+        upstream = COMMUNITY_SOURCES.get(pkg, {})
         hub = {
+            # The platform published it, so the platform is the publisher.
+            # The upstream author stays in `manifest.author` and in `origin`.
             "publisher": {
-                "id": "github:dietrichgebert",
-                "display_name": "DietrichGebert",
-                "homepage": "https://github.com/DietrichGebert",
+                "id": PLATFORM_PUBLISHER_ID,
+                "display_name": PLATFORM_PUBLISHER_NAME,
+                "homepage": PLATFORM_PUBLISHER_HOMEPAGE,
             },
             "license": "MIT",
-            "repository": "https://github.com/DietrichGebert/ponytail",
+            # `repository` is where THESE bytes come from — the main repo
+            # directory the mirror copies, the same claim `mirror` makes below.
+            # The original project is `origin.upstream_url`. Pointing
+            # `repository` upstream instead would claim the upstream repo hosts
+            # this agent, and it does not: it has never heard of ACowork.
+            "repository": SOURCE_REPO_URL,
+            "origin": {
+                "kind": "third-party",
+                "upstream_url": upstream.get("upstream_url", ""),
+                "upstream_author": upstream.get("upstream_author", ""),
+                "summary": upstream.get("summary", ""),
+            },
         }
     hub["mirror"] = {
         "source_repo": SOURCE_REPO,
@@ -319,7 +375,7 @@ def build_hub_json(manifest: dict, source_path: str, source_commit: str) -> str:
     return json.dumps(hub, indent=2, ensure_ascii=False) + "\n"
 
 
-def build_readme(manifest: dict, source_path: str, source_dir: Path) -> str:
+def build_readme(manifest: dict, pkg: str, source_path: str, source_dir: Path) -> str:
     """The hub-owned README for a mirrored package.
 
     The skill list is read from the SOURCE tree, not from the mirror: the
@@ -347,8 +403,14 @@ def build_readme(manifest: dict, source_path: str, source_dir: Path) -> str:
     L.append(f"acowork install {manifest['agent_id']}")
     L.append("")
     L.append("Or download the signed `.bot` package from the hub and import it in")
-    L.append("the Desktop App. The package is signed by the official channel key —")
-    L.append("the app verifies the signature on install.")
+    if official:
+        L.append("the Desktop App. The package is signed by the official channel key —")
+        L.append("the app verifies the signature on install.")
+    else:
+        L.append("the Desktop App. The package is signed by the hub's distribution key —")
+        L.append("the app verifies the signature on install. The signature attests")
+        L.append("that the bytes came from this channel, not that the platform")
+        L.append("endorses the content.")
     L.append("")
     L.append("## What it does")
     L.append("")
@@ -378,8 +440,8 @@ def build_readme(manifest: dict, source_path: str, source_dir: Path) -> str:
         "in the ACowork main repo"
     )
     L.append(f"- **License**: {'Apache-2.0' if official else 'MIT'}")
-    L.append("")
     if official:
+        L.append("")
         L.append("This package is a verbatim copy of the main repo's agent source,")
         L.append("produced by `tools/sync-official.py`; `hub.json` names the commit")
         L.append("it was copied from. The main repo is the source of truth — edit")
@@ -387,10 +449,16 @@ def build_readme(manifest: dict, source_path: str, source_dir: Path) -> str:
         L.append("directory are overwritten by the next sync and fail CI before")
         L.append("that happens.")
     else:
-        L.append("A community contribution originally shipped with the ACowork main")
-        L.append("repo. The main repo is the source of truth for the content; this")
-        L.append("hub copy is published under the author's own account, so the hub")
-        L.append("never claims it.")
+        upstream = COMMUNITY_SOURCES.get(pkg, {})
+        L.append(f"- **Upstream project**: <{upstream.get('upstream_url', '')}>")
+        L.append(f"- **Upstream author**: {upstream.get('upstream_author', '')}")
+        L.append("")
+        L.append("This is a **third-party** package: the content above was derived")
+        L.append("from an upstream project under that project's own MIT license and")
+        L.append("copyright, then packaged for ACowork by the platform. It is not an")
+        L.append("official release of the upstream project, and the upstream author")
+        L.append("is not affiliated with ACowork. The upstream license notice travels")
+        L.append("with the package in `LICENSE`.")
     L.append("")
     return "\n".join(L)
 
@@ -450,8 +518,8 @@ def sync_one(
             handle(path, target / rel)
 
     # 2. the hub-owned files, and the claim they carry
-    hub_json = build_hub_json(manifest, source_path, source_commit)
-    readme = build_readme(manifest, source_path, pkg_dir)
+    hub_json = build_hub_json(manifest, pkg, source_path, source_commit)
+    readme = build_readme(manifest, pkg, source_path, pkg_dir)
     handle_owned("hub.json", hub_json)
     handle_owned("README.md", readme)
 

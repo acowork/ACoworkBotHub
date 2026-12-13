@@ -65,6 +65,32 @@
         }
       }
     },
+    "origin": {
+      "type": "object",
+      "description": "Declared provenance of the CONTENT, as opposed to `publisher`, which declares the account that published it. Set for a package derived from a third-party project: the hub then says so on the card and the detail panel, and `tools/validate.py` requires the upstream license notice to ship inside the package. A platform-authored agent has no origin block.",
+      "required": ["kind", "upstream_url"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["third-party"],
+          "description": "Only one origin is expressible today: content derived from a project outside this repository. `platform` is the absence of the block, not a value — a field nobody can omit would be a second way to say the same thing."
+        },
+        "upstream_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The upstream project the content came from. The site links to it so a visitor can see who actually authored the work."
+        },
+        "upstream_author": {
+          "type": "string",
+          "description": "Upstream author or project name, as it should be credited."
+        },
+        "summary": {
+          "type": "string",
+          "description": "One line on what was derived and what the platform changed, shown in the detail panel."
+        }
+      }
+    },
     "deprecated": {
       "type": "object",
       "description": "Marks the agent as no longer recommended. The hub keeps the package published and verifiable but surfaces the notice on the site and drops it from the default listing. Used when an agent is superseded or turns out to be broken — removal from the index is the wrong tool for that, because a removed package stops being installable while a deprecation notice keeps the history honest.",

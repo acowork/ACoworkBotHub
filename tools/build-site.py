@@ -91,6 +91,12 @@ def card_of(entry: dict) -> dict:
     publisher = entry.get("publisher") or {}
     if publisher:
         card["publisher"] = {k: publisher[k] for k in ("id", "display_name") if publisher.get(k)}
+    # Origin is projected, not copied: the card only needs to know the content
+    # is third-party and whose it is. The upstream link belongs to the detail
+    # panel, where a visitor has already chosen to look.
+    origin = entry.get("origin") or {}
+    if origin:
+        card["origin"] = {k: origin[k] for k in ("kind", "upstream_author") if origin.get(k)}
     # Cards list capability *names* so a search for "risk assessment" hits,
     # but the descriptions - the bulk of the entry - stay in the detail file.
     caps = entry.get("capabilities") or []
