@@ -217,6 +217,9 @@ code.inline {
 .ah-chip--perm { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; }
 .ah-chip--cap { font-size: .74rem; padding: 3px 8px; color: var(--text-dim); background: var(--bg-1); }
 .ah-chip--risk { color: var(--warn); border-color: rgba(180,83,9,.28); background: #fdf5e7; }
+/* Provenance, not severity: neutral ink, marked by the border. A third-party
+   package is not a warning about the package — it is a fact about its author. */
+.ah-chip--origin { color: var(--text-mute); border-style: dashed; background: var(--bg-1); }
 
 /* ---------- status ---------- */
 

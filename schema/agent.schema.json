@@ -138,6 +138,30 @@
       "type": "string",
       "description": "Optional project homepage, from hub.json."
     },
+    "origin": {
+      "type": "object",
+      "description": "Declared provenance of the CONTENT, copied from hub.json. Set for a third-party repackage: the card shows a short chip and the detail panel a Provenance block, because `publisher` alone says who uploaded it, not who wrote it.",
+      "required": [
+        "kind",
+        "upstream_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["third-party"]
+        },
+        "upstream_url": {
+          "type": "string"
+        },
+        "upstream_author": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
     "deprecated": {
       "type": "object",
       "description": "Present when the agent is no longer recommended. The package stays published and verifiable; the site surfaces the notice.",

@@ -1,6 +1,6 @@
 # Ponytail
 
-The best code is the code you never wrote.
+Senior engineer agent for code review, legacy audits and debt triage — it proposes the smallest safe change instead of a rewrite.
 
 ## Install
 
@@ -8,8 +8,10 @@ The best code is the code you never wrote.
 acowork install github.ponytail
 
 Or download the signed `.bot` package from the hub and import it in
-the Desktop App. The package is signed by the official channel key —
-the app verifies the signature on install.
+the Desktop App. The package is signed by the hub's distribution key —
+the app verifies the signature on install. The signature attests
+that the bytes came from this channel, not that the platform
+endorses the content.
 
 ## What it does
 
@@ -38,12 +40,16 @@ Read them before you install:
 ## Provenance
 
 - **Agent id**: `github.ponytail`
-- **Version**: `1.0.7`
+- **Version**: `1.1.0`
 - **Author**: DietrichGebert
 - **Source**: [`bots/ponytail-bot`](https://github.com/acowork/ACowork/tree/master/bots/ponytail-bot) in the ACowork main repo
 - **License**: MIT
+- **Upstream project**: <https://github.com/DietrichGebert/ponytail>
+- **Upstream author**: DietrichGebert
 
-A community contribution originally shipped with the ACowork main
-repo. The main repo is the source of truth for the content; this
-hub copy is published under the author's own account, so the hub
-never claims it.
+This is a **third-party** package: the content above was derived
+from an upstream project under that project's own MIT license and
+copyright, then packaged for ACowork by the platform. It is not an
+official release of the upstream project, and the upstream author
+is not affiliated with ACowork. The upstream license notice travels
+with the package in `LICENSE`.

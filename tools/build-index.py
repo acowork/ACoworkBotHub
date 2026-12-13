@@ -219,6 +219,12 @@ def build_entry(agent_dir: Path, catalog: dict, packages_dir: Path | None) -> di
             "path": f"bots/{owner}/{name}",
         },
     }
+    if hub.get("origin"):
+        # Declared content provenance, as opposed to `publisher`, which is the
+        # publishing account. The card and the detail panel both surface it: a
+        # third-party package that only says so in a README nobody opens is a
+        # third-party package that reads as first-party.
+        entry["origin"] = hub["origin"]
     if hub.get("deprecated"):
         entry["deprecated"] = hub["deprecated"]
 
