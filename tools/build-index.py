@@ -144,7 +144,12 @@ def build_entry(agent_dir: Path, catalog: dict, packages_dir: Path | None) -> di
     if declared_avatar:
         candidate = agent_dir / declared_avatar
         if candidate.is_file():
-            avatar_out = f"avatars/{m['agent_id']}{candidate.suffix.lower()}"
+            # The published path carries a content hash: /avatars/* is served
+            # `immutable, max-age=31536000`, so a stable name would pin the old
+            # bytes on every client for a year after the image is replaced. The
+            # source keeps its plain `assets/avatar.<ext>`; only this URL moves.
+            digest = hashlib.sha256(candidate.read_bytes()).hexdigest()[:8]
+            avatar_out = f"avatars/{m['agent_id']}-{digest}{candidate.suffix.lower()}"
         else:
             print(
                 f"[build-index] WARN  {owner}/{name}: avatar {declared_avatar!r} missing — "

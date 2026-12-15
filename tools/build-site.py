@@ -227,8 +227,8 @@ def stamp_asset_versions(html: str, build_id: str) -> str:
 def agent_avatar_source(agents_dir: Path, entry: dict) -> Path | None:
     """The agent's own avatar file, resolved from its source directory.
 
-    The index records the deployed path (`avatars/<agent_id>.<ext>`); the
-    file itself lives with the agent source, so it is looked up there
+    The index records the deployed path (`avatars/<agent_id>-<hash>.<ext>`);
+    the file itself lives with the agent source, so it is looked up there
     rather than in site/ (which holds no agent content).
     """
     source = entry.get("source") or {}

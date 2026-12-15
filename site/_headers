@@ -66,6 +66,11 @@
 /data/details/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Avatars are published under a content-hashed name
+# (`avatars/<agent_id>-<sha256[:8]>.<ext>`, see tools/build-index.py), so a
+# replaced image lands on a new URL and this lifetime is honest. Before the
+# hash, the name was the agent id alone and a repainted avatar stayed invisible
+# to every warm cache until the year was up.
 /avatars/*
   Cache-Control: public, max-age=31536000, immutable
 
