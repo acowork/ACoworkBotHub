@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,21 @@ def main() -> int:
         for err in errors:
             loc = "/".join(str(p) for p in err.absolute_path) or "<root>"
             print(f"[check-index] ERROR {entry.get('agent_id', '?')}: {loc}: {err.message}")
+            failed = True
+
+    # The published avatar name must end in a content hash. `/avatars/*` is
+    # served `immutable, max-age=31536000`, so a stable name keeps the old image
+    # on every warm cache for a year after a repaint. This catches a revert of
+    # the naming in tools/build-index.py — otherwise invisible until an avatar is
+    # updated and nobody sees it.
+    hashed_avatar = re.compile(r"-[0-9a-f]{8}\.[a-z0-9]+$")
+    for entry in doc.get("agents", []):
+        avatar = entry.get("avatar")
+        if avatar and not hashed_avatar.search(avatar):
+            print(
+                f"[check-index] ERROR {entry.get('agent_id', '?')}: avatar {avatar!r} "
+                "carries no content hash"
+            )
             failed = True
 
     if failed:
