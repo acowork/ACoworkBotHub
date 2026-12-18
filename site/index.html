@@ -14,6 +14,8 @@
   <meta property="og:description" content="Signed .bot packages for ACowork — one searchable registry, official and community alike." />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="canonical" href="https://hub.acowork.ai/" />
+
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
@@ -213,7 +215,11 @@
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; ACowork &mdash; <a href="https://acowork.ai">acowork.ai</a> &middot;
+      <!-- 备案号只在国内站出现：CI 生成 esa-pages 快照时去掉 hidden，
+           国际站永远带 hidden。 -->
+      <p class="footer__icp" data-icp hidden>上海创科信智能科技有限公司 &middot;
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备2026066420号</a></p>
+      <p>&copy; TranXon &mdash; <a href="https://acowork.ai">acowork.ai</a> &middot;
         <a href="https://gallery.acowork.ai">App Gallery</a> &middot;
         <a href="https://github.com/acowork/ACoworkBotHub" target="_blank" rel="noopener">ACoworkBotHub</a> &middot;
         <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">ACowork</a></p>

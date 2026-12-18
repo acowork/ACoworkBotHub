@@ -317,6 +317,8 @@ code.inline {
 .footer a { color: var(--text-dim); }
 .footer a:hover { color: var(--text); }
 .footer p { margin: 0; font-size: .88rem; color: var(--text-mute); }
+.footer__icp { font-size: .8rem; }
+.footer__icp + p { margin-top: 6px; }
 
 /* clean-style: light by default, same as the desktop and mobile apps. */
 

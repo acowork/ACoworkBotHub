@@ -267,6 +267,22 @@ jobs:
           rm -rf .ci/esa-pages
           mkdir -p .ci/esa-pages
           cp -R dist/site/. .ci/esa-pages/
+          # 国内站差异全部在这一步定稿：站内互链换 .cn，备案号去掉 hidden。
+          # 源站 HTML 是 .ai 的，ESA 拿到的是改好的，运行期不再分叉。
+          python - <<'PY'
+          from pathlib import Path
+          SUBS = [
+              ("https://hub.acowork.ai", "https://hub.acowork.cn"),
+              ("https://gallery.acowork.ai", "https://gallery.acowork.cn"),
+              ("https://acowork.ai", "https://acowork.cn"),
+          ]
+          for p in Path(".ci/esa-pages").rglob("*.html"):
+              s = p.read_text(encoding="utf-8")
+              for a, b in SUBS:
+                  s = s.replace(a, b)
+              s = s.replace(" data-icp hidden", " data-icp")
+              p.write_text(s, encoding="utf-8")
+          PY
           cd .ci/esa-pages
           rm -f CNAME
           git init -q
