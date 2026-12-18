@@ -275,6 +275,8 @@ jobs:
               ("https://hub.acowork.ai", "https://hub.acowork.cn"),
               ("https://gallery.acowork.ai", "https://gallery.acowork.cn"),
               ("https://acowork.ai", "https://acowork.cn"),
+              # 锚文本也要跟着走：href 换了而文字还写着 .ai，看着像坏链接。
+              (">acowork.ai</a>", ">acowork.cn</a>"),
           ]
           for p in Path(".ci/esa-pages").rglob("*.html"):
               s = p.read_text(encoding="utf-8")
