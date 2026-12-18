@@ -255,6 +255,29 @@ jobs:
           printf '%s' "$GITHUB_SHA" > .ci/deployed-commit
           gh release upload "$ROLLING_TAG" .ci/deployed-commit --clobber
 
+      # Aliyun ESA 的云构建跑不了这条流水线（它没有签名密钥、也不做签名打包），
+      # 所以那边只服务一份已经建好的快照：把 dist/site 推到 esa-pages 单提交分支，
+      # ESA 项目监听该分支、构建命令留空、输出目录填 /。
+      # 这个分支只被 push 进来，不接收人工提交，下一次发布会整条覆盖。
+      - name: Publish the built site snapshot for Aliyun ESA
+        if: ${{ steps.gate.outputs.deploy == 'true' && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf .ci/esa-pages
+          mkdir -p .ci/esa-pages
+          cp -R dist/site/. .ci/esa-pages/
+          cd .ci/esa-pages
+          rm -f CNAME
+          git init -q
+          git checkout -q -b esa-pages
+          git add -A
+          git -c user.name="acowork-ci" -c user.email="ci@acowork.ai" \
+              commit -q -m "site snapshot from ${GITHUB_SHA}"
+          git push --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            esa-pages
+
       - name: Report the gate outcome
         if: always()
         run: |
