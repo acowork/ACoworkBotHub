@@ -1,6 +1,6 @@
 # Docs
 
-A document management agent skilled in collecting, organizing, archiving, writing, reviewing, converting, and maintaining documentation and knowledge bases.
+A document management bot skilled in collecting, organizing, archiving, writing, reviewing, converting, and maintaining documentation and knowledge bases.
 
 ## Install
 
@@ -42,7 +42,7 @@ Read them before you install:
 ## Provenance
 
 - **Bot id**: `com.acowork.document-manager`
-- **Version**: `1.3.8`
+- **Version**: `1.3.9`
 - **Author**: ACowork Team
 - **Source**: [`bots/document-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/document-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0

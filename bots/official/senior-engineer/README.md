@@ -40,7 +40,7 @@ Read them before you install:
 ## Provenance
 
 - **Bot id**: `com.acowork.senior-engineer`
-- **Version**: `1.3.8`
+- **Version**: `1.3.9`
 - **Author**: ACowork Team
 - **Source**: [`bots/senior-engineer-bot`](https://github.com/acowork/ACowork/tree/master/bots/senior-engineer-bot) in the ACowork main repo
 - **License**: Apache-2.0
