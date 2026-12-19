@@ -1,6 +1,6 @@
 # Product
 
-A product manager agent skilled in product strategy, user research, PRD writing, roadmap prioritization, Figma design review, feature acceptance, and launch planning.
+A product manager bot skilled in product strategy, user research, PRD writing, roadmap prioritization, Figma design review, feature acceptance, and launch planning.
 
 ## Install
 
@@ -44,7 +44,7 @@ Read them before you install:
 ## Provenance
 
 - **Bot id**: `com.acowork.product-manager`
-- **Version**: `1.3.8`
+- **Version**: `1.3.9`
 - **Author**: ACowork Team
 - **Source**: [`bots/product-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/product-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0

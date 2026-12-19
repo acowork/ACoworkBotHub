@@ -1,6 +1,6 @@
 # Ponytail
 
-Senior engineer agent for code review, legacy audits and debt triage — it proposes the smallest safe change instead of a rewrite.
+Senior engineer bot for code review, legacy audits and debt triage — it proposes the smallest safe change instead of a rewrite.
 
 ## Install
 
@@ -40,7 +40,7 @@ Read them before you install:
 ## Provenance
 
 - **Bot id**: `github.ponytail`
-- **Version**: `1.1.2`
+- **Version**: `1.1.3`
 - **Author**: DietrichGebert
 - **Source**: [`bots/ponytail-bot`](https://github.com/acowork/ACowork/tree/master/bots/ponytail-bot) in the ACowork main repo
 - **License**: MIT
