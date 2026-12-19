@@ -22,7 +22,7 @@ and it works today.
 
 ### 2. Did this package come through the official channel?
 
-ACoworkAgents *is* the official distribution channel for bots. It signs
+ACoworkBotHub *is* the official distribution channel for bots. It signs
 the packages it publishes. A consumer can therefore ask: is the signer of
 this package one of the keys the official channel publishes?
 

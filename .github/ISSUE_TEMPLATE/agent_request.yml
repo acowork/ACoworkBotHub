@@ -1,13 +1,13 @@
 name: Agent submission
-description: Propose an agent for the community registry
+description: Propose a bot for the community registry
 title: "[agent]: "
 labels: ["agent-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for proposing an agent. Read
-        [CONTRIBUTING.md](https://github.com/acowork/ACoworkAgents/blob/main/CONTRIBUTING.md)
+        Thanks for proposing a bot. Read
+        [CONTRIBUTING.md](https://github.com/acowork/ACoworkBotHub/blob/main/CONTRIBUTING.md)
         before opening the pull request.
 
   - type: input
@@ -23,7 +23,7 @@ body:
     id: display-name
     attributes:
       label: Display name
-      description: Human-readable name of the agent
+      description: Human-readable name of the bot
       placeholder: Weekly Digest
     validations:
       required: true
@@ -110,5 +110,5 @@ body:
       options:
         - label: I will not commit binaries, packages, index files or keys to the repository.
           required: true
-        - label: The manifest, README and skills describe what the agent actually does.
+        - label: The manifest, README and skills describe what the bot actually does.
           required: true

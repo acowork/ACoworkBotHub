@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Validate community agent directories against the repo's contracts.
+"""Validate community bot directories against the repo's contracts.
 
 Checks, in order of cost:
 
   1. schema   - manifest.toml validates against schema/manifest.schema.json
                 (a mirror of the main repo's AgentManifest) and hub.json
                 against schema/hub.schema.json
-  2. catalog  - every label the agent declares is either mapped to a
+  2. catalog  - every label the bot declares is either mapped to a
                 category or explicitly unmapped, and the map is coherent
   3. graph    - capability -> skill references resolve, and every skill
                 directory is reachable (the main repo's validate_graph)
@@ -14,7 +14,7 @@ Checks, in order of cost:
   5. hygiene  - no binaries, no index.json, no stray secrets
 
 Usage:
-    python tools/validate.py                 # validate every agent
+    python tools/validate.py                 # validate every bot
     python tools/validate.py bots/foo/bar  # validate specific directories
     python tools/validate.py --strict        # also fail on warnings
 
@@ -41,7 +41,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = REPO_ROOT / "schema"
 AGENTS_DIR = REPO_ROOT / "bots"
 
-#: Directories under bots/ that are not agents.
+#: Directories under bots/ that are not bots.
 TEMPLATE_DIRS = {"_template"}
 
 OWNER_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$")
@@ -85,7 +85,7 @@ def load_toml(path: Path, where: str, report: Report) -> dict | None:
 
 
 def discover_agent_dirs() -> list[Path]:
-    """All agent directories: bots/<owner>/<name>/ (one level of owner)."""
+    """All bot directories: bots/<owner>/<name>/ (one level of owner)."""
     if not AGENTS_DIR.is_dir():
         return []
     found = []
@@ -187,7 +187,7 @@ def check_labels(manifest: dict, catalog: dict, where: str, report: Report) -> N
     if not labels:
         report.warn(
             where,
-            "no labels declared - the agent cannot be filed under any category "
+            "no labels declared - the bot cannot be filed under any category "
             "and will only appear under 'other'",
         )
         return
@@ -196,7 +196,7 @@ def check_labels(manifest: dict, catalog: dict, where: str, report: Report) -> N
         report.warn(
             where,
             f"none of the labels {labels} map to a category in schema/catalog.json - "
-            "the agent will be filed under 'other'. Add the label to "
+            "the bot will be filed under 'other'. Add the label to "
             "label_categories, or use a mapped label.",
         )
 
@@ -293,15 +293,15 @@ def check_mcp_declarations(manifest: dict, where: str, report: Report) -> None:
 # 4. layout
 # ---------------------------------------------------------------------------
 
-#: Agent-id prefixes the platform owns. A community submission may not use
-#: them - it could then impersonate a platform agent by id alone, which is
+#: Bot-id prefixes the platform owns. A community submission may not use
+#: them - it could then impersonate a platform bot by id alone, which is
 #: exactly the hole the old `com.acowork.` prefix check left open.
 RESERVED_AGENT_ID_PREFIXES = ("com.acowork.", "acowork.", "official.")
 
 #: The one publisher allowed to use those prefixes: the platform itself.
-#: The official channel re-publishes the main repo's example agents under
+#: The official channel re-publishes the main repo's example bots under
 #: their original `com.acowork.*` ids so an installed package stays
-#: upgradeable instead of forking into a second, differently-named agent.
+#: upgradeable instead of forking into a second, differently-named bot.
 OFFICIAL_PUBLISHER_ID = "acowork:official"
 
 
@@ -373,7 +373,7 @@ def check_layout(agent_dir: Path, owner: str, name: str, manifest: dict | None,
     if not is_template and not (agent_dir / "prompts").is_dir():
         report.warn(
             where,
-            "no prompts/ directory - an agent with no system prompt cannot run",
+            "no prompts/ directory - a bot with no system prompt cannot run",
         )
 
 
@@ -430,11 +430,11 @@ def check_official_claim(manifest: dict | None, hub: dict | None, owner: str,
     Two separate claims have to be true for a package to pass as official:
 
       1. it claims the official publisher id, and
-      2. its agent id is on the platform's list in
+      2. its bot id is on the platform's list in
          registry/official-publishers.json.
 
     Without (2), a pull request could name itself `official` and ship an
-    arbitrary agent under a `com.acowork.` id. The list is the platform's
+    arbitrary bot under a `com.acowork.` id. The list is the platform's
     explicit, diff-visible statement of what it publishes; adding to it is a
     reviewed act.
     """
@@ -490,7 +490,7 @@ def check_hygiene(agent_dir: Path, where: str, report: Report) -> None:
         if suffix in forbidden:
             report.error(
                 where,
-                f"{rel} has a forbidden extension - an agent package never carries "
+                f"{rel} has a forbidden extension - a bot package never carries "
                 "a binary; capabilities come from prompt, skills, builtin tools and MCP",
             )
         if path.name in ("index.json", "agents.json"):
@@ -569,7 +569,7 @@ def main() -> None:
         print(f"[validate] FAILED (--strict): {len(report.warnings)} warning(s)")
         return 1
 
-    print(f"[validate] OK: {len(targets)} agent(s) validated, {len(report.warnings)} warning(s)")
+    print(f"[validate] OK: {len(targets)} bot(s) validated, {len(report.warnings)} warning(s)")
     return 0
 
 

@@ -56,7 +56,7 @@ when an individual is officially representing the community in public spaces.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the maintainers through a private
-[security advisory](https://github.com/acowork/ACoworkAgents/security/advisories/new)
+[security advisory](https://github.com/acowork/ACoworkBotHub/security/advisories/new)
 or by opening an issue in this repository if the matter is not sensitive.
 All complaints will be reviewed and investigated promptly and fairly.
 

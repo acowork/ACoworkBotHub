@@ -48,7 +48,7 @@ jobs:
       CLOUDFLARE_PROJECT_NAME: acowork-agent-hub
     steps:
       # fetch-depth: 0 is not decoration. A package is stamped with the last commit
-      # that touched that agent's directory, so an unrelated commit elsewhere does not
+      # that touched that bot's directory, so an unrelated commit elsewhere does not
       # move its bytes - and a rebuild of unchanged content reproduces it exactly. The
       # default (depth 1) collapses every directory's history into one commit, which
       # would give CI a different stamp than a full local checkout: same source,
@@ -64,7 +64,7 @@ jobs:
       - name: Install dependencies
         run: pip install jsonschema cryptography playwright && python -m playwright install --with-deps chromium
 
-      - name: Validate all agent manifests
+      - name: Validate all bot manifests
         run: python tools/validate.py --check-template --strict
 
       # Clone the main repo exactly once per job, and idempotently: `git clone`
@@ -79,7 +79,7 @@ jobs:
           fi
 
       # The main repo's `bots/*` is the source of truth for the platform
-      # agents mirrored under bots/official/. Publishing a stale mirror
+      # bots mirrored under bots/official/. Publishing a stale mirror
       # would ship packages the main repo has already replaced, so this is a
       # gate, not a notice: the mirror must match the commit it claims.
       - name: Fetch the commits the mirror claims
@@ -209,7 +209,7 @@ jobs:
           (cd dist && sha256sum *.bot index.json > SHA256SUMS)
 
       # One rolling release, reused. Assets are clobbered by name and stale
-      # ones deleted, so an agent that leaves the registry leaves its package
+      # ones deleted, so a bot that leaves the registry leaves its package
       # behind nothing: the release always mirrors the current snapshot
       # instead of accumulating one copy per publish.
       - name: Publish the rolling release
@@ -299,9 +299,9 @@ jobs:
       - name: Report the gate outcome
         if: always()
         run: |
-          echo "## Agent Hub publish" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Bot Hub publish" >> "$GITHUB_STEP_SUMMARY"
           echo "- registry publish: **${{ steps.gate.outputs.publish }}**" >> "$GITHUB_STEP_SUMMARY"
-          echo "- agents packed: ${{ steps.gate.outputs.changed_count }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- bots packed: ${{ steps.gate.outputs.changed_count }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- site deploy: **${{ steps.gate.outputs.deploy }}**" >> "$GITHUB_STEP_SUMMARY"
           if [ -f dist/registry.digest.json ]; then
             echo "- registry digest: \`$(python -c "import json;print(json.load(open('dist/registry.digest.json'))['registry_digest'][:16])" 2>/dev/null || echo unknown)\`" >> "$GITHUB_STEP_SUMMARY"

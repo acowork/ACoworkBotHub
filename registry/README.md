@@ -74,5 +74,5 @@ directly.
 A key in this list means: *packages signed by this key were published through
 the official channel and have not been altered since.*
 
-It does **not** mean the agent is endorsed, reviewed, or safe. It says
+It does **not** mean the bot is endorsed, reviewed, or safe. It says
 nothing about quality. See `docs/trust-model.md`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Pack every agent in the repository and verify each resulting package.
+"""Pack every bot in the repository and verify each resulting package.
 
-This is the CI smoke test: it proves that every agent can be packed, signed
+This is the CI smoke test: it proves that every bot can be packed, signed
 and verified with the current tooling. A signing bug fails the build here
 instead of shipping.
 
@@ -58,7 +58,7 @@ def package_signer_fingerprint(pkg_path: Path) -> str | None:
     Content matching alone is not enough to reuse a package: after a key
     rotation the old package still carries exactly the right bytes, so a
     content-only check would happily publish a package signed by a key that
-    `trusted-keys.json` no longer lists — every agent would read as
+    `trusted-keys.json` no longer lists — every bot would read as
     "unknown signer" while the release looked untouched.
     """
     try:
@@ -100,7 +100,7 @@ def main() -> int:
     ap.add_argument("--out", default="dist", help="output directory")
     ap.add_argument("--key", required=True, help="Ed25519 seed file")
     ap.add_argument("--changed", default=None,
-                    help="file of agent ids to rebuild (one per line); others are reused. "
+                    help="file of bot ids to rebuild (one per line); others are reused. "
                          "Omit to build everything.")
     ap.add_argument("--reuse", default=None,
                     help="directory of previously published packages to reuse from")
@@ -114,7 +114,7 @@ def main() -> int:
 
     dirs = agent_dirs()
     if not dirs:
-        print("[ci-pack-all] ERROR: no agents found", file=sys.stderr)
+        print("[ci-pack-all] ERROR: no bots found", file=sys.stderr)
         return 1
 
     changed = read_changed(Path(args.changed) if args.changed else None)
@@ -169,7 +169,7 @@ def main() -> int:
         )
         print("::endgroup::")
 
-    print(f"[ci-pack-all] OK: {len(dirs)} agent(s) -> {packed} packed, {reused} reused"
+    print(f"[ci-pack-all] OK: {len(dirs)} bot(s) -> {packed} packed, {reused} reused"
           + (f", {resigned} re-signed for a new key" if resigned else "")
           + "; all verified")
     return 0

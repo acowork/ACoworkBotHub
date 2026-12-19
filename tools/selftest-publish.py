@@ -11,7 +11,7 @@ publish pipeline's two rules, which are pure Python and need no Rust:
 
 Everything runs against a copy of the repo in a temp directory, because
 `REPO_ROOT` is derived from the script's own location: mutating the real tree to
-test "an agent changed" would leave the working copy dirty if a case failed
+test "a bot changed" would leave the working copy dirty if a case failed
 halfway, and a test that can corrupt the repo is not a test you can run in CI.
 
 Usage:
@@ -258,7 +258,7 @@ def _load_tool(name: str):
 
 
 def packable_agent_dirs(root: Path) -> list[Path]:
-    """The agent directories `ci-pack-all.py` would actually pack, in the fixture.
+    """The bot directories `ci-pack-all.py` would actually pack, in the fixture.
 
     Its two-level rule (`bots/<owner>/<name>/`) is what excludes the submission
     template. Re-implementing it here would mean the test measures a directory
@@ -318,7 +318,7 @@ def main() -> int:
     all_ids = sorted(
         tomllib.loads((a / "manifest.toml").read_bytes().decode("utf-8"))["agent_id"] for a in agents
     )
-    print(f"[selftest-publish] fixture: {total} agent(s) at {root}\n")
+    print(f"[selftest-publish] fixture: {total} bot(s) at {root}\n")
 
     # ---- 1. a cold build packs everything -------------------------------
     print("1) cold build")
@@ -355,7 +355,7 @@ def main() -> int:
     check("re-signed for a new key" in out, "the refusal is reported, not silent", out[-300:])
 
     # ---- 4. the changed list is honoured --------------------------------
-    print("\n4) one agent marked changed")
+    print("\n4) one bot marked changed")
     one = agents[0]
     listed = root / ".selftest" / "one.txt"
     manifest = tomllib.loads((one / "manifest.toml").read_bytes().decode("utf-8"))
@@ -378,7 +378,7 @@ def main() -> int:
     out = r.stdout + r.stderr
     check(r.returncode == 0, "build with a lying list still succeeds", out[-400:])
     check(f"1 packed, {total - 1} reused" in out,
-          "content check repacks the modified agent despite the empty list", out[-300:])
+          "content check repacks the modified bot despite the empty list", out[-300:])
     target_file.write_bytes(original)
 
     # ---- 6. the gate: unchanged, changed, reverted ----------------------
@@ -400,10 +400,10 @@ def main() -> int:
     r = run_tool(root, "registry-digest.py", "--compare", str(dg0), "--packages", str(dist1),
                  "--key", str(key_a), "--changed-out", str(changed_out))
     body = r.stdout + r.stderr
-    check(r.returncode == 0, "changed agent -> exit 0 (publish required)", body[-300:])
+    check(r.returncode == 0, "changed bot -> exit 0 (publish required)", body[-300:])
     names = changed_out.read_text(encoding="utf-8").split() if changed_out.exists() else []
     check(names == [manifest["agent_id"]],
-          f"the gate names exactly the changed agent, got {names}", body[-300:])
+          f"the gate names exactly the changed bot, got {names}", body[-300:])
     target_file.write_bytes(original)
 
     r = run_tool(root, "registry-digest.py", "--compare", str(dg0), "--packages", str(dist1),

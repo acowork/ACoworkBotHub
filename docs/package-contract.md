@@ -82,7 +82,7 @@ badge — see [trust-model.md](trust-model.md).
 bots/<owner>/<name>/
 ├── manifest.toml      # main-repo contract
 ├── hub.json           # hub contract
-├── README.md          # what the agent does, for a human deciding to install it
+├── README.md          # what the bot does, for a human deciding to install it
 ├── LICENSE            # optional; falls back to the repository MIT
 ├── prompts/           # system.md and friends
 ├── skills/<skill>/SKILL.md

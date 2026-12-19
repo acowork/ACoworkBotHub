@@ -122,7 +122,7 @@ def first_case_mismatch(base: Path, rel_path: str) -> str | None:
     a different problem (a path that is simply not in the repo) and is left
     alone - but the walk continues into the nearest existing ancestor, because
     a path like `Schema/agent.schema.json` fails at the very first component
-    while `schema/Agent.schema.json` fails at the last one.
+    while `schema/Bot.schema.json` fails at the last one.
     """
     parts = rel_path.split("/")
     cur = base

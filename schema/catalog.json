@@ -1,5 +1,5 @@
 {
-  "$comment": "The ACoworkBotHub browse taxonomy. This file is hub-local: the main repo has no `catalog` concept and does not need one. Categories are NOT declared in a package — they are DERIVED at index time by mapping the package's `labels` (ADR-104) onto a category via `label_categories` below. An agent's category is therefore a property of the hub's taxonomy plus the author's labels, and a label that appears in no mapping contributes to no category.",
+  "$comment": "The ACoworkBotHub browse taxonomy. This file is hub-local: the main repo has no `catalog` concept and does not need one. Categories are NOT declared in a package — they are DERIVED at index time by mapping the package's `labels` (ADR-104) onto a category via `label_categories` below. A bot's category is therefore a property of the hub's taxonomy plus the author's labels, and a label that appears in no mapping contributes to no category.",
   "schema_version": 2,
 
   "categories": {
@@ -61,7 +61,7 @@
     }
   },
 
-  "$label_categories_comment": "label -> category. A package's labels are looked up here; the first label that maps wins. Labels that appear in no entry simply contribute nothing — the agent still appears under `other` if no label maps. This table is the hub's own taxonomy: the main repo neither knows nor needs it. It is maintained here so that adding a community agent never requires touching the main repo's manifest format.",
+  "$label_categories_comment": "label -> category. A package's labels are looked up here; the first label that maps wins. Labels that appear in no entry simply contribute nothing — the bot still appears under `other` if no label maps. This table is the hub's own taxonomy: the main repo neither knows nor needs it. It is maintained here so that adding a community bot never requires touching the main repo's manifest format.",
   "label_categories": {
     "engineering": "engineering",
     "coding": "engineering",
@@ -151,7 +151,7 @@
     "acowork.",
     "official."
   ],
-  "$reserved_comment": "These prefixes belong to the platform. The validator rejects community submissions that use them, so a community agent cannot impersonate a platform agent by id alone. The reserved list is a convention, not a signature claim — the signature establishes only `official-channel` and `not tampered`.",
+  "$reserved_comment": "These prefixes belong to the platform. The validator rejects community submissions that use them, so a community bot cannot impersonate a platform bot by id alone. The reserved list is a convention, not a signature claim — the signature establishes only `official-channel` and `not tampered`.",
 
   "package_policy": {
     "max_size_bytes": 52428800,
@@ -160,6 +160,6 @@
       ".exe", ".dll", ".so", ".dylib", ".bin", ".wasm", ".node", ".msi", ".apk",
       ".jar", ".pyc", ".o", ".a", ".class", ".pyd"
     ],
-    "$forbidden_note": "An agent package never carries a binary. Its capabilities are prompt, skills, builtin tools and MCP — the last one always through a stdio MCP server the user installs separately, never a binary inside the package. The main repo additionally rejects inline stdio MCP declarations for the same reason. Files under `skills/*/references/` must be inert data."
+    "$forbidden_note": "A bot package never carries a binary. Its capabilities are prompt, skills, builtin tools and MCP — the last one always through a stdio MCP server the user installs separately, never a binary inside the package. The main repo additionally rejects inline stdio MCP declarations for the same reason. Files under `skills/*/references/` must be inert data."
   }
 }

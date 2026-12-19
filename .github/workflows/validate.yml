@@ -50,7 +50,7 @@ jobs:
           fi
 
       # The main repo's `bots/*` is the source of truth for the platform
-      # agents mirrored under bots/official/. Two different questions are
+      # bots mirrored under bots/official/. Two different questions are
       # asked here, deliberately, because collapsing them into one makes the
       # alarm red for every unrelated upstream commit until someone disables
       # it:
@@ -71,7 +71,7 @@ jobs:
       - name: Report whether master has moved past the mirror
         run: python tools/sync-official.py --main-repo ../main-repo --main-ref origin/master --check --report-only
 
-      - name: Validate all agent manifests
+      - name: Validate all bot manifests
         run: python tools/validate.py --check-template --strict
 
       # A path literal that differs from the real name only in case works on
@@ -85,7 +85,7 @@ jobs:
       - name: Generate an ephemeral signing key (CI only, never persisted)
         run: python tools/make-ci-key.py --output-dir .keys/ci --ephemeral
 
-      - name: Pack and verify every agent
+      - name: Pack and verify every bot
         run: python tools/ci-pack-all.py --out dist --key .keys/ci/registry.key
 
       # The publish gate is the rule "a push that does not change the published
@@ -100,7 +100,7 @@ jobs:
       # This replaces two inline steps that mutated the checked-out tree with
       # `printf >>` and restored it with `git checkout`. That pattern is how an
       # uncommitted fix gets silently discarded by a test run, and it hardcoded
-      # the agent count and one agent id, so it broke on every addition.
+      # the bot count and one bot id, so it broke on every addition.
       - name: Publish pipeline self test (incremental packing and the gate)
         run: python tools/selftest-publish.py
 

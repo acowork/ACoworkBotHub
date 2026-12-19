@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with the registry tooling, the schemas or a published agent
+description: Report a problem with the registry tooling, the schemas or a published bot
 title: "[bug]: "
 labels: ["bug"]
 body:

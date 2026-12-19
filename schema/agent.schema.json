@@ -108,7 +108,7 @@
     },
     "publisher": {
       "type": "object",
-      "description": "Who published the agent to the hub. A provenance record, not a trust or endorsement claim — the hub renders no official badge.",
+      "description": "Who published the bot to the hub. A provenance record, not a trust or endorsement claim — the hub renders no official badge.",
       "required": [
         "id",
         "display_name"
@@ -128,7 +128,7 @@
     },
     "license": {
       "type": "string",
-      "description": "SPDX expression for the agent's own content, from hub.json."
+      "description": "SPDX expression for the bot's own content, from hub.json."
     },
     "repository": {
       "type": "string",
@@ -164,7 +164,7 @@
     },
     "deprecated": {
       "type": "object",
-      "description": "Present when the agent is no longer recommended. The package stays published and verifiable; the site surfaces the notice.",
+      "description": "Present when the bot is no longer recommended. The package stays published and verifiable; the site surfaces the notice.",
       "required": [
         "reason"
       ],
@@ -180,7 +180,7 @@
     },
     "source": {
       "type": "object",
-      "description": "Where the agent lives in this repository.",
+      "description": "Where the bot lives in this repository.",
       "required": [
         "owner",
         "path"
@@ -222,7 +222,7 @@
     },
     "signature": {
       "type": "object",
-      "description": "Provenance of the package signature. 'official-channel' means the package was signed by a key listed in registry/trusted-keys.json AND has not been altered since signing. This is a distribution-channel marker, NOT an endorsement of the agent's quality, and it is never rendered as a trust badge. 'third-party' means the signature verified but the signer is not an official channel key. 'unsigned' means no signature. See docs/trust-model.md.",
+      "description": "Provenance of the package signature. 'official-channel' means the package was signed by a key listed in registry/trusted-keys.json AND has not been altered since signing. This is a distribution-channel marker, NOT an endorsement of the bot's quality, and it is never rendered as a trust badge. 'third-party' means the signature verified but the signer is not an official channel key. 'unsigned' means no signature. See docs/trust-model.md.",
       "required": [
         "status"
       ],

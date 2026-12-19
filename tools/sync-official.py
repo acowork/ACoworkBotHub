@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Mirror the platform's own agents from the main repo into this repository.
+"""Mirror the platform's own bots from the main repo into this repository.
 
 The main repo's `bots/<name>-bot/` is the single source of truth for the
-platform agents. This script projects those directories into
+platform bots. This script projects those directories into
 `bots/official/<name>/`, and a third-party package into the directory of the
 account that publishes it here (`bots/acowork/<name>/`) — byte for byte, so the
 hub publishes exactly what the app ships, under the same `agent_id` — an
 installed package stays upgradeable instead of forking into a second,
-differently-named agent.
+differently-named bot.
 
 The owner directory follows `publisher.id`, because `tools/validate.py` requires
 the two to agree: a package the platform republishes under its own account lives
@@ -92,7 +92,7 @@ SOURCE_ROOTNAMES = ("bots", "agents")
 DIR_SUFFIXES = ("-bot", "-agent")
 LICENSE_FILENAME = "LICENSE"
 
-#: The main repo's agent directories, and the hub directory each maps to.
+#: The main repo's bot directories, and the hub directory each maps to.
 #: An explicit whitelist, not a glob: a new directory in the main repo must
 #: not become a published package by accident.
 MAIN_TO_HUB_NAME = {
@@ -236,7 +236,7 @@ def source_dirs_at(
     """`whitelist key -> its path in the main repo at `sha``, across the rename.
 
     A key names the current spelling (`bots/<name>-bot`); a commit from before
-    the rename spells the same package `<name>-agent`, so the suffix is probed
+    the rename spells the same package `<name>-bot`, so the suffix is probed
     as well. Directories outside the whitelist are never picked up.
 
     `report_only` relaxes one thing: a ref that carries none of the
@@ -327,7 +327,7 @@ def recorded_claim(target: Path) -> str | None:
 def build_hub_json(manifest: dict, pkg: str, source_path: str, source_commit: str) -> str:
     """The hub-owned metadata for a mirrored package.
 
-    The platform's own agents carry the main repo's Apache-2.0; a third-party
+    The platform's own bots carry the main repo's Apache-2.0; a third-party
     repackage carries its upstream's license and points at the upstream
     project. `mirror` is what makes the generated tree auditable: it names
     the exact upstream commit the bytes came from.
@@ -358,7 +358,7 @@ def build_hub_json(manifest: dict, pkg: str, source_path: str, source_commit: st
             # directory the mirror copies, the same claim `mirror` makes below.
             # The original project is `origin.upstream_url`. Pointing
             # `repository` upstream instead would claim the upstream repo hosts
-            # this agent, and it does not: it has never heard of ACowork.
+            # this bot, and it does not: it has never heard of ACowork.
             "repository": SOURCE_REPO_URL,
             "origin": {
                 "kind": "third-party",
@@ -431,7 +431,7 @@ def build_readme(manifest: dict, pkg: str, source_path: str, source_dir: Path) -
     L.append("")
     L.append("## Provenance")
     L.append("")
-    L.append(f"- **Agent id**: `{manifest['agent_id']}`")
+    L.append(f"- **Bot id**: `{manifest['agent_id']}`")
     L.append(f"- **Version**: `{manifest['version']}`")
     L.append(f"- **Author**: {manifest.get('author', '')}")
     L.append(
@@ -442,7 +442,7 @@ def build_readme(manifest: dict, pkg: str, source_path: str, source_dir: Path) -
     L.append(f"- **License**: {'Apache-2.0' if official else 'MIT'}")
     if official:
         L.append("")
-        L.append("This package is a verbatim copy of the main repo's agent source,")
+        L.append("This package is a verbatim copy of the main repo's bot source,")
         L.append("produced by `tools/sync-official.py`; `hub.json` names the commit")
         L.append("it was copied from. The main repo is the source of truth — edit")
         L.append("it there, then re-run the sync. Changes made directly to this")
@@ -525,7 +525,7 @@ def sync_one(
 
     # The license is hub-owned too, so it is checked like the other two.
     #
-    # The platform's agents inherit the main repo's Apache-2.0. The community
+    # The platform's bots inherit the main repo's Apache-2.0. The community
     # package carries its own MIT license under its author's name — the hub
     # must not put the platform's copyright on it.
     license_src = src_root / LICENSE_FILENAME
@@ -616,7 +616,7 @@ def main() -> int:
     synced = 0
     try:
         # One ref can be shared by every package (a sync run); per-package
-        # claims are the norm once only some agents were re-synced.
+        # claims are the norm once only some bots were re-synced.
         default_ref = args.main_ref
         per_ref_cache: dict[str, tuple[Path, dict[str, str]]] = {}
 

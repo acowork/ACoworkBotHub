@@ -1,6 +1,6 @@
 name: review-gate
 
-# Submission gate. A pull request that adds or changes an agent may only be
+# Submission gate. A pull request that adds or changes a bot may only be
 # merged after a maintainer has applied the `approved` label.
 #
 # Why the label alone and not label + approving review: the review used to be

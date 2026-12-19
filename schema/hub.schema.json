@@ -1,15 +1,15 @@
 {
-  "$comment": "JSON Schema for `hub.json`, the ACoworkBotHub-specific metadata file that sits NEXT TO `manifest.toml` inside a community agent package. Rationale for a separate file: the main repo re-serialises the parsed manifest on clone/upgrade (`AgentManifest::to_toml`), and serde drops unknown top-level fields — so hub-only fields written into manifest.toml would be silently lost the first time a user clones the agent. A separate file is ignored by the main repo and survives untouched. Every field below earns its place by answering a question the hub must answer; nothing here is decoration.",
+  "$comment": "JSON Schema for `hub.json`, the ACoworkBotHub-specific metadata file that sits NEXT TO `manifest.toml` inside a community bot package. Rationale for a separate file: the main repo re-serialises the parsed manifest on clone/upgrade (`AgentManifest::to_toml`), and serde drops unknown top-level fields — so hub-only fields written into manifest.toml would be silently lost the first time a user clones the bot. A separate file is ignored by the main repo and survives untouched. Every field below earns its place by answering a question the hub must answer; nothing here is decoration.",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ACoworkBotHub community metadata",
-  "description": "Hub-only metadata for a community agent package. The main repo ignores this file entirely.",
+  "description": "Hub-only metadata for a community bot package. The main repo ignores this file entirely.",
   "type": "object",
   "required": ["publisher", "license", "repository"],
   "additionalProperties": false,
   "properties": {
     "publisher": {
       "type": "object",
-      "description": "Who published this agent to the hub. This is the hub's ACCOUNT identity, and it must match the owner directory in this repository — the hub rejects a submission whose publisher id does not match the `bots/<owner>/` path segment. It is a provenance record (who to contact, who to revoke), NOT a trust or endorsement claim.",
+      "description": "Who published this bot to the hub. This is the hub's ACCOUNT identity, and it must match the owner directory in this repository — the hub rejects a submission whose publisher id does not match the `bots/<owner>/` path segment. It is a provenance record (who to contact, who to revoke), NOT a trust or endorsement claim.",
       "required": ["id"],
       "additionalProperties": false,
       "properties": {
@@ -31,13 +31,13 @@
     },
     "license": {
       "type": "string",
-      "description": "SPDX license expression for the agent's source, e.g. `MIT`, `Apache-2.0`, `MIT OR Apache-2.0`. The hub displays it verbatim and refuses to publish an agent with no license. The repository LICENSE covers the tooling; this covers the agent's own content.",
+      "description": "SPDX license expression for the bot's source, e.g. `MIT`, `Apache-2.0`, `MIT OR Apache-2.0`. The hub displays it verbatim and refuses to publish a bot with no license. The repository LICENSE covers the tooling; this covers the bot's own content.",
       "pattern": "^[A-Za-z0-9.+-]+( (AND|OR) [A-Za-z0-9.+-]+)*$"
     },
     "repository": {
       "type": "string",
       "format": "uri",
-      "description": "Public source repository for the agent. The site links to it so a user can read the code before installing, and so a community agent can be forked rather than only consumed."
+      "description": "Public source repository for the bot. The site links to it so a user can read the code before installing, and so a community bot can be forked rather than only consumed."
     },
     "homepage": {
       "type": ["string", "null"],
@@ -46,7 +46,7 @@
     },
     "mirror": {
       "type": "object",
-      "description": "Written by `tools/sync-official.py`, for a package that is a generated copy of an agent in the ACowork main repo. It names the exact upstream commit the bytes came from, which is what makes `--check` a deterministic question ('does the mirror still match the commit it claims') instead of a comparison against a moving branch. A hand-authored package has no mirror block; a hand-edited generated one fails `--check` because this file is generated too.",
+      "description": "Written by `tools/sync-official.py`, for a package that is a generated copy of a bot in the ACowork main repo. It names the exact upstream commit the bytes came from, which is what makes `--check` a deterministic question ('does the mirror still match the commit it claims') instead of a comparison against a moving branch. A hand-authored package has no mirror block; a hand-edited generated one fails `--check` because this file is generated too.",
       "required": ["source_repo", "source_path", "source_commit"],
       "additionalProperties": false,
       "properties": {
@@ -67,7 +67,7 @@
     },
     "origin": {
       "type": "object",
-      "description": "Declared provenance of the CONTENT, as opposed to `publisher`, which declares the account that published it. Set for a package derived from a third-party project: the hub then says so on the card and the detail panel, and `tools/validate.py` requires the upstream license notice to ship inside the package. A platform-authored agent has no origin block.",
+      "description": "Declared provenance of the CONTENT, as opposed to `publisher`, which declares the account that published it. Set for a package derived from a third-party project: the hub then says so on the card and the detail panel, and `tools/validate.py` requires the upstream license notice to ship inside the package. A platform-authored bot has no origin block.",
       "required": ["kind", "upstream_url"],
       "additionalProperties": false,
       "properties": {
@@ -93,7 +93,7 @@
     },
     "deprecated": {
       "type": "object",
-      "description": "Marks the agent as no longer recommended. The hub keeps the package published and verifiable but surfaces the notice on the site and drops it from the default listing. Used when an agent is superseded or turns out to be broken — removal from the index is the wrong tool for that, because a removed package stops being installable while a deprecation notice keeps the history honest.",
+      "description": "Marks the bot as no longer recommended. The hub keeps the package published and verifiable but surfaces the notice on the site and drops it from the default listing. Used when a bot is superseded or turns out to be broken — removal from the index is the wrong tool for that, because a removed package stops being installable while a deprecation notice keeps the history honest.",
       "required": ["reason"],
       "additionalProperties": false,
       "properties": {

@@ -1,4 +1,4 @@
-# Contributing to ACoworkAgents
+# Contributing to ACoworkBotHub
 
 Thank you for contributing a bot. This document is the contract: what a
 valid submission looks like, how it gets reviewed, and what the maintainers
@@ -50,7 +50,7 @@ Step 2 has no judgement in it. If it does, the change belonged in step 1.
 3. **Copy the template**:
 
    ```bash
-   cp -r bots/_template bots/<your-github-handle>/<your-agent-name>
+   cp -r bots/_template bots/<your-github-handle>/<your-bot-name>
    ```
 
 4. **Write the bot**:
@@ -82,7 +82,7 @@ taste — it is forced by how the main repo handles a manifest. Full rationale:
 
 | File | Contract | Holds |
 |---|---|---|
-| `manifest.toml` | `schema/manifest.schema.json` | **Only** fields the main repo knows. A faithful mirror of `acowork_core::AgentManifest`. |
+| `manifest.toml` | `schema/manifest.schema.json` | **Only** fields the main repo knows. A faithful mirror of `acowork_core::AgentManifest` — the main repo still names the type `AgentManifest`; the artefact it describes is a bot. |
 | `hub.json` | `schema/hub.schema.json` | Publisher, license, repository, deprecation notice. |
 
 The main repo re-serialises the parsed manifest when a user clones a bot,

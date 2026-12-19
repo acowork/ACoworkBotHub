@@ -1,4 +1,4 @@
-# Agent manifest — copy this directory to agents/<owner>/<name>/ and edit.
+# Bot manifest — copy this directory to bots/<owner>/<name>/ and edit.
 #
 # This file is a faithful mirror of the main repo's AgentManifest
 # (core/acowork-core/src/manifest.rs). Every field below exists in the main
@@ -9,9 +9,9 @@
 agent_id = "io.github.your-handle.your-agent"
 version = "0.1.0"
 name = "your-agent"
-display_name = "Your Agent"
+display_name = "Your Bot"
 role = "Your Role Title"
-description = "A longer paragraph: what the agent does, who it is for, and when to reach for it."
+description = "A longer paragraph: what the bot does, who it is for, and when to reach for it."
 author = "Your Name"
 runtime_version = "0.1.0"
 avatar = "assets/avatar.svg"
@@ -21,7 +21,7 @@ avatar = "assets/avatar.svg"
 # manifest never declares a category itself.
 labels = ["automation"]
 
-# System Agent identity fields this agent depends on.
+# System Agent identity fields this bot depends on.
 identity_deps = ["language", "timezone"]
 
 [[permissions]]
@@ -38,11 +38,11 @@ name = "file_read"
 [[tools]]
 name = "doc_reader"
 
-# A capability is an outward contract other agents address through an
+# A capability is an outward contract other bots address through an
 # intent. A skill is an internal workflow. `skills` links the two; every
 # name must be a skill directory that really ships in this package.
 [capabilities.example_workflow]
-description = "What this capability lets the agent do, in one sentence."
+description = "What this capability lets the bot do, in one sentence."
 skills = ["example"]
 
 [llm]

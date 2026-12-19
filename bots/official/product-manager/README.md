@@ -43,13 +43,13 @@ Read them before you install:
 
 ## Provenance
 
-- **Agent id**: `com.acowork.product-manager`
+- **Bot id**: `com.acowork.product-manager`
 - **Version**: `1.3.8`
 - **Author**: ACowork Team
 - **Source**: [`bots/product-manager-bot`](https://github.com/acowork/ACowork/tree/master/bots/product-manager-bot) in the ACowork main repo
 - **License**: Apache-2.0
 
-This package is a verbatim copy of the main repo's agent source,
+This package is a verbatim copy of the main repo's bot source,
 produced by `tools/sync-official.py`; `hub.json` names the commit
 it was copied from. The main repo is the source of truth — edit
 it there, then re-run the sync. Changes made directly to this

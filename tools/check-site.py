@@ -2,7 +2,7 @@
 """Render the hub site in a headless browser and assert it actually works.
 
 The hub page is a zero-dependency static app: `hub.js` loads `data/meta.json`,
-then page shards of 48 cards, then a per-agent detail file on demand. A broken
+then page shards of 48 cards, then a per-bot detail file on demand. A broken
 selector, a renamed field or a wrong URL shows up as a blank page — which is
 exactly the failure a "the build succeeded" check would miss.
 
@@ -19,7 +19,7 @@ Two suites run here:
 
      * the first paint fetches exactly one card shard — never the whole index;
      * the DOM never holds more than a window of results, even when a search
-       matches every agent in the registry.
+       matches every bot in the registry.
 
 Exit codes:
     0  the page renders and behaves as expected
@@ -83,7 +83,7 @@ def registry_paths(urls: list[str]) -> list[str]:
 
 
 def build_fixture_site(real_site: Path, count: int, workdir: Path) -> Path:
-    """Rebuild the site with `count` agents by cloning published entries.
+    """Rebuild the site with `count` bots by cloning published entries.
 
     Everything goes through the real builder, so the shard layout, the card
     projection and the detail files under test are the ones that ship.
@@ -91,7 +91,7 @@ def build_fixture_site(real_site: Path, count: int, workdir: Path) -> Path:
     index = json.loads((real_site / "data" / "index.json").read_text(encoding="utf-8"))
     base_entries = index["agents"]
     if not base_entries:
-        fail("the real index has no agents to clone for the fixture")
+        fail("the real index has no bots to clone for the fixture")
 
     entries = []
     for i in range(count):
@@ -140,9 +140,9 @@ def check_real(page, base: str, expected: int, errors: list[str]) -> None:
 
     cards = page.locator(".ah-card:not(.ah-card--skeleton)").count()
     if cards == 0:
-        errors.append("no agent cards rendered")
+        errors.append("no bot cards rendered")
     elif cards > expected:
-        errors.append(f"rendered {cards} cards for {expected} agents")
+        errors.append(f"rendered {cards} cards for {expected} bots")
 
     if page.locator("#ah-data").count():
         errors.append(
@@ -302,7 +302,7 @@ def check_sharding(page, base: str, meta: dict, errors: list[str]) -> None:
     dom_after_search = page.locator(".ah-card:not(.ah-card--skeleton)").count()
     if dom_after_search > RENDER_WINDOW:
         errors.append(
-            f"a search matching {meta['total']} agents rendered {dom_after_search} cards; "
+            f"a search matching {meta['total']} bots rendered {dom_after_search} cards; "
             f"the DOM window (RENDER_WINDOW={RENDER_WINDOW}) is not being applied"
         )
     status_text = page.locator("#ah-status").inner_text()
@@ -312,7 +312,7 @@ def check_sharding(page, base: str, meta: dict, errors: list[str]) -> None:
             "results are drawn — the user cannot tell a window from a total"
         )
 
-    # Detail files are per agent: opening one must fetch that record and
+    # Detail files are per bot: opening one must fetch that record and
     # nothing else. Here clearing IS meaningful — any shard request at this
     # point would mean the detail panel re-reads the registry.
     seen.clear()
@@ -323,11 +323,11 @@ def check_sharding(page, base: str, meta: dict, errors: list[str]) -> None:
         errors.append("opening a card did not fetch a data/details/<agent_id>.json record")
     if len([q for q in detail_loaded if q.startswith("data/details/")]) != 1:
         errors.append(
-            f"opening one agent fetched {detail_loaded}; exactly its own detail file was expected"
+            f"opening one bot fetched {detail_loaded}; exactly its own detail file was expected"
         )
     if [q for q in detail_loaded if q.startswith("data/pages/")] or "data/index.json" in detail_loaded:
         errors.append(
-            f"opening one agent re-fetched registry shards: {detail_loaded}"
+            f"opening one bot re-fetched registry shards: {detail_loaded}"
         )
 
 
@@ -516,7 +516,7 @@ def main() -> int:
                 fmeta = json.loads((fixture / "data" / "meta.json").read_text(encoding="utf-8"))
                 if fmeta["page_count"] < 2:
                     errors.append(
-                        f"fixture of {args.fixture_count} agents produced "
+                        f"fixture of {args.fixture_count} bots produced "
                         f"{fmeta['page_count']} shard(s) — the fixture is not exercising paging"
                     )
                 server2, base2 = serve(fixture)
@@ -525,7 +525,7 @@ def main() -> int:
                 page2.close()
                 server2.shutdown()
                 print(
-                    f"[check-site] fixture: {fmeta['total']} agents -> "
+                    f"[check-site] fixture: {fmeta['total']} bots -> "
                     f"{fmeta['page_count']} shards of {fmeta['page_size']}"
                 )
             finally:
@@ -561,7 +561,7 @@ def main() -> int:
             print(f"[check-site] FAIL: {err}", file=sys.stderr)
         return 1
     print(
-        f"[check-site] OK: {expected} agents rendered, facets populated, filters and "
+        f"[check-site] OK: {expected} bots rendered, facets populated, filters and "
         "downloads resolve, detail panel loads heavy fields; "
         "first paint costs one card shard"
     )

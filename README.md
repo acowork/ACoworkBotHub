@@ -84,7 +84,7 @@ ACoworkBotHub/
 │   └── catalog.json           # hub's categories + the label -> category map
 ├── bots/
 │   ├── _template/                      # authoring template, not indexed
-│   ├── official/<name>/                # the platform's own agents
+│   ├── official/<name>/                # the platform's own bots
 │   └── <owner>/<name>/
 │       ├── manifest.toml               # main-repo contract
 │       ├── hub.json                    # hub contract
@@ -105,7 +105,7 @@ ACoworkBotHub/
 
 ```bash
 # 1. copy the template
-cp -r bots/_template bots/<your-handle>/<your-agent-name>
+cp -r bots/_template bots/<your-handle>/<your-bot-name>
 
 # 2. edit manifest.toml (contract: schema/manifest.schema.json)
 #    and hub.json (contract: schema/hub.schema.json)

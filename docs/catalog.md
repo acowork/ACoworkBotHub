@@ -64,8 +64,9 @@ label is `research`".
 
 ### Why not derive the category from `role`
 
-The main repo's platform pipeline derives a category from `role`
-(`CATEGORY_BY_ROLE` in `dev/common/sync-agent-hub.py`). That works for the
+The main repo used to derive a category from `role` for the platform bots
+(`CATEGORY_BY_ROLE` in the hub-sync script that shipped with the retired
+static hub page; the mirror now lives in `tools/sync-official.py`). That works for the
 seven platform bots, whose roles are job titles that happen to be
 enumerable: "Product Manager", "Project Manager", "Software Architect".
 

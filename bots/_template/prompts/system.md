@@ -1,6 +1,6 @@
-# System prompt — Your Agent
+# System prompt — Your Bot
 
-One paragraph: who this agent is and how it behaves.
+One paragraph: who this bot is and how it behaves.
 
 ## Working rules
 
@@ -10,4 +10,4 @@ One paragraph: who this agent is and how it behaves.
 
 ## Output
 
-What the agent produces and in what shape.
+What the bot produces and in what shape.

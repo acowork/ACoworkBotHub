@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build index.json for the community agent registry.
+"""Build index.json for the community bot registry.
 
 Field names and derivation rules are the published contract: they match
 schema/agent.schema.json, which tools/check-index.py enforces against the
@@ -61,8 +61,9 @@ CATALOG_PATH = REPO_ROOT / "schema" / "catalog.json"
 
 SCHEMA_VERSION = 2
 
-#: Permissions that can run commands or write outside a sandbox. Mirrors
-#: HIGH_RISK_PERMISSIONS in the main repo's sync-agent-hub.py.
+#: Permissions that can run commands or write outside a sandbox. Hub-local:
+#: the main repo's retired hub-sync script had the same set, and nothing
+#: in the main repo reads this field.
 HIGH_RISK_PERMISSIONS = {"Shell", "FilesystemWrite", "Sandbox"}
 
 
@@ -339,7 +340,7 @@ def main() -> None:
 
     agent_dirs = discover_agent_dirs()
     if not agent_dirs:
-        fail(f"no agent manifests under {AGENTS_DIR}")
+        fail(f"no bot manifests under {AGENTS_DIR}")
 
     entries = []
     seen: dict[str, Path] = {}
@@ -373,7 +374,7 @@ def main() -> None:
 
     total = sum(e["package"]["size_bytes"] for e in entries)
     print(
-        f"[build-index] wrote {out_path} | {len(entries)} agents | "
+        f"[build-index] wrote {out_path} | {len(entries)} bots | "
         f"{total / 1024:.0f} KiB of packages"
     )
     return 0

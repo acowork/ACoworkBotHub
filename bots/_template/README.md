@@ -1,4 +1,4 @@
-# Your Agent
+# Your Bot
 
 One-paragraph description: what it does, who it is for, when to reach for it.
 
@@ -15,7 +15,7 @@ One-paragraph description: what it does, who it is for, when to reach for it.
 
 ## Requirements
 
-Tools, permissions and any external service the agent needs.
+Tools, permissions and any external service the bot needs.
 
 ## Usage
 

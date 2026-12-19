@@ -11,7 +11,7 @@ Pages (or any static host) can serve as-is:
       assets/               logo + fonts
       data/index.json       the registry index
       downloads/*.bot       the signed packages
-      avatars/*             the agent avatars
+      avatars/*             the bot avatars
 
 It also embeds a snapshot of the index into index.html, so the page still
 renders when opened straight off disk (file://), where fetch() is blocked
@@ -58,13 +58,13 @@ def fail(msg: str) -> None:
 PAGE_SIZE = 48
 
 #: The fields a browser needs to draw a card *and to search*. Everything else
-#: lives in the per-agent detail file. This split is by field weight against
+#: lives in the per-bot detail file. This split is by field weight against
 #: the access pattern, not by category: client-side search needs the whole
 #: card set, so category shards would force fetching all of them anyway.
 #:
 #: Deliberately excluded from the card: capability descriptions, the package
 #: sha256, the signer fingerprint, source/repository/homepage paths. Those are
-#: read when a specific agent is inspected, not while browsing the registry.
+#: read when a specific bot is inspected, not while browsing the registry.
 CARD_FIELDS = (
     "agent_id",
     "name",
@@ -225,11 +225,11 @@ def stamp_asset_versions(html: str, build_id: str) -> str:
 
 
 def agent_avatar_source(agents_dir: Path, entry: dict) -> Path | None:
-    """The agent's own avatar file, resolved from its source directory.
+    """The bot's own avatar file, resolved from its source directory.
 
     The index records the deployed path (`avatars/<agent_id>-<hash>.<ext>`);
-    the file itself lives with the agent source, so it is looked up there
-    rather than in site/ (which holds no agent content).
+    the file itself lives with the bot source, so it is looked up there
+    rather than in site/ (which holds no bot content).
     """
     source = entry.get("source") or {}
     path = source.get("path")
@@ -340,12 +340,12 @@ def main() -> int:
 
     entries = doc.get("agents") or []
     if not entries:
-        fail(f"{index_path} contains no agents — nothing to publish")
+        fail(f"{index_path} contains no bots — nothing to publish")
 
     # 1. copy the page sources
     out_dir.mkdir(parents=True, exist_ok=True)
     # Rebuilding into a directory that already holds a previous build must not
-    # leave shards or packages behind for agents that are no longer published.
+    # leave shards or packages behind for bots that are no longer published.
     for name in GENERATED_DIRS:
         stale = out_dir / name
         if stale.is_dir():
@@ -389,7 +389,7 @@ def main() -> int:
         shutil.copy2(pkg, out_dir / "downloads" / pkg.name)
 
     # 4. the avatars — the index references them by relative path, so the
-    #    source is the agent's own asset file, not a copy in site/.
+    #    source is the bot's own asset file, not a copy in site/.
     (out_dir / "avatars").mkdir(exist_ok=True)
     for entry in entries:
         avatar = entry.get("avatar")
@@ -426,7 +426,7 @@ def main() -> int:
 
     total = sum(e["package"]["size_bytes"] for e in entries)
     print(
-        f"[build-site] wrote {out_dir} | {len(entries)} agents | "
+        f"[build-site] wrote {out_dir} | {len(entries)} bots | "
         f"{meta['page_count']} page shard(s) of {meta['page_size']} | build {build_id} | "
         f"{total / 1024:.0f} KiB of packages"
     )

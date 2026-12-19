@@ -24,7 +24,7 @@ Turns a research question into a sourced, structured research brief.
 
 ## Usage
 
-Ask the agent a research question and a time bound. It returns a Markdown
+Ask this bot a research question and a time bound. It returns a Markdown
 brief with inline citations, a confidence level per section, and an explicit
 list of open questions.
 

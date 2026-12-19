@@ -387,7 +387,7 @@ def load_trusted_keys(repo_root: Path) -> dict:
     A package counts as "distributed through the official channel" when it
     verifies AND its signer fingerprint appears here.
 
-    This is a distribution-channel marker, not an endorsement of the agent's
+    This is a distribution-channel marker, not an endorsement of the bot's
     quality. See docs/trust-model.md.
     """
     path = repo_root / TRUSTED_KEYS_PATH

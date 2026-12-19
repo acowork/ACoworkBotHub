@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack an agent directory into a signed .bot package.
+"""Pack a bot directory into a signed .bot package.
 
 The package layout and the Signing Block V2 layout are byte-compatible with
 the ACowork main repo (core/acowork-sign), so packages produced here verify
@@ -130,7 +130,7 @@ def pack_agent(agent_dir: Path, out_dir: Path, key_path: Path | None,
     # Stored, not deflated: deflate output depends on the zlib that the
     # interpreter links, which differs between a workstation and a CI image.
     # Measured cost across the whole registry is 1.39x (525 KB -> 732 KB for
-    # eight agents), which buys "any machine produces the same bytes".
+    # eight bots), which buys "any machine produces the same bytes".
     buffer = BytesIO()
     date_time = buildtime.zip_date(epoch)
     with zipfile.ZipFile(buffer, "w") as zf:

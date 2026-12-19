@@ -312,7 +312,7 @@ summary:
 
 ```
 - registry publish: true
-- agents packed: 1
+- bots packed: 1
 - site deploy: true
 - registry digest: 2a80cb016e649c31
 ```

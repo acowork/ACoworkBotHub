@@ -1,5 +1,5 @@
 /* ==========================================================
-   ACowork Agent Hub — client-side browse
+   ACowork Bot Hub — client-side browse
    ==========================================================
    No backend, no build step, no npm dependency.
 
@@ -26,7 +26,7 @@
 
   /* How many cards may exist in the DOM at once. Paging controls the
      network; this controls the render cost. Without it, a search matching
-     thousands of agents would still freeze the tab. */
+     thousands of bots would still freeze the tab. */
   var RENDER_WINDOW = 96;
 
   var meta = null;
@@ -268,12 +268,12 @@
       add(meta2, 'span', 'ah-chip ah-chip--origin',
           a.origin.upstream_author ? 'from ' + a.origin.upstream_author : 'third-party');
     }
-    // The signing channel is not on the card: eight agents in a row all saying
+    // The signing channel is not on the card: eight bots in a row all saying
     // "official channel" is noise, and the browser's own trust is not what a
     // badge grants. It stays in the detail panel and in the channel filter.
 
     // Permissions are deliberately NOT on the card. The list is long, it is
-    // the same for most agents, and it pushed the card to twice the height of
+    // the same for most bots, and it pushed the card to twice the height of
     // what a browsing card should be. It is one of the first things shown in
     // the detail panel, where there is room to read it.
 

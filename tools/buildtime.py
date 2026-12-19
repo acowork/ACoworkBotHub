@@ -31,8 +31,8 @@ Precedence
     git: last commit touching the path     ->  the normal case, in CI and locally
     1980-01-01                             ->  fallback (no git, untracked tree)
 
-The git rule is per-path on purpose: an agent is stamped with the commit that
-last changed *that agent*, so an unrelated commit elsewhere in the repo does not
+The git rule is per-path on purpose: a bot is stamped with the commit that
+last changed *that bot*, so an unrelated commit elsewhere in the repo does not
 move its bytes. The floor is 1980-01-01 because the MS-DOS timestamp in a zip
 entry cannot represent anything earlier.
 
@@ -82,7 +82,7 @@ def _git_commit_epoch(path) -> int | None:
 def resolve_epoch(path=None, override: int | None = None) -> tuple[int, str]:
     """Return (epoch_seconds, origin) - `origin` is a human-readable source.
 
-    `path` is the directory whose history should provide the stamp (an agent
+    `path` is the directory whose history should provide the stamp (a bot
     directory). Pass None for a repository-level artifact such as the index,
     which is stamped with the commit that built it.
     """

@@ -1,5 +1,5 @@
 {
-  "$comment": "Trust anchors for the official distribution channel. A package counts as official-channel when it verifies AND its signer fingerprint appears here with status 'active'. This is a distribution marker, not an endorsement of the agent's quality. See docs/trust-model.md.",
+  "$comment": "Trust anchors for the official distribution channel. A package counts as official-channel when it verifies AND its signer fingerprint appears here with status 'active'. This is a distribution marker, not an endorsement of the bot's quality. See docs/trust-model.md.",
   "schema_version": 1,
   "channel": "acowork-official",
   "keys": [

@@ -1,7 +1,7 @@
 {
-  "$comment": "JSON Schema for the `manifest.toml` of an agent package, mirroring the main repo's `acowork_core::AgentManifest` (core/acowork-core/src/manifest.rs). This file is a MIRROR, not an invention: every property here exists in the main repo with the same name, type and constraint. Community-specific metadata does NOT live here — it lives in `hub.json` (see schema/hub.schema.json), because the main repo re-serialises the parsed manifest on clone/upgrade and would silently drop unknown top-level fields.",
+  "$comment": "JSON Schema for the `manifest.toml` of a bot package, mirroring the main repo's `acowork_core::AgentManifest` (core/acowork-core/src/manifest.rs). This file is a MIRROR, not an invention: every property here exists in the main repo with the same name, type and constraint. Community-specific metadata does NOT live here — it lives in `hub.json` (see schema/hub.schema.json), because the main repo re-serialises the parsed manifest on clone/upgrade and would silently drop unknown top-level fields.",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Agent package manifest.toml",
+  "title": "Bot package manifest.toml",
   "description": "Schema for bots/<owner>/<name>/manifest.toml, parsed from TOML into JSON before validation. This is a faithful mirror of the main repo's AgentManifest; it must not drift from it.",
   "type": "object",
   "required": [
@@ -27,11 +27,11 @@
     "name": {
       "type": "string",
       "minLength": 1,
-      "description": "Human-readable name. The main repo uses this as the agent's short display label (e.g. \"Docs\", \"PM\", \"QA\"), so it is NOT required to match the hub's directory slug. The hub never rewrites it."
+      "description": "Human-readable name. The main repo uses this as the bot's short display label (e.g. \"Docs\", \"PM\", \"QA\"), so it is NOT required to match the hub's directory slug. The hub never rewrites it."
     },
     "role": {
       "type": "string",
-      "description": "Agent role / job title, e.g. `Project Manager`. Shown in the UI. The hub requires this for community agents — it is core identity information, not decoration."
+      "description": "Bot role / job title, e.g. `Project Manager`. Shown in the UI. The hub requires this for community bots — it is core identity information, not decoration."
     },
     "avatar": {
       "type": "string",
@@ -44,7 +44,7 @@
     "description": {
       "type": "string",
       "minLength": 1,
-      "description": "Short description of what the agent does."
+      "description": "Short description of what the bot does."
     },
     "author": {
       "type": "string",
@@ -54,7 +54,7 @@
     "runtime_version": {
       "type": "string",
       "minLength": 1,
-      "description": "Minimum compatible Agent Runtime version, e.g. `0.1.0`."
+      "description": "Minimum compatible Bot Runtime version, e.g. `0.1.0`."
     },
     "labels": {
       "type": "array",
@@ -70,7 +70,7 @@
     },
     "identity_deps": {
       "type": "array",
-      "description": "System Agent identity fields this agent depends on, e.g. `[\"language\", \"timezone\"]`.",
+      "description": "System Bot identity fields this bot depends on, e.g. `[\"language\", \"timezone\"]`.",
       "items": { "type": "string" }
     },
     "permissions": {
@@ -98,7 +98,7 @@
           },
           "value": {
             "type": ["string", "null"],
-            "description": "Optional scope: a URL for Network, a path for the filesystem permissions, an agent id for the intent permissions, a URL pattern for RagQuery."
+            "description": "Optional scope: a URL for Network, a path for the filesystem permissions, a bot id for the intent permissions, a URL pattern for RagQuery."
           }
         }
       }
@@ -185,7 +185,7 @@
           },
           "tools": {
             "type": "array",
-            "description": "Tool-name whitelist the agent expects.",
+            "description": "Tool-name whitelist the bot expects.",
             "items": { "type": "string" }
           },
           "required": {
@@ -201,7 +201,7 @@
     },
     "capabilities": {
       "type": "object",
-      "description": "Capability advertisements for Intent routing. A capability is an outward contract other agents address through an intent; a skill is an internal workflow. The relation is many-to-many via `skills`.",
+      "description": "Capability advertisements for Intent routing. A capability is an outward contract other bots address through an intent; a skill is an internal workflow. The relation is many-to-many via `skills`.",
       "additionalProperties": {
         "type": "object",
         "required": ["description"],
@@ -314,7 +314,7 @@
     },
     "resources": {
       "type": "object",
-      "description": "Resource limits for the agent process.",
+      "description": "Resource limits for the bot process.",
       "additionalProperties": false,
       "properties": {
         "max_memory_mb": { "type": "integer" },

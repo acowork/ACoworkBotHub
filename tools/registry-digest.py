@@ -5,7 +5,7 @@ anything has to be packed, signed or released at all.
 Why this exists
 ---------------
 A push to `main` is not evidence that the registry changed. Most pushes touch
-the site, the docs, or the tooling; some reformat an agent's README; some
+the site, the docs, or the tooling; some reformat a bot's README; some
 revert a change back to bytes that are already published. Every one of those
 pushes used to re-pack, re-sign and re-upload every package. That is not just
 slow: it re-signs identical content with a new `signing_time`, so the published
@@ -22,7 +22,7 @@ digest covers all three:
   is the single definition of "what is in a package", so the digest cannot
   disagree with the packer about it).
 * *builder* — the code and schema that turn a tree into a package and an index.
-  A packer fix changes published bytes without changing any agent, so it must
+  A packer fix changes published bytes without changing any bot, so it must
   force a republish.
 * *signing key* — the same content signed by a different key is a different
   published artifact and a different trust claim.
@@ -39,7 +39,7 @@ Usage
 
 `--changed-out` receives one agent_id per line: the packages to rebuild. An
 empty file means "reuse every published package", which is only ever true when
-the agents themselves changed. A builder or signer change lists **every** agent,
+the bots themselves changed. A builder or signer change lists **every** bot,
 because published packages made by different code or a different key are not
 reusable. A missing baseline means "full build".
 """
@@ -62,7 +62,7 @@ import pack  # noqa: E402
 SCHEMA_VERSION = 1
 
 #: Files whose bytes shape the published artifacts. A change here means the
-#: registry must be rebuilt even if no agent changed.
+#: registry must be rebuilt even if no bot changed.
 BUILDER_FILES = (
     "tools/pack.py",
     "tools/buildtime.py",
@@ -95,7 +95,7 @@ def sha256_text(data: bytes) -> str:
 
 
 def agent_dirs(agents_root: Path) -> list[Path]:
-    """Every agent package directory in the hub, in a deterministic order."""
+    """Every bot package directory in the hub, in a deterministic order."""
     if not agents_root.is_dir():
         return []
     found: list[Path] = []
@@ -112,7 +112,7 @@ def source_digest(agent_dir: Path) -> str:
     """Digest of the exact file set the packer puts into the package.
 
     Reusing `pack.collect_files` is the point: the gate and the packer cannot
-    drift on what counts as the content of an agent.
+    drift on what counts as the content of a bot.
     """
     lines = [
         f"{name}:{sha256_bytes(path.read_bytes())}" for name, path in pack.collect_files(agent_dir)
@@ -192,7 +192,7 @@ def build_digest_doc(packages_dir: Path | None, key_path: Path | None) -> dict:
 
 
 def compare(baseline_path: Path, current: dict) -> tuple[list[str], list[str]]:
-    """Return (changed agent ids, human-readable reasons the registry moved).
+    """Return (changed bot ids, human-readable reasons the registry moved).
 
     Reporting the component that moved matters: "registry changed" is not
     actionable, "the builder changed" or "the signer changed" is. It also
@@ -223,7 +223,7 @@ def compare(baseline_path: Path, current: dict) -> tuple[list[str], list[str]]:
     base_agents = baseline.get("agents", {})
     removed = sorted(set(base_agents) - set(current["agents"]))
     if removed:
-        reasons.append(f"{len(removed)} agent(s) removed: {', '.join(removed[:5])}")
+        reasons.append(f"{len(removed)} bot(s) removed: {', '.join(removed[:5])}")
 
     changed = []
     for agent_id, info in current["agents"].items():
@@ -236,12 +236,12 @@ def compare(baseline_path: Path, current: dict) -> tuple[list[str], list[str]]:
         ):
             changed.append(agent_id)
     if changed:
-        reasons.append(f"{len(changed)} agent(s) changed content or version")
+        reasons.append(f"{len(changed)} bot(s) changed content or version")
 
     # An envelope change (builder or signer) means every published package was
     # produced by code or a key that is no longer current. Reusing them would
     # leave the registry holding two generations of package forever: a builder
-    # that starts emitting a new section would never reach the agents whose
+    # that starts emitting a new section would never reach the bots whose
     # data did not change. So the whole set is rebuilt — rare, bounded, and the
     # only way "published bytes come from this builder" stays true.
     envelope = any(r.startswith("builder changed") or r.startswith("signer rotated")
@@ -254,10 +254,10 @@ def compare(baseline_path: Path, current: dict) -> tuple[list[str], list[str]]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", help=f"write the digest here (e.g. dist/{DIGEST_FILE})")
-    ap.add_argument("--packages", help="package directory, to record published sha256 per agent")
+    ap.add_argument("--packages", help="package directory, to record published sha256 per bot")
     ap.add_argument("--key", help="signing key, to record the signer fingerprint")
     ap.add_argument("--compare", metavar="BASELINE", help="baseline digest file to diff against")
-    ap.add_argument("--changed-out", help="write changed agent ids here, one per line")
+    ap.add_argument("--changed-out", help="write changed bot ids here, one per line")
     args = ap.parse_args(argv)
 
     key_path = Path(args.key) if args.key else None
@@ -298,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         for reason in reasons:
             print(f"[registry-digest] why: {reason}")
         print(
-            f"[registry-digest] {len(changed)} of {doc['agent_count']} agent(s) need packing; "
+            f"[registry-digest] {len(changed)} of {doc['agent_count']} bot(s) need packing; "
             f"publish {'REQUIRED' if publish else 'NOT NEEDED'}"
         )
         # Exit code 2 = "nothing to publish", so a workflow can branch on it
@@ -314,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[registry-digest] wrote {out.relative_to(REPO_ROOT)}")
 
     print(
-        f"[registry-digest] {doc['agent_count']} agent(s), "
+        f"[registry-digest] {doc['agent_count']} bot(s), "
         f"builder {doc['builder_digest'][:12]}, digest {doc['registry_digest'][:12]}"
     )
     return 0
