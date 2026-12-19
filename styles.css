@@ -1,0 +1,494 @@
+/* ==========================================================
+   ACowork Agent Hub — styles
+   ==========================================================
+   Self-contained: the hub page must not depend on a file in
+   the marketing site repo, or the two deployments could drift
+   apart visually. The token values below are the same palette
+   the main site uses.
+   ========================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/Inter-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/JetBrainsMono-Variable.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --brand-1: #f7c948;
+  --brand-2: #f0a92e;
+  --brand-3: #ff8a3d;
+  --brand-grad: linear-gradient(135deg, #f7c948 0%, #f0a92e 55%, #ff8a3d 100%);
+  /* functional accent — the desktop app's highlight blue, shared with the
+     landing page. --accent is what links and focus rings are drawn with, so
+     it lightens in dark mode; --accent-solid is the pill fill, which stays
+     the same blue in both themes because the text on it is always white. */
+  --accent:        #2563eb;
+  --accent-solid:  #2563eb;
+  --accent-ink:    #ffffff;
+  --accent-soft:   #eaf1fe;
+  --green:     #1d8a5a;
+  --blue:      #4d7cf3;
+  /* surfaces */
+  --bg:        #ffffff;
+  --bg-1:      #ffffff;
+  --bg-2:      #f7f8fa;
+  --bg-3:      #eceef2;
+  --line:      #ececef;
+  --line-2:    #e1e4ea;
+  /* text */
+  --text:      #171719;
+  --text-dim:  #4d5663;
+  --text-mute: #7a8290;
+  --primary:        var(--brand-2);
+  --primary-hover:  #f5b340;
+  --ok:             #1d8a5a;
+  --warn:           #b45309;
+  --danger:         #c0392b;
+  /* one radius scale - mirrors the desktop/mobile clean-style tiers
+     sm (10px): inline code, tags, chips
+     md (14px): inputs, selects, small cards
+     lg (18px): panels, cards, list rows
+     xl (24px): dialogs, modal sheets, top-level frames
+     pill: buttons, pills, avatars, toggles - every interactive control
+           is a capsule, as in the desktop clean-style */
+  --radius-sm: 10px;
+  --radius:    14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  /* hairline + ambient shadows */
+  --shadow-soft: 0 1px 2px rgba(15,23,42,.04);
+  --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  --shadow-lift: 0 2px 4px rgba(15,23,42,.05), 0 16px 40px rgba(15,23,42,.10);
+  --container: 1200px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6;
+  color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: inherit; text-decoration: none; }
+code, pre, .ah-card__sha {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+code.inline {
+  font-size: .85em; background: var(--bg-3); border: 1px solid var(--line-2);
+  padding: 1px 6px; border-radius: var(--radius-sm);
+}
+.container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+.section { padding: 56px 0; }
+
+/* The browse block follows the hero. It gets a hairline and a much smaller
+   top padding: the empty band between the intro text and the search box was
+   the largest gap on the page and it separated two things that belong
+   together - the list and the control that filters it. */
+.ah-browse {
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.section--alt { background: var(--bg-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__inner { display: flex; align-items: center; gap: 24px; height: 64px; }
+.nav__brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.nav__brand:hover { color: var(--text); }
+.nav__logo { height: 40px; width: auto; }
+.nav__tag {
+  font-size: .78rem; font-weight: 500; letter-spacing: .02em;
+  color: var(--text-mute); border-left: 1px solid var(--line-2); padding-left: 10px;
+}
+.nav__links { display: flex; gap: 28px; margin-left: 20px; flex: 1; }
+.nav__links a { color: var(--text-dim); font-size: .94rem; font-weight: 500; transition: color .2s ease; }
+.nav__links a:hover { color: var(--text); }
+.nav__links a[aria-current="page"] { color: var(--text); }
+.nav__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.nav__social { display: inline-flex; align-items: center; gap: 2px; }
+.nav__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: var(--radius-pill);
+  color: var(--text-dim);
+  transition: color .15s ease, background .15s ease;
+}
+.nav__icon:hover { color: var(--text); background: var(--bg-2); }
+.nav__icon svg { display: block; width: 20px; height: 20px; }
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; border-radius: var(--radius-pill); border: 1px solid transparent;
+  font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.btn--sm { padding: 7px 13px; font-size: .85rem; }
+.btn--primary {
+  background: var(--brand-grad); color: #1a1500;
+  box-shadow: 0 6px 18px -8px rgba(240,169,46,.75);
+}
+.btn--primary:hover { filter: brightness(1.06); color: #1a1500; }
+.btn--ghost {
+  background: var(--bg-1); border-color: var(--line-2); color: var(--text-dim);
+  box-shadow: var(--shadow-soft);
+}
+.btn--ghost:hover { background: var(--bg-2); color: var(--text); }
+
+/* ---------- hero ---------- */
+
+/* The hero is orientation, not content. It is kept short so the search box and
+   the agent list - the things people came for - sit above the fold. */
+.ah-hero { padding: 26px 0 16px; }
+.ah-hero h1 {
+  margin: 0 0 8px; font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.25;
+  letter-spacing: -.015em; font-weight: 600;
+  background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ah-lead { margin: 0 0 10px; font-size: 1rem; color: var(--text-dim); max-width: 68ch; }
+.ah-facts {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 8px 26px; color: var(--text-mute); font-size: .92rem;
+}
+.ah-facts strong { color: var(--text); }
+
+/* ---------- toolbar ---------- */
+
+.ah-toolbar {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 16px;
+}
+.ah-search { position: relative; flex: 1 1 320px; }
+.ah-search input {
+  width: 100%; padding: 12px 40px 12px 16px;
+  font: inherit; font-size: .95rem; color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--radius-pill);
+}
+.ah-search input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.ah-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border: 0; border-radius: var(--radius-pill); cursor: pointer;
+  background: transparent; color: var(--text-mute); font-size: 1.3rem; line-height: 1;
+}
+.ah-clear:hover { background: var(--bg-3); color: var(--text); }
+.ah-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ah-field { display: flex; align-items: center; gap: 7px; }
+.ah-field__label { font-size: .8rem; color: var(--text-mute); }
+.ah-field select {
+  font: inherit; font-size: .88rem; color: var(--text);
+  background-color: var(--bg-1); border: 1px solid var(--line-2); border-radius: var(--radius-pill);
+  padding: 8px 36px 8px 12px;
+}
+.ah-field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- facets ---------- */
+
+.ah-facets { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.ah-cats, .ah-labels { display: flex; flex-wrap: wrap; gap: 7px; }
+.ah-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: var(--radius-pill); cursor: pointer;
+  font: inherit; font-size: .82rem; line-height: 1.4;
+  background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text-dim);
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.ah-chip:hover:not(:disabled) { background: var(--bg-3); color: var(--text); }
+.ah-chip:disabled { opacity: .4; cursor: default; }
+.ah-chip.is-active {
+  background: var(--accent-solid); border-color: var(--accent-solid);
+  color: var(--accent-ink); font-weight: 600;
+}
+.ah-chip--label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .76rem; }
+.ah-chip--pub { color: var(--text-dim); }
+.ah-chip--perm { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; }
+.ah-chip--cap { font-size: .74rem; padding: 3px 8px; color: var(--text-dim); background: var(--bg-1); }
+.ah-chip--risk { color: var(--warn); border-color: rgba(180,83,9,.28); background: #fdf5e7; }
+/* Provenance, not severity: neutral ink, marked by the border. A third-party
+   package is not a warning about the package — it is a fact about its author. */
+.ah-chip--origin { color: var(--text-mute); border-style: dashed; background: var(--bg-1); }
+
+/* ---------- status ---------- */
+
+.ah-status { margin: 0 0 16px; font-size: .88rem; color: var(--text-mute); }
+
+/* ---------- grid ---------- */
+
+.ah-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+.ah-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 16px; background: var(--bg-1);
+  border: 1px solid var(--line-2); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: border-color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.ah-card:hover {
+  border-color: var(--line-2); transform: translateY(-3px);
+  background: var(--bg-1); box-shadow: var(--shadow-card);
+}
+.ah-card__head { display: flex; align-items: center; gap: 10px; }
+.ah-card__avatar {
+  width: 36px; height: 36px; border-radius: var(--radius-pill); object-fit: cover;
+  background: var(--bg-3); border: 1px solid var(--line-2); flex: 0 0 auto;
+}
+.ah-card__avatar--initials {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .98rem; color: var(--text-dim);
+}
+.ah-card__title { min-width: 0; }
+.ah-card__name { margin: 0; font-size: .98rem; line-height: 1.25; }
+.ah-card__role { margin: 2px 0 0; font-size: .8rem; color: var(--text-mute); }
+.ah-card__deprecated {
+  padding: 8px 10px; border-radius: var(--radius-sm); font-size: .82rem;
+  background: #fdf5e7; border: 1px solid rgba(180,83,9,.22); color: var(--warn);
+}
+.ah-card__desc {
+  margin: 0; font-size: .86rem; line-height: 1.45; color: var(--text-dim);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ah-card__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.ah-card__caps { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ah-card__more { font-size: .78rem; color: var(--text-mute); }
+.ah-card__foot {
+  margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px;
+}
+.ah-card__size { font-size: .8rem; color: var(--text-mute); }
+.ah-card__version {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .76rem;
+  color: var(--text-dim); background: var(--bg-2);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 2px 7px;
+}
+.ah-card__sha { font-size: .72rem; color: var(--text-mute); }
+.ah-card__foot .btn { margin-left: auto; }
+
+/* ---------- states ---------- */
+
+.ah-skeleton { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.ah-card--skeleton {
+  min-height: 240px; border-color: transparent;
+  background: linear-gradient(100deg, var(--bg-2) 60%, var(--bg-3) 80%, var(--bg-2) 100%);
+  background-size: 200% 100%; animation: ah-shimmer 1.2s linear infinite;
+}
+@keyframes ah-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.ah-empty, .ah-error {
+  padding: 44px 24px; text-align: center;
+  background: var(--bg-2); border: 1px dashed var(--line-2); border-radius: var(--radius-lg);
+  color: var(--text-dim);
+}
+.ah-empty h3, .ah-error h3 { margin: 0 0 8px; }
+.ah-error__hint { font-size: .86rem; color: var(--text-mute); }
+
+/* ---------- submit ---------- */
+
+.code {
+  margin: 0 0 20px; padding: 14px 16px; background: var(--bg-3);
+  border: 1px solid var(--line-2); border-radius: var(--radius); font-size: .82rem; line-height: 1.6;
+  overflow-x: auto; color: var(--text);
+}
+.c-cmd { color: #b45309; font-weight: 600; }
+.c-var { color: var(--green); }
+.ah-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- footer ---------- */
+
+.footer { background: var(--bg-1); border-top: 1px solid var(--line); padding: 32px 0; }
+.footer a { color: var(--text-dim); }
+.footer a:hover { color: var(--text); }
+.footer p { margin: 0; font-size: .88rem; color: var(--text-mute); }
+.footer__icp { font-size: .8rem; }
+.footer__icp + p { margin-top: 6px; }
+
+/* clean-style: light by default, same as the desktop and mobile apps. */
+
+@media (max-width: 720px) {
+  .nav__links { display: none; }
+  .ah-hero { padding: 20px 0 14px; }
+  .ah-grid, .ah-skeleton { grid-template-columns: 1fr; }
+  .container { padding: 0 16px; }
+}
+
+/* ---------- sharded browse: paging, clickable cards, detail panel ---------- */
+
+.ah-card { cursor: pointer; }
+.ah-card:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+
+.ah-more { display: block; margin: 20px auto 0; }
+
+/* ---------- the detail modal ---------- */
+
+/* The detail used to be a block that appeared under the grid. Whoever clicked
+   a card saw nothing happen where they were looking, and the content landed
+   below the fold. It is a centred modal now: the click and the result are in
+   the same place, and the backdrop makes it obvious there is a layer on top. */
+
+.ah-modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.ah-modal[hidden] { display: none; }
+body.ah-modal-open { overflow: hidden; }
+.ah-modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(15,23,42,.34);
+  backdrop-filter: blur(3px);
+  animation: ah-fade .16s ease;
+}
+.ah-modal__panel {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(84vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: ah-rise .18s ease;
+}
+@keyframes ah-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ah-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.ah-detail {
+  position: relative;
+  padding: 22px 24px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lift);
+}
+
+.ah-detail__close {
+  position: absolute; top: 8px; right: 12px;
+  border: 0; background: none; color: var(--text-dim);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.ah-detail__close:hover { color: var(--text); }
+
+.ah-detail__head { display: flex; align-items: center; gap: 12px; padding-right: 28px; }
+.ah-detail__desc { margin: 12px 0 0; color: var(--text-dim); }
+.ah-detail__section { margin-top: 18px; }
+.ah-detail__section h4 {
+  margin: 0 0 8px; font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-mute);
+}
+.ah-detail__caps { margin: 0; padding-left: 18px; }
+.ah-detail__caps li { margin: 4px 0; color: var(--text-dim); }
+.ah-detail__caps strong { color: var(--text); }
+.ah-detail__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ah-detail__ids {
+  display: grid; grid-template-columns: max-content 1fr;
+  gap: 2px 14px; margin: 14px 0 0; font-size: 13px;
+}
+.ah-detail__ids dt { color: var(--text-mute); }
+.ah-detail__ids dd { margin: 0; color: var(--text); }
+.ah-detail__sha {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; word-break: break-all;
+}
+
+.ah-detail__loading { color: var(--text-mute); }
+.ah-detail__links { margin-top: 18px; }
+.ah-link { color: var(--accent); font-weight: 500; }
+.ah-link:hover { text-decoration: underline; }
+
+/* ==========================================================
+   ACowork capsule rule — mirrors the desktop clean-style
+   ------------------------------------------------------
+   Interactive controls are FULL PILLS; surfaces keep the tier
+   radius. This contrast is the clean-style signature: a pill
+   button sitting on an 18px panel.
+
+   Excluded:
+   - .card (the gallery's option card is a <button> but reads
+     as a card, not a control)
+   - textarea (a half-height radius on a tall multi-line box
+     is a stadium)
+   - checkbox / radio / range (native geometry, not a surface)
+   ========================================================== */
+.btn,
+button:not(.card),
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select {
+  border-radius: var(--radius-pill);
+}
+
+/* capsule select — own chevron, inset from the edge (native one hugs the border) */
+select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a8290' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px 14px;
+  padding-right: 38px;
+}
+select::-ms-expand { display: none; }
+
+/* ---------- dark surface: mirrors the desktop clean-style dark tokens ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:      hsl(240 3.8% 8%);
+  --bg-1:    hsl(240 5% 10%);
+  --bg-2:    hsl(240 3.8% 12%);
+  --bg-3:    hsl(240 3.8% 16.7%);
+  --line:    hsl(0 0% 13%);
+  --line-2:  hsl(0 0% 20%);
+  --text:    hsl(0 0% 90%);
+  --text-dim:hsl(0 0% 80%);
+  --text-mute:hsl(0 0% 65%);
+  --accent:      hsl(217 92% 68%);
+  --accent-solid: hsl(221 72% 48%);
+  --accent-soft: hsl(222 40% 18%);
+  --ok:      hsl(152 48% 52%);
+  --warn:    hsl(45 96% 60%);
+  --danger:  hsl(0 91% 71%);
+  --green:   hsl(152 48% 52%);
+  --blue:    hsl(217 91% 68%);
+  --primary-hover: #f5b340;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);
+}
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm); color: var(--text-mute);
+  transition: background .18s ease, color .18s ease;
+}
+.theme-toggle:hover { background: var(--bg-2); color: var(--text); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* dark nav plate — the translucent white one reads as a glare band */
+html[data-theme="dark"] .nav { background: hsl(240 3.8% 8% / .78); }
+
+/* wordmark: the light one is dark ink and disappears on the dark nav */
+.nav__logo--dark { display: none; }
+html[data-theme="dark"] .nav__logo--light { display: none; }
+html[data-theme="dark"] .nav__logo--dark { display: block; }
