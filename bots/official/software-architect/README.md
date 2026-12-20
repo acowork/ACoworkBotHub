@@ -39,7 +39,7 @@ Read them before you install:
 ## Provenance
 
 - **Bot id**: `com.acowork.software-architect`
-- **Version**: `1.2.8`
+- **Version**: `1.2.9`
 - **Author**: ACowork Team
 - **Source**: [`bots/software-architect-bot`](https://github.com/acowork/ACowork/tree/master/bots/software-architect-bot) in the ACowork main repo
 - **License**: Apache-2.0

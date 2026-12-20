@@ -1,6 +1,6 @@
 # QA
 
-A quality assurance and quality management agent skilled in quality strategy, test planning, test case design, defect triage, regression management, release acceptance, and continuous quality improvement.
+A quality assurance and quality management bot skilled in quality strategy, test planning, test case design, defect triage, regression management, release acceptance, and continuous quality improvement.
 
 ## Install
 
@@ -42,7 +42,7 @@ Read them before you install:
 ## Provenance
 
 - **Bot id**: `com.acowork.quality-assurance`
-- **Version**: `1.2.8`
+- **Version**: `1.2.9`
 - **Author**: ACowork Team
 - **Source**: [`bots/quality-assurance-bot`](https://github.com/acowork/ACowork/tree/master/bots/quality-assurance-bot) in the ACowork main repo
 - **License**: Apache-2.0
