@@ -192,6 +192,10 @@
             "type": "boolean",
             "description": "Soft requirement: unmet never blocks startup. The gap is shown in the Tools panel."
           },
+          "auto_activate": {
+            "type": "boolean",
+            "description": "Activate the server as soon as it reaches the agent's catalog, instead of waiting for the user's recommendation tick. Legal on the hosted form only (the main repo's validate rejects it elsewhere); one-shot and reversible via the runtime's auto_activated marker."
+          },
           "why": {
             "type": "string",
             "description": "Author's reason, shown verbatim in the Tools panel."
