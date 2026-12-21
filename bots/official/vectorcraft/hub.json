@@ -1,0 +1,14 @@
+{
+  "publisher": {
+    "id": "acowork:official",
+    "display_name": "ACowork",
+    "homepage": "https://acowork.ai"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/acowork/ACowork",
+  "mirror": {
+    "source_repo": "acowork/ACowork",
+    "source_path": "bots/vectorcraft-bot",
+    "source_commit": "0bebe8416ce5338d1ebf8efd1144739657bf8190"
+  }
+}
