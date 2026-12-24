@@ -33,6 +33,10 @@
   --theme-2: #3478b8;
   --theme-3: #4a86bd;
   --theme-grad: linear-gradient(135deg, #2f6ba4 0%, #3478b8 55%, #4a86bd 100%);
+  /* --theme-grad paints text and links; --theme-fill paints the surface a
+     white label sits on. They are the same ramp in light mode and split in
+     dark, where the two jobs pull in opposite directions. */
+  --theme-fill: var(--theme-grad);
   /* functional accent — the desktop app's highlight blue, shared with the
      landing page. --accent is what links and focus rings are drawn with, so
      it lightens in dark mode; --accent-solid is the pill fill, which stays
@@ -153,7 +157,7 @@ code.inline {
 }
 .btn--sm { padding: 7px 13px; font-size: .85rem; }
 .btn--primary {
-  background: var(--theme-grad); color: var(--accent-ink);
+  background: var(--theme-fill); color: var(--accent-ink);
   box-shadow: 0 6px 18px -8px rgba(52,120,184,.5);
 }
 .btn--primary:hover { filter: brightness(1.06); color: var(--accent-ink); }
@@ -464,9 +468,19 @@ html[data-theme="dark"] {
   --text:    hsl(216 20% 92%);
   --text-dim:hsl(216 16% 78%);
   --text-mute:hsl(216 13% 64%);
-  --accent:      hsl(209 45% 66%);
-  --accent-solid: hsl(209 42% 46%);
-  --accent-soft: hsl(213 22% 20%);
+  --accent:      hsl(209 58% 70%);
+  --accent-solid: hsl(209 55% 40%);
+  --accent-soft: hsl(211 28% 20%);
+  --theme-1: hsl(209 55% 60%);
+  --theme-2: hsl(209 58% 70%);
+  --theme-3: hsl(209 62% 78%);
+  --theme-grad: linear-gradient(135deg, hsl(209 55% 60%) 0%, hsl(209 58% 70%) 55%, hsl(209 62% 78%) 100%);
+  /* and the same hue as a FILL, for anything that carries white text. In
+     light mode --theme-fill is just --theme-grad; in dark it has to go the
+     other way, because a lifted blue behind white glyphs is what read as
+     'can't see the text'. Deepest stop 30%, lightest 46%: white clears 4.5:1
+     across the whole pill. */
+  --theme-fill: linear-gradient(135deg, hsl(209 52% 30%) 0%, hsl(209 55% 38%) 55%, hsl(209 58% 46%) 100%);
   --theme-1: hsl(209 40% 56%);
   --theme-2: hsl(209 45% 66%);
   --theme-3: hsl(209 50% 74%);
