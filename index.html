@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)" />
+
+  <title>Bot Hub &mdash; ACowork</title>
+  <meta name="description" content="The ACowork bot registry — every .bot package, official or community, signed and searchable by role, capability and label." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ACowork Bot Hub" />
+  <meta property="og:description" content="Signed .bot packages for ACowork — one searchable registry, official and community alike." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://hub.acowork.cn/" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="styles.css?v=7020b6d62566" />
+  <script>
+  // Theme: follow the system until the visitor chooses, then remember it.
+  // Runs before paint so a dark visitor never sees a white flash.
+  (function () {
+    var KEY = 'acowork-theme', root = document.documentElement;
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    // ?theme=dark|light lets a link or a review pass force a scheme for that load.
+    var param = new URLSearchParams(location.search).get('theme');
+    var forced = (param === 'dark' || param === 'light') ? param : null;
+    function apply(t) { root.setAttribute('data-theme', t); }
+    function label(t) {
+      var b = root.querySelector('.theme-toggle');
+      if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    apply(forced || stored() || (mq.matches ? 'dark' : 'light'));
+    // the button does not exist yet up here, so label it once the body is parsed
+    document.addEventListener('DOMContentLoaded', function () { label(root.getAttribute('data-theme')); });
+    mq.addEventListener('change', function (e) {
+      if (!stored() && !forced) { apply(e.matches ? 'dark' : 'light'); label(e.matches ? 'dark' : 'light'); }
+    });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.theme-toggle');
+      if (!b) return;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next); label(next);
+      try { localStorage.setItem(KEY, next); } catch (err) {}
+    });
+  })();
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="https://acowork.cn" aria-label="ACowork home">
+        <img src="assets/logo.svg" alt="ACowork" class="nav__logo nav__logo--light" height="40" />
+          <img src="assets/logo-dark.svg" alt="" aria-hidden="true" class="nav__logo nav__logo--dark" height="40" />
+        <span class="nav__tag">Bot Hub</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="https://acowork.cn">Home</a>
+        <a href="https://hub.acowork.cn" aria-current="page">Bot Hub</a>
+        <a href="https://gallery.acowork.cn">App Gallery</a>
+        <a href="https://github.com/acowork/ACoworkBotHub" target="_blank" rel="noopener">Submit</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        </button>
+
+        <div class="nav__social" aria-label="Community">
+          <a class="nav__icon" href="https://github.com/acowork/ACowork" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.34-1.77-1.34-1.77-1.1-.74.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.08 1.85 2.84 1.31 3.53 1 .11-.78.42-1.31.77-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="nav__icon" href="https://www.reddit.com/r/acowork/" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit r/acowork">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="#FF4500" d="M12 1.2C6.05 1.2 1.2 5.55 1.2 10.9c0 3.05 1.65 5.75 4.2 7.5L4.55 22.8l4-1.5c1.05.3 2.2.45 3.45.45 5.95 0 10.8-4.35 10.8-9.7S17.95 1.2 12 1.2z"/>
+              <ellipse cx="12" cy="11.35" rx="6.35" ry="5.55" fill="#fff"/>
+              <path fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" d="M12 5.9L14.55 2.7"/>
+              <circle cx="15.35" cy="2.25" r="1.45" fill="#fff"/>
+              <circle cx="9.45" cy="10.7" r="1.4" fill="#FF4500"/>
+              <circle cx="14.55" cy="10.7" r="1.4" fill="#FF4500"/>
+              <path fill="none" stroke="#1a1a1b" stroke-width="1.05" stroke-linecap="round" d="M9.3 13.55c.9 1.1 2.05 1.7 2.7 1.7s1.8-.6 2.7-1.7"/>
+            </svg>
+          </a>
+          <a class="nav__icon" href="https://discord.com/channels/1568537214730764400/1568537216852951062" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="ah-hero">
+      <div class="container">
+        <h1>Bot Hub</h1>
+        <p class="ah-lead">
+          Every bot below is a signed <code class="inline">.bot</code> package. Download one, import it
+          in the Desktop App, and it joins the same Gateway as your own bots.
+        </p>
+        <ul class="ah-facts" aria-label="What this page is">
+          <li><strong id="ah-count-total">&mdash;</strong> bots published</li>
+          <li>Open a bot to see the <strong>permissions</strong> it asks for &mdash; read them before you install</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section ah-browse" id="browse">
+      <div class="container">
+
+        <div class="ah-toolbar" role="search">
+          <div class="ah-search">
+            <input id="ah-q" type="search" placeholder="Search bots, roles, capabilities, skills…" aria-label="Search bots" autocomplete="off" />
+            <button id="ah-clear" type="button" class="ah-clear" hidden aria-label="Clear search">&times;</button>
+          </div>
+          <div class="ah-filters">
+            <label class="ah-field">
+              <span class="ah-field__label">Sort</span>
+              <select id="ah-sort" aria-label="Sort bots">
+                <option value="name">Name</option>
+                <option value="category">Category</option>
+                <option value="size">Package size</option>
+              </select>
+            </label>
+            <label class="ah-field">
+              <span class="ah-field__label">Channel</span>
+              <select id="ah-sig" aria-label="Filter by signing channel">
+                <option value="all">All</option>
+                <option value="official-channel">Official channel</option>
+                <option value="third-party">Third party</option>
+              </select>
+            </label>
+            <button id="ah-reset" type="button" class="btn btn--ghost btn--sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="ah-facets">
+          <div class="ah-cats" id="ah-cats" role="group" aria-label="Filter by category"></div>
+          <div class="ah-labels" id="ah-labels" role="group" aria-label="Filter by label"></div>
+        </div>
+
+        <p class="ah-status" id="ah-status" aria-live="polite"></p>
+
+        <div class="ah-grid" id="ah-grid"></div>
+
+        <button class="btn btn--ghost ah-more" id="ah-more" type="button" hidden>
+          Load more bots
+        </button>
+
+        <div class="ah-skeleton" id="ah-skeleton" aria-hidden="true">
+          <div class="ah-card ah-card--skeleton"></div>
+          <div class="ah-card ah-card--skeleton"></div>
+          <div class="ah-card ah-card--skeleton"></div>
+        </div>
+
+        <div class="ah-empty" id="ah-empty" hidden>
+          <h3>Nothing matches</h3>
+          <p>Try a different search term, or clear the filters.</p>
+        </div>
+
+        <div class="ah-error" id="ah-error" hidden>
+          <h3>The registry could not be loaded</h3>
+          <p id="ah-error-msg"></p>
+          <p class="ah-error__hint">
+            The registry data is generated by the release pipeline and served as shards
+            (<code class="inline">data/meta.json</code> &rarr; <code class="inline">data/pages/</code>).
+            The page deliberately embeds no copy of it, so it must be served over HTTP &mdash;
+            for example <code class="inline">python -m http.server</code> in the built site
+            directory. <code class="inline">file://</code> cannot load the shards.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section--alt" id="submit">
+      <div class="container">
+        <h2>Publish a bot</h2>
+        <p class="ah-lead">
+          The hub takes pull requests. You keep the source; the pipeline builds, signs and publishes
+          the package for you.
+        </p>
+        <pre class="code"><span class="c-cmd">git</span> clone https://github.com/acowork/ACoworkBotHub.git
+<span class="c-cmd">cd</span> ACoworkBotHub
+<span class="c-cmd">cp</span> -r bots/_template bots/<span class="c-var">your-name</span>/<span class="c-var">your-bot</span>
+<span class="c-cmd">python</span> tools/validate.py</pre>
+        <div class="ah-cta">
+          <a class="btn btn--primary" href="https://github.com/acowork/ACoworkBotHub/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribution guide</a>
+          <a class="btn btn--ghost" href="https://github.com/acowork/ACoworkBotHub/tree/main/bots/_template" target="_blank" rel="noopener">Template</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- The bot detail is a modal, not a section that appears under the
+       list. A card that opens something below the fold looks like a click
+       that did nothing, and the thing the user asked for is off-screen. -->
+  <div class="ah-modal" id="ah-modal" hidden>
+    <div class="ah-modal__backdrop" id="ah-modal-backdrop"></div>
+    <div class="ah-modal__panel" role="dialog" aria-modal="true" aria-label="Bot details">
+      <aside class="ah-detail" id="ah-detail"></aside>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <!-- 备案号只在国内站出现：CI 生成 esa-pages 快照时去掉 hidden，
+           国际站永远带 hidden。 -->
+      <p class="footer__icp" data-icp>上海创科信智能科技有限公司 &middot;
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备2026066420号</a></p>
+      <p>&copy; TranXon &mdash; <a href="https://acowork.cn">acowork.cn</a> &middot;
+        <a href="https://gallery.acowork.cn">App Gallery</a> &middot;
+        <a href="https://github.com/acowork/ACoworkBotHub" target="_blank" rel="noopener">ACoworkBotHub</a> &middot;
+        <a href="https://github.com/acowork/ACowork" target="_blank" rel="noopener">ACowork</a></p>
+    </div>
+  </footer>
+
+  <!-- The page loads its data in shards: data/meta.json (uncached, ~1 KiB)
+       declares the build, then data/pages/p###.json are fetched 48 cards at a
+       time and data/details/<agent_id>.json on demand. Nothing here embeds a
+       copy of the registry: an inline snapshot would be downloaded on every
+       visit even when the page ignores it, and it would go stale. -->
+  <script src="hub.js?v=7020b6d62566"></script>
+
+</body>
+</html>
