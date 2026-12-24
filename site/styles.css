@@ -25,32 +25,38 @@
   --brand-2: #f0a92e;
   --brand-3: #ff8a3d;
   --brand-grad: linear-gradient(135deg, #f7c948 0%, #f0a92e 55%, #ff8a3d 100%);
+  /* theme — the quiet blue ramp, shared with the landing page: same hue as
+     the app's highlight, saturation pulled from 83% to ~56% so nothing shouts. */
+  --theme-1: #2f6ba4;
+  --theme-2: #3478b8;
+  --theme-3: #4a86bd;
+  --theme-grad: linear-gradient(135deg, #2f6ba4 0%, #3478b8 55%, #4a86bd 100%);
   /* functional accent — the desktop app's highlight blue, shared with the
      landing page. --accent is what links and focus rings are drawn with, so
      it lightens in dark mode; --accent-solid is the pill fill, which stays
      the same blue in both themes because the text on it is always white. */
-  --accent:        #2563eb;
-  --accent-solid:  #2563eb;
+  --accent:        #3478b8;
+  --accent-solid:  #3478b8;
   --accent-ink:    #ffffff;
-  --accent-soft:   #eaf1fe;
-  --green:     #1d8a5a;
-  --blue:      #4d7cf3;
+  --accent-soft:   #eaf0f6;
+  --green:     #3f7a5e;
+  --blue:      #4a86bd;
   /* surfaces */
-  --bg:        #ffffff;
+  --bg:        #f9fafb;
   --bg-1:      #ffffff;
-  --bg-2:      #f7f8fa;
+  --bg-2:      #f2f4f7;
   --bg-3:      #eceef2;
-  --line:      #ececef;
-  --line-2:    #e1e4ea;
+  --line:      #e8eaee;
+  --line-2:    #dfe3e9;
   /* text */
-  --text:      #171719;
-  --text-dim:  #4d5663;
-  --text-mute: #7a8290;
-  --primary:        var(--brand-2);
-  --primary-hover:  #f5b340;
-  --ok:             #1d8a5a;
-  --warn:           #b45309;
-  --danger:         #c0392b;
+  --text:      #172033;
+  --text-dim:  #475467;
+  --text-mute: #7a8699;
+  --primary:        var(--theme-2);
+  --primary-hover:  #2f6ba4;
+  --ok:             #3f7a5e;
+  --warn:           #a8703a;
+  --danger:         #b0512f;
   /* one radius scale - mirrors the desktop/mobile clean-style tiers
      sm (10px): inline code, tags, chips
      md (14px): inputs, selects, small cards
@@ -107,7 +113,7 @@ code.inline {
 
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,.78);
+  background: rgba(249,250,251,.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -145,10 +151,10 @@ code.inline {
 }
 .btn--sm { padding: 7px 13px; font-size: .85rem; }
 .btn--primary {
-  background: var(--brand-grad); color: #1a1500;
-  box-shadow: 0 6px 18px -8px rgba(240,169,46,.75);
+  background: var(--theme-grad); color: var(--accent-ink);
+  box-shadow: 0 6px 18px -8px rgba(52,120,184,.5);
 }
-.btn--primary:hover { filter: brightness(1.06); color: #1a1500; }
+.btn--primary:hover { filter: brightness(1.06); color: var(--accent-ink); }
 .btn--ghost {
   background: var(--bg-1); border-color: var(--line-2); color: var(--text-dim);
   box-shadow: var(--shadow-soft);
@@ -163,7 +169,7 @@ code.inline {
 .ah-hero h1 {
   margin: 0 0 8px; font-size: clamp(1.85rem, 3.6vw, 2.65rem); line-height: 1.25;
   letter-spacing: -.015em; font-weight: 600;
-  background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: var(--theme-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .ah-lead { margin: 0 0 10px; font-size: 1rem; color: var(--text-dim); max-width: 68ch; }
 .ah-facts {
@@ -221,7 +227,7 @@ code.inline {
 .ah-chip--pub { color: var(--text-dim); }
 .ah-chip--perm { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; }
 .ah-chip--cap { font-size: .74rem; padding: 3px 8px; color: var(--text-dim); background: var(--bg-1); }
-.ah-chip--risk { color: var(--warn); border-color: rgba(180,83,9,.28); background: #fdf5e7; }
+.ah-chip--risk { color: var(--warn); border-color: rgba(168,112,58,.24); background: #faf4ea; }
 /* Provenance, not severity: neutral ink, marked by the border. A third-party
    package is not a warning about the package — it is a fact about its author. */
 .ah-chip--origin { color: var(--text-mute); border-style: dashed; background: var(--bg-1); }
@@ -261,7 +267,7 @@ code.inline {
 .ah-card__role { margin: 2px 0 0; font-size: .8rem; color: var(--text-mute); }
 .ah-card__deprecated {
   padding: 8px 10px; border-radius: var(--radius-sm); font-size: .82rem;
-  background: #fdf5e7; border: 1px solid rgba(180,83,9,.22); color: var(--warn);
+  background: #faf4ea; border: 1px solid rgba(168,112,58,.2); color: var(--warn);
 }
 .ah-card__desc {
   margin: 0; font-size: .86rem; line-height: 1.45; color: var(--text-dim);
@@ -307,7 +313,7 @@ code.inline {
   border: 1px solid var(--line-2); border-radius: var(--radius); font-size: .82rem; line-height: 1.6;
   overflow-x: auto; color: var(--text);
 }
-.c-cmd { color: #b45309; font-weight: 600; }
+.c-cmd { color: #a8703a; font-weight: 600; }
 .c-var { color: var(--green); }
 .ah-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -332,7 +338,7 @@ code.inline {
 /* ---------- sharded browse: paging, clickable cards, detail panel ---------- */
 
 .ah-card { cursor: pointer; }
-.ah-card:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+.ah-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .ah-more { display: block; margin: 20px auto 0; }
 
@@ -436,7 +442,7 @@ select {
 /* capsule select — own chevron, inset from the edge (native one hugs the border) */
 select {
   -webkit-appearance: none; -moz-appearance: none; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a8290' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a8699' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 14px 14px;
@@ -447,24 +453,29 @@ select::-ms-expand { display: none; }
 /* ---------- dark surface: mirrors the desktop clean-style dark tokens ---------- */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg:      hsl(240 3.8% 8%);
+  --bg:      hsl(218 18% 8%);
   --bg-1:    hsl(240 5% 10%);
   --bg-2:    hsl(240 3.8% 12%);
   --bg-3:    hsl(240 3.8% 16.7%);
   --line:    hsl(0 0% 13%);
   --line-2:  hsl(0 0% 20%);
-  --text:    hsl(0 0% 90%);
-  --text-dim:hsl(0 0% 80%);
-  --text-mute:hsl(0 0% 65%);
-  --accent:      hsl(217 92% 68%);
-  --accent-solid: hsl(221 72% 48%);
-  --accent-soft: hsl(222 40% 18%);
-  --ok:      hsl(152 48% 52%);
-  --warn:    hsl(45 96% 60%);
-  --danger:  hsl(0 91% 71%);
-  --green:   hsl(152 48% 52%);
-  --blue:    hsl(217 91% 68%);
-  --primary-hover: #f5b340;
+  --text:    hsl(216 20% 92%);
+  --text-dim:hsl(216 16% 78%);
+  --text-mute:hsl(216 13% 64%);
+  --accent:      hsl(209 45% 66%);
+  --accent-solid: hsl(209 42% 46%);
+  --accent-soft: hsl(213 22% 20%);
+  --theme-1: hsl(209 40% 56%);
+  --theme-2: hsl(209 45% 66%);
+  --theme-3: hsl(209 50% 74%);
+  --theme-grad: linear-gradient(135deg, hsl(209 40% 56%) 0%, hsl(209 45% 66%) 55%, hsl(209 50% 74%) 100%);
+
+  --ok:      hsl(152 38% 55%);
+  --warn:    hsl(42 55% 62%);
+  --danger:  hsl(0 58% 68%);
+  --green:   hsl(152 38% 55%);
+  --blue:    hsl(209 45% 66%);
+  --primary-hover: hsl(209 50% 74%);
   --shadow-soft: 0 1px 2px rgba(0,0,0,.4);
   --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
   --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 16px 40px rgba(0,0,0,.55);
@@ -486,7 +497,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* dark nav plate — the translucent white one reads as a glare band */
-html[data-theme="dark"] .nav { background: hsl(240 3.8% 8% / .78); }
+html[data-theme="dark"] .nav { background: hsl(218 18% 8% / .78); }
 
 /* wordmark: the light one is dark ink and disappears on the dark nav */
 .nav__logo--dark { display: none; }
