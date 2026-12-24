@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -386,6 +387,26 @@ def check_build_identity(site: Path, errors: list[str]) -> None:
             errors.append(
                 f"{asset} has no Cache-Control rule; the browser would guess from "
                 "Last-Modified, which is how a stale script survives a deploy"
+            )
+
+    # 2b. query-versioned assets must expire. The build id in `?v=` makes a new
+    # build a new URL, so a long expiry buys little; an unbounded one turns a
+    # single bad edge fill into a permanent one. That is not hypothetical: on
+    # 2026-12-24 an edge node served the previous build's bytes for a brand-new
+    # `?v=<build>` URL, `immutable, max-age=31536000` pinned them for a year,
+    # and every check passed because it only looked at status codes. Purge
+    # rights live outside CI on purpose, so expiry is the one recovery the
+    # pipeline owns. Path-versioned files (`/avatars/*`) keep the year: their
+    # URL cannot outlive its content, so a wrong fill there is impossible.
+    stamped = ("/hub.js", "/styles.css", "/data/pages/x.json", "/data/details/x.json")
+    for asset in stamped:
+        cc = ss.headers_for(rules, asset).get("Cache-Control", "")
+        match = re.search(r"max-age=(\d+)", cc)
+        if "immutable" in cc or match is None or int(match.group(1)) > 86400:
+            errors.append(
+                f"{asset} is cached by query-versioned URL with '{cc}'; a wrong "
+                "edge fill would be unrecoverable without a purge. Bound it "
+                "(see the 2026-12-24 note in site/_headers)"
             )
 
     work = Path(tempfile.mkdtemp(prefix="hubidentity"))

@@ -82,7 +82,7 @@ printing the resolved policy per request:
 
 ```
   GET /data/meta.json          -> 200 | Cache-Control: no-cache
-  GET /data/pages/p000.json    -> 200 | Cache-Control: public, max-age=31536000, immutable
+  GET /data/pages/p000.json    -> 200 | Cache-Control: public, max-age=600, must-revalidate
   GET /downloads/x.bot         -> 200 | Cache-Control: no-cache
 ```
 
@@ -154,7 +154,7 @@ whole caching design, so `check-site.py` pins its three properties:
 |---|---|---|
 | `generated_at`, `source.commit` | **unchanged** | provenance is not content; a docs-only commit must not make every returning visitor re-download every shard, script and stylesheet |
 | a bot's registry entry | changed | the data the page renders moved |
-| `hub.js`, `styles.css`, `_headers` | changed | these are cached for a year by URL; an id that ignored them would keep visitors running an old script against new data |
+| `hub.js`, `styles.css`, `_headers` | changed | these are cached by URL under the build id; an id that ignored them would keep visitors running an old script against new data |
 
 Rebuild and confirm the id is stable while nothing real changed:
 
@@ -349,15 +349,25 @@ curl -s https://hub.acowork.ai/data/meta.json | python -m json.tool | head -20
 # `registry_digest` must equal the digest in the job summary and in the release
 ```
 
-#### 2.4.1 The edge can serve a stale asset forever
+#### 2.4.1 The edge can serve a stale asset, and the expiry is the cure
 
-`hub.js?v=<build>` and `styles.css?v=<build>` are served `public,
-max-age=31536000, immutable`, which makes the URL the whole cache key: the edge
-keeps whatever it cached **first** for that URL and never asks the origin again.
-On 2026-12-24 a palette deploy flipped the HTML before the CSS propagated, the
-first request for the brand-new URL got the previous file, and that wrong body
-was pinned for a year. Every check in the pipeline passed, because they ask
-whether a URL answers `200` — a stale body answers `200`.
+`hub.js?v=<build>` and `styles.css?v=<build>` are cached by URL, so the edge
+keeps whatever it cached **first** for that URL. Until 2026-12-24 that policy was
+`max-age=31536000, immutable` — and on that day a palette deploy flipped the
+HTML before the CSS propagated, the first request for the brand-new URL got the
+previous file, and the wrong body was pinned for a **year**. Every check in the
+pipeline passed, because they ask whether a URL answers `200` — a stale body
+answers `200`.
+
+Two changes came out of it, and they belong together:
+
+* **bounded expiry** on the query-versioned assets (`max-age=600,
+  must-revalidate` in `site/_headers`), because purging needs zone rights the
+  deploy token does not have — expiry is the only recovery the pipeline owns.
+  The build id already moves when code moves, so a year bought nothing.
+  `check-site.py` now fails if any stamped path goes back to `immutable`.
+  `/avatars/*` keeps the year: its hash is in the *path*, so no fill can be wrong.
+* **content verification** after the deploy (below).
 
 `publish.yml` therefore verifies bytes, not status, as its own step after the
 Pages deploy:
@@ -368,8 +378,9 @@ python tools/verify-live-assets.py dist/site --purge-on-drift
 
 It hashes each stamped asset in `dist/site`, fetches the same URL from the edge
 (line endings normalised to LF, exactly like `build-site.py`'s digest does), and
-on drift calls the Cloudflare Purge Cache API for those URLs and re-checks, up to
-three times. `EDGE OK` / exit `0` means the live bytes are this build's bytes;
+on drift **waits first** — up to `--heal-wait` (90s by default) for the bad fill
+to expire on its own — and only then calls the Cloudflare Purge Cache API for
+those URLs, re-checking up to three times. `EDGE OK` / exit `0` means the live bytes are this build's bytes;
 exit `3` means the edge still disagrees (or could not be purged); exit `1` means
 the edge refused to answer at all (`403`/`429`/`5xx`), which is reported as
 *unverifiable* rather than stale — a CDN that will not answer is not evidence of

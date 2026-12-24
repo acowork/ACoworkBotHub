@@ -4,25 +4,28 @@
     python tools/verify-live-assets.py dist/site
     python tools/verify-live-assets.py dist/site --purge-on-drift
 
-Why this exists: `hub.js?v=<build>` and `styles.css?v=<build>` are served
-`public, max-age=31536000, immutable`, so the URL *is* the cache key and the
-edge keeps whatever it cached first. On 2026-12-24 the deploy flipped the HTML
-before the CSS finished propagating: the first request for the brand-new
-`styles.css?v=0fdafc8cf6ed` fetched the previous file, and Cloudflare pinned
-that wrong body for a year. Nothing in the pipeline noticed, because every
-existing check only asks whether the URL answers 200.
+Why this exists: `hub.js?v=<build>` and `styles.css?v=<build>` are cached by the
+URL, so the edge keeps whatever it cached first. On 2026-12-24 the deploy
+flipped the HTML before the CSS finished propagating: the first request for the
+brand-new `styles.css?v=0fdafc8cf6ed` fetched the previous file. Nothing in the
+pipeline noticed, because every existing check only asks whether the URL answers
+200.
 
 So this compares content, not status: sha256 of what the edge serves against
-what sits in `dist/site`. Drift prints `STALE <url>` lines and exits 3.
+what sits in `dist/site`. Drift prints `STALE <url>` lines.
 
-With --purge-on-drift it also clears those exact URLs through the Cloudflare
-Purge Cache API and re-checks, up to --attempts times. That needs a token with
-Zone > Cache Purge (edit) and Zone > Settings (read) on --zone-name; the Pages
-token used for the deploy does not always have them, and the tool says so
-loudly rather than pretending the site is fine.
+Recovery is in two steps, in this order. First *wait*: those URLs now carry a
+bounded `max-age` (site/_headers), so a wrong fill expires on its own and no
+special permission is needed — that is the whole reason the expiry is not a
+year. Then, if it did not heal, `--purge-on-drift` clears those exact URLs
+through the Cloudflare Purge Cache API and re-checks, up to --attempts times.
+Purging needs a token with Zone > Cache Purge (edit) and Zone > Settings (read)
+on --zone-name; the Pages token used for the deploy does not always have them,
+and the tool says so loudly rather than pretending the site is fine.
 
-Exit codes: 0 = edge matches the build, 3 = still stale after purging (or
-purging was not possible), 1 = the check itself could not run.
+Exit codes: 0 = edge matches the build (immediately or after propagation),
+3 = still stale after waiting and purging (or purging was not possible),
+1 = the check itself could not run.
 """
 from __future__ import annotations
 
@@ -132,6 +135,9 @@ def main() -> int:
     ap.add_argument("--purge-on-drift", action="store_true")
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--settle", type=int, default=6, help="seconds to wait after a purge")
+    ap.add_argument("--heal-wait", type=int, default=90,
+                    help="seconds to let a stale edge entry expire before purging (0 disables)")
+    ap.add_argument("--heal-interval", type=int, default=15, help="seconds between rechecks")
     args = ap.parse_args()
 
     from pathlib import Path
@@ -161,6 +167,25 @@ def main() -> int:
     if not stale:
         print("EDGE OK")
         return 0
+
+    # A stale fill inside the propagation window is expected, and since the
+    # stamped URLs now expire (see site/_headers) it is also temporary. Wait it
+    # out before reaching for the purge API, which the deploy token is usually
+    # not allowed to call: expiring is the recovery this pipeline owns.
+    deadline = time.time() + args.heal_wait
+    while stale and time.time() < deadline:
+        print("  %d stale URL(s); waiting up to %ds for the edge to expire them "
+              "(recheck in %ds)" % (len(stale), args.heal_wait, args.heal_interval))
+        time.sleep(args.heal_interval)
+        try:
+            stale = drift(site_dir, args.base, assets)
+        except Unverifiable as e:
+            print("verify-live-assets: unverifiable while waiting (%s)" % e)
+            return 1
+    if not stale:
+        print("EDGE OK after propagation")
+        return 0
+
     if not args.purge_on_drift:
         print("%d stale URL(s); rerun with --purge-on-drift to clear them" % len(stale))
         return 3
