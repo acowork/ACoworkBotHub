@@ -305,7 +305,9 @@ Push to `main`. The pipeline then:
    sharded site, renders it in a headless browser;
 8. updates the `latest` release in place and deletes assets this build no
    longer produces;
-9. deploys `dist/site` to Pages and records the deployed commit.
+9. deploys `dist/site` to Pages;
+10. verifies the stamped assets **by content** at the edge, purges them if the
+    CDN cached a stale body, and only then records the deployed commit (§2.4.1).
 
 What you read afterwards is the **Report the gate outcome** step in the job
 summary:
@@ -346,6 +348,50 @@ Then confirm the registry agrees:
 curl -s https://hub.acowork.ai/data/meta.json | python -m json.tool | head -20
 # `registry_digest` must equal the digest in the job summary and in the release
 ```
+
+#### 2.4.1 The edge can serve a stale asset forever
+
+`hub.js?v=<build>` and `styles.css?v=<build>` are served `public,
+max-age=31536000, immutable`, which makes the URL the whole cache key: the edge
+keeps whatever it cached **first** for that URL and never asks the origin again.
+On 2026-12-24 a palette deploy flipped the HTML before the CSS propagated, the
+first request for the brand-new URL got the previous file, and that wrong body
+was pinned for a year. Every check in the pipeline passed, because they ask
+whether a URL answers `200` — a stale body answers `200`.
+
+`publish.yml` therefore verifies bytes, not status, as its own step after the
+Pages deploy:
+
+```sh
+python tools/verify-live-assets.py dist/site --purge-on-drift
+```
+
+It hashes each stamped asset in `dist/site`, fetches the same URL from the edge
+(line endings normalised to LF, exactly like `build-site.py`'s digest does), and
+on drift calls the Cloudflare Purge Cache API for those URLs and re-checks, up to
+three times. `EDGE OK` / exit `0` means the live bytes are this build's bytes;
+exit `3` means the edge still disagrees (or could not be purged); exit `1` means
+the edge refused to answer at all (`403`/`429`/`5xx`), which is reported as
+*unverifiable* rather than stale — a CDN that will not answer is not evidence of
+a bad deploy.
+
+Two consequences to keep in mind:
+
+* the step records `deployed-commit` **after** a clean verify, so a stale edge
+  leaves the run red and unrecorded — otherwise the next push would see an
+  unchanged digest, skip the deploy, and the poison would be permanent;
+* the Pages token needs **Zone > Cache Purge (edit)** and **Zone > Settings
+  (read)** on the `acowork.ai` zone. Without them the tool says so and exits `3`;
+  purge `https://hub.acowork.ai/styles.css?v=<build>` from the dashboard instead.
+
+The same race can happen on the Aliyun side. The tool is read-only there, since
+its cache API is not Cloudflare's:
+
+```sh
+python tools/verify-live-assets.py dist/site --base https://hub.acowork.cn
+```
+
+If it reports drift on `.cn`, refresh that ESA project's cache from the console.
 
 And that nothing republished when it should not: re-run `publish.yml`
 (workflow_dispatch) without changing any file — the gate must report

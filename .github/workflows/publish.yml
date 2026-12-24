@@ -250,8 +250,22 @@ jobs:
             --project-name "$CLOUDFLARE_PROJECT_NAME" \
             --branch main \
             --commit-dirty=true
-          # Record what the deployed site corresponds to, so the next run can
-          # skip a deploy that would produce an identical site.
+
+      # The deploy is not done when the upload returns: `?v=<build>` assets are
+      # served `immutable, max-age=1y`, so the edge keeps whatever it cached
+      # first for that URL. On 2026-12-24 the HTML flipped before the CSS
+      # propagated, the brand-new URL was filled with the previous file, and
+      # every existing check passed because it only asked for a 200.
+      # So: compare bytes, purge what disagrees, and only then record the
+      # deployed commit - a stale edge must stay unrecorded, or the next run
+      # would see an unchanged digest and skip the deploy that heals it.
+      - name: Verify the stamped assets at the edge
+        if: ${{ steps.gate.outputs.deploy == 'true' && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python tools/verify-live-assets.py dist/site --purge-on-drift
           printf '%s' "$GITHUB_SHA" > .ci/deployed-commit
           gh release upload "$ROLLING_TAG" .ci/deployed-commit --clobber
 
