@@ -369,6 +369,17 @@ Two changes came out of it, and they belong together:
   `/avatars/*` keeps the year: its hash is in the *path*, so no fill can be wrong.
 * **content verification** after the deploy (below).
 
+The zone, not only this repo, decides the live number. Measured on 2026-12-24
+after the change shipped, `hub.acowork.ai` answers `/hub.js` and `/styles.css`
+with `Cache-Control: public, max-age=14400, must-revalidate` — a Cloudflare
+Cache Rule for static-file extensions rewrites the header, while `/index.html`,
+`/data/meta.json` and `/data/pages/*` keep what `_headers` says, and the same
+`styles.css` on `acowork.ai` and `gallery.acowork.ai` is not rewritten at all.
+Worst-case recovery on hub is therefore four hours, not ten minutes: bounded,
+self-healing, and still not the year the old rule asked for. `check-site.py`
+asserts the repo's floor; widening it happens in the console, so nobody reading
+`600` in the file should promise a client ten minutes.
+
 `publish.yml` therefore verifies bytes, not status, as its own step after the
 Pages deploy:
 

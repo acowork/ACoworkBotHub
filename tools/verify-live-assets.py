@@ -14,11 +14,14 @@ pipeline noticed, because every existing check only asks whether the URL answers
 So this compares content, not status: sha256 of what the edge serves against
 what sits in `dist/site`. Drift prints `STALE <url>` lines.
 
-Recovery is in two steps, in this order. First *wait*: those URLs now carry a
-bounded `max-age` (site/_headers), so a wrong fill expires on its own and no
-special permission is needed — that is the whole reason the expiry is not a
-year. Then, if it did not heal, `--purge-on-drift` clears those exact URLs
-through the Cloudflare Purge Cache API and re-checks, up to --attempts times.
+Recovery is in two steps, in this order. First *wait* (--heal-wait): those URLs
+now carry a bounded `max-age` (site/_headers), so a wrong fill expires on its own
+and needs no special permission — that is the whole reason the expiry is not a
+year. How long "on its own" is belongs to the zone, not to this file: hub's
+Cache Rule widens static extensions to four hours, so a healed `data/pages/*`
+shows up inside the window and a poisoned `styles.css` usually does not. Then
+`--purge-on-drift` clears the exact URLs through the Cloudflare Purge Cache API
+and re-checks, up to --attempts times.
 Purging needs a token with Zone > Cache Purge (edit) and Zone > Settings (read)
 on --zone-name; the Pages token used for the deploy does not always have them,
 and the tool says so loudly rather than pretending the site is fine.

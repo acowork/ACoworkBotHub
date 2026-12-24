@@ -62,6 +62,13 @@
 # the only recovery a static site has on its own is expiry. Ten minutes bounds
 # the damage, and because the URL is build-versioned the revalidation after
 # that window answers 304: the hit rate costs ~50 KB per URL per 10 minutes.
+#
+# Measured caveat (2026-12-24): the zone answers these two paths with
+# `max-age=14400`, not 600. A Cache Rule in the Cloudflare zone rewrites
+# `Cache-Control` for static-file extensions; it leaves the `.html`/`.json`
+# rules below alone, and the same file on the other two sites is untouched. So
+# this file states the floor and the zone may widen it. What matters is that the
+# lifetime is finite, which a year was not.
 /hub.js
   Cache-Control: public, max-age=600, must-revalidate
 
