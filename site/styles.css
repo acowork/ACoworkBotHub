@@ -4,7 +4,9 @@
    Self-contained: the hub page must not depend on a file in
    the marketing site repo, or the two deployments could drift
    apart visually. The token values below are the same palette
-   the main site uses.
+   the main site uses: the quiet steel-blue ramp (--theme-1/2/3,
+   ~56% saturation) on a cool off-white ground with blue-cast ink.
+   Brand amber belongs to the logo, not to the UI.
    ========================================================== */
 
 @font-face {
