@@ -58,6 +58,9 @@
   --text:      #172033;
   --text-dim:  #475467;
   --text-mute: #7a8699;
+  /* nav-scoped secondary text. --text-dim also drives body copy, so the
+     nav gets its own value instead of dimming the whole page. */
+  --text-nav:  #475467;
   --primary:        var(--theme-2);
   --primary-hover:  #2f6ba4;
   --ok:             #3f7a5e;
@@ -124,17 +127,33 @@ code.inline {
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
-.nav__inner { display: flex; align-items: center; gap: 24px; height: 64px; }
-.nav__brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
+/* The nav owns its own width and centering. `.container` is a page-wide
+   class and each site sets it differently (1200 / 1152 / 1120), which is
+   exactly what made the bar jump between acowork.ai, hub and gallery. */
+.nav__inner {
+  width: min(1200px, calc(100% - 48px)); margin-inline: auto;
+  display: flex; align-items: center; gap: 24px; height: 64px;
+}
+/* Floor for the brand block: the widest brand of the three sites (logo +
+   "App Gallery" tag) measured 231px, so the link group starts at the same
+   x on every site and in every locale. */
+.nav__brand { display: flex; align-items: center; gap: 10px; min-width: 240px; color: var(--text); }
 .nav__brand:hover { color: var(--text); }
 .nav__logo { height: 40px; width: auto; }
 .nav__tag {
   font-size: .78rem; font-weight: 500; letter-spacing: .02em;
   color: var(--text-mute); border-left: 1px solid var(--line-2); padding-left: 10px;
 }
-.nav__links { display: flex; gap: 28px; margin-left: 20px; flex: 1; }
-.nav__links a { color: var(--text-dim); font-size: .94rem; font-weight: 500; transition: color .2s ease; }
-.nav__links a:hover { color: var(--text); }
+.nav__links { display: flex; gap: 12px; margin-left: 20px; flex: 1; }
+/* 15px/400 on all three sites, with the same padding as the main site, so
+   the first link starts at the same x everywhere and the labels read the
+   same weight. --text-nav is nav-scoped: --text-dim also drives body copy. */
+.nav__links a {
+  color: var(--text-nav); font-size: 15px; font-weight: 400;
+  padding: 8px 12px; border-radius: var(--radius-pill);
+  transition: color .2s ease, background .2s ease;
+}
+.nav__links a:hover { color: var(--text); background: var(--bg-2); }
 .nav__links a[aria-current="page"] { color: var(--text); }
 .nav__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .nav__social { display: inline-flex; align-items: center; gap: 2px; }
@@ -152,7 +171,7 @@ code.inline {
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 10px 18px; border-radius: var(--radius-pill); border: 1px solid transparent;
-  font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+  font: inherit; font-size: .92rem; font-weight: 500; cursor: pointer;
   transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
 }
 .btn--sm { padding: 7px 13px; font-size: .85rem; }
@@ -334,7 +353,14 @@ code.inline {
 
 /* clean-style: light by default, same as the desktop and mobile apps. */
 
+/* the nav narrows at the same width as the main site (760px), so the bar
+   never goes edge-to-edge on a tablet */
+@media (max-width: 760px) {
+  .nav__inner { width: calc(100% - 32px); }
+}
+
 @media (max-width: 720px) {
+  .nav__brand { min-width: 0; }
   .nav__links { display: none; }
   .ah-hero { padding: 20px 0 14px; }
   .ah-grid, .ah-skeleton { grid-template-columns: 1fr; }
@@ -468,6 +494,8 @@ html[data-theme="dark"] {
   --text:    hsl(216 20% 92%);
   --text-dim:hsl(216 16% 78%);
   --text-mute:hsl(216 13% 64%);
+  /* nav-scoped secondary text on dark (--text-dim also drives body copy) */
+  --text-nav:hsl(216 12% 62%);
   --accent:      hsl(209 58% 70%);
   --accent-solid: hsl(209 55% 40%);
   --accent-soft: hsl(211 28% 20%);
