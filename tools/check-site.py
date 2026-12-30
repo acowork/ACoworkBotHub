@@ -49,6 +49,23 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RENDER_WINDOW = 96
 
 
+def copy_page_sources(src: Path, dst: Path) -> None:
+    """Copy exactly the files the build id is computed over.
+
+    The identity checks below compare ids computed over two trees, so both
+    trees must hold the same set of files. A copy that silently drops one
+    (i18n.js, the locale files) makes the two ids differ for a reason that
+    has nothing to do with line endings, and the check then fails on a
+    correct build.
+    """
+    for name in ("index.html", "hub.js", "styles.css", "i18n.js", "_headers"):
+        if (src / name).is_file():
+            shutil.copy2(src / name, dst / name)
+    locales = src / "locales"
+    if locales.is_dir():
+        shutil.copytree(locales, dst / "locales", dirs_exist_ok=True)
+
+
 def fail(msg: str) -> None:
     print(f"[check-site] ERROR: {msg}", file=sys.stderr)
     sys.exit(1)
@@ -381,7 +398,8 @@ def check_build_identity(site: Path, errors: list[str]) -> None:
 
     # 2. every code file the page ships has an explicit policy
     rules = ss.load_headers(site)
-    for asset in ("/hub.js", "/styles.css", "/data/meta.json", "/index.html"):
+    for asset in ("/hub.js", "/styles.css", "/i18n.js", "/locales/en.js",
+                  "/data/meta.json", "/index.html"):
         merged = ss.headers_for(rules, asset)
         if "Cache-Control" not in merged:
             errors.append(
@@ -437,9 +455,7 @@ def check_build_identity(site: Path, errors: list[str]) -> None:
         # 5. a code change MUST move the id
         code_site = work / "site"
         code_site.mkdir()
-        for name in ("index.html", "hub.js", "styles.css", "_headers"):
-            if (src_site / name).is_file():
-                shutil.copy2(src_site / name, code_site / name)
+        copy_page_sources(src_site, code_site)
         with (code_site / "hub.js").open("ab") as fh:
             fh.write(b"\n// touched\n")
         if bs.compute_build_id(built_index, code_site) == base:
@@ -455,13 +471,11 @@ def check_build_identity(site: Path, errors: list[str]) -> None:
         # whichever machine ran it.
         lf_site = work / "site_lf"
         lf_site.mkdir()
-        for name in ("index.html", "hub.js", "styles.css", "_headers"):
-            if (src_site / name).is_file():
-                shutil.copy2(src_site / name, lf_site / name)
-            else:
-                continue
-            raw = (lf_site / name).read_bytes()
-            (lf_site / name).write_bytes(raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
+        copy_page_sources(src_site, lf_site)
+        for f in lf_site.rglob("*"):
+            if f.is_file():
+                raw = f.read_bytes()
+                f.write_bytes(raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
         if bs.compute_build_id(built_index, lf_site) != base:
             errors.append(
                 "build id depends on line endings; a checkout and a working copy "
