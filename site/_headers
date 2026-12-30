@@ -11,6 +11,7 @@
 #
 #   avatars/*                 content hash IS the path            -> cache forever
 #   hub.js, styles.css        stamped ?v=<build> by the builder   -> revalidate, 10m
+#   i18n.js, locales/*        stamped ?v=<build> by the builder   -> revalidate, 10m
 #   data/pages/*, details/*   requested as ?v=<build>             -> revalidate, 10m
 #   data/meta.json            stable URL, changes every publish   -> revalidate
 #   data/index.json           stable URL, machine endpoint        -> revalidate
@@ -73,6 +74,15 @@
   Cache-Control: public, max-age=600, must-revalidate
 
 /styles.css
+  Cache-Control: public, max-age=600, must-revalidate
+
+# The localisation runtime and the locale files it fetches are page code with
+# the same property: their URLs carry the build id, so a new build is a new
+# URL and the lifetime only has to bound a wrong edge fill.
+/i18n.js
+  Cache-Control: public, max-age=600, must-revalidate
+
+/locales/*
   Cache-Control: public, max-age=600, must-revalidate
 
 # Fonts and the logo are referenced by fixed names from styles.css, so their

@@ -198,7 +198,7 @@ def compute_build_id(index_path: Path, site_dir: Path) -> str:
         doc.pop(key, None)
     h = hashlib.sha256()
     h.update(json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-    for name in ("index.html", "hub.js", "styles.css", "_headers"):
+    for name in ("index.html", "hub.js", "styles.css", "i18n.js", "_headers"):
         f = site_dir / name
         if f.is_file():
             # Line endings are canonicalised: `.gitattributes` normalises these
@@ -207,6 +207,14 @@ def compute_build_id(index_path: Path, site_dir: Path) -> str:
             # id — and therefore every immutable asset URL — platform-dependent.
             code = f.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
             h.update(b"\0" + name.encode() + b"\0" + code)
+    # The locale files are fetched by i18n.js at runtime, with the build id in
+    # their query string. They belong in the id for the same reason hub.js
+    # does: a translation change must not be served from a warm cache.
+    locales_dir = site_dir / "locales"
+    if locales_dir.is_dir():
+        for f in sorted(locales_dir.glob("*.js")):
+            code = f.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            h.update(b"\0locales/" + f.name.encode() + b"\0" + code)
     return h.hexdigest()[:12]
 
 
@@ -357,8 +365,13 @@ def main() -> int:
     # are versioned by it.
     build_id = compute_build_id(index_path, SITE_DIR)
 
-    for name in ("hub.js", "styles.css"):
+    for name in ("hub.js", "styles.css", "i18n.js"):
         shutil.copy2(SITE_DIR / name, out_dir / name)
+    # The locale files are page code too: i18n.js fetches the one the visitor
+    # needs on demand, and a missing file means an untranslated page.
+    locales_dir = SITE_DIR / "locales"
+    if locales_dir.is_dir():
+        shutil.copytree(locales_dir, out_dir / "locales", dirs_exist_ok=True)
     (out_dir / "index.html").write_text(
         stamp_asset_versions((SITE_DIR / "index.html").read_text(encoding="utf-8"), build_id),
         encoding="utf-8",

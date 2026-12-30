@@ -40,6 +40,17 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- localised copy ----------
+     The chrome around the registry is translated; the registry content
+     itself (bot names, descriptions, READMEs) stays as its author wrote
+     it. t() falls back to the English string until the locale file has
+     been fetched, so the first paint is never empty. */
+  function t(key, fallback, vars) {
+    var i18n = window.ACoworkI18n;
+    if (!i18n || !i18n.t) return fallback === undefined ? '' : fallback;
+    return i18n.t(key, fallback, vars);
+  }
+
   var grid = $('ah-grid');
   var skeleton = $('ah-skeleton');
   var emptyBox = $('ah-empty');
@@ -127,7 +138,7 @@
       if (!pages[i]) missing.push(i);
     }
     if (!missing.length) return Promise.resolve();
-    setStatus('Loading ' + missing.length + ' more shard(s)\u2026');
+    setStatus(t('hub.loadingShards', 'Loading {n} more shard(s)\u2026', { n: missing.length }));
     return Promise.all(missing.map(loadPage));
   }
 
@@ -250,15 +261,15 @@
 
     if (a.deprecated) {
       var dep = add(card, 'div', 'ah-card__deprecated');
-      add(dep, 'strong', null, 'Deprecated: ');
-      add(dep, 'span', null, a.deprecated.reason || 'no longer recommended');
+      add(dep, 'strong', null, t('hub.deprecated', 'Deprecated: '));
+      add(dep, 'span', null, a.deprecated.reason || t('hub.noLongerRecommended', 'no longer recommended'));
     }
 
     add(card, 'p', 'ah-card__desc', a.description || '');
 
     var meta2 = add(card, 'div', 'ah-card__meta');
     var pub = (a.publisher && a.publisher.display_name) || a.author || 'unknown';
-    add(meta2, 'span', 'ah-chip ah-chip--pub', 'by ' + pub);
+    add(meta2, 'span', 'ah-chip ah-chip--pub', t('hub.by', 'by ') + pub);
     if (a.license) add(meta2, 'span', 'ah-chip', a.license);
     // `by <publisher>` says who put the package here. When the content came
     // from somewhere else that has to be said too, or the publisher line reads
@@ -266,7 +277,7 @@
     // link and what was changed.
     if (a.origin && a.origin.kind === 'third-party') {
       add(meta2, 'span', 'ah-chip ah-chip--origin',
-          a.origin.upstream_author ? 'from ' + a.origin.upstream_author : 'third-party');
+          a.origin.upstream_author ? t('hub.from', 'from ') + a.origin.upstream_author : t('hub.thirdParty', 'third-party'));
     }
     // The signing channel is not on the card: eight bots in a row all saying
     // "official channel" is noise, and the browser's own trust is not what a
@@ -294,7 +305,7 @@
     var foot = add(card, 'div', 'ah-card__foot');
     if (a.version) add(foot, 'span', 'ah-card__version', 'v' + a.version);
     add(foot, 'span', 'ah-card__size', formatBytes(a.size_bytes));
-    var dl = add(foot, 'a', 'btn btn--ghost btn--sm', 'Download');
+    var dl = add(foot, 'a', 'btn btn--ghost btn--sm', t('hub.download', 'Download'));
     dl.href = a.file || '#';
     dl.setAttribute('download', '');
     // The download link is inside the card, which is itself a button: a
@@ -332,9 +343,11 @@
       var cards = loadedCards();
       var shown = drawCards(cards);
       var morePages = visiblePages < meta.page_count;
-      var bits = [meta.total + ' bot' + (meta.total === 1 ? '' : 's')];
+      var bits = [meta.total === 1
+        ? t('hub.statusBot', '1 bot')
+        : t('hub.statusBots', '{n} bots', { n: meta.total })];
       if (morePages || meta.total > shown) {
-        bits.push('showing ' + shown + ' \u2014 more load as you scroll');
+        bits.push(t('hub.statusShowing', 'showing {n} \\u2014 more load as you scroll', { n: shown }));
       }
       setStatus(bits.join(' \u00b7 '));
       moreBtn.hidden = !morePages;
@@ -349,12 +362,14 @@
       var list = filtered(loadedCards());
       var shown = drawCards(list);
       var bits = [list.length === meta.total
-        ? meta.total + ' bot' + (meta.total === 1 ? '' : 's')
-        : list.length + ' of ' + meta.total + ' bots'];
-      if (state.cat !== 'all') bits.push('category: ' + state.cat);
-      if (state.label !== 'all') bits.push('label: ' + state.label);
-      if (state.sig !== 'all') bits.push('channel: ' + state.sig);
-      if (shown < list.length) bits.push('showing ' + shown + ' of ' + list.length);
+        ? (meta.total === 1
+            ? t('hub.statusBot', '1 bot')
+            : t('hub.statusBots', '{n} bots', { n: meta.total }))
+        : t('hub.statusOf', '{a} of {b} bots', { a: list.length, b: meta.total })];
+      if (state.cat !== 'all') bits.push(t('hub.statusCategory', 'category: {v}', { v: state.cat }));
+      if (state.label !== 'all') bits.push(t('hub.statusLabel', 'label: {v}', { v: state.label }));
+      if (state.sig !== 'all') bits.push(t('hub.statusChannel', 'channel: {v}', { v: state.sig }));
+      if (shown < list.length) bits.push(t('hub.statusShowingOf', 'showing {a} of {b}', { a: shown, b: list.length }));
       setStatus(bits.join(' \u00b7 '));
       moreBtn.hidden = shown >= list.length;
       clearBtn.hidden = !state.q;
@@ -374,16 +389,16 @@
     lastFocused = document.activeElement;
     detailEl.innerHTML = '';
     detailEl.setAttribute('aria-busy', 'true');
-    add(detailEl, 'p', 'ah-detail__loading', 'Loading\u2026');
+    add(detailEl, 'p', 'ah-detail__loading', t('hub.loading', 'Loading\u2026'));
 
     loadDetail(agentId).then(function (a) {
-      if (!a) { add(detailEl, 'p', null, 'This bot has no detail record.'); return; }
+      if (!a) { add(detailEl, 'p', null, t('hub.noDetail', 'This bot has no detail record.')); return; }
       detailEl.innerHTML = '';
       detailEl.setAttribute('aria-busy', 'false');
 
       var close = el('button', 'ah-detail__close', '\u00d7');
       close.type = 'button';
-      close.setAttribute('aria-label', 'Close bot details');
+      close.setAttribute('aria-label', t('hub.close', 'Close bot details'));
       close.addEventListener('click', closeDetail);
       detailEl.appendChild(close);
 
@@ -394,28 +409,33 @@
       add(ht, 'p', 'ah-card__role', (a.role || '') + ' \u00b7 ' + (a.category_label || ''));
 
       var ids = add(detailEl, 'dl', 'ah-detail__ids');
-      [['bot id', a.agent_id], ['version', a.version], ['author', a.author],
-       ['publisher', (a.publisher && a.publisher.display_name) || ''],
-       ['license', a.license], ['runtime', a.runtime_version],
-       ['channel', sigStatus(a)]
+      [['hub.fBotId', 'bot id', a.agent_id],
+       ['hub.fVersion', 'version', a.version],
+       ['hub.fAuthor', 'author', a.author],
+       ['hub.fPublisher', 'publisher', (a.publisher && a.publisher.display_name) || ''],
+       ['hub.fLicense', 'license', a.license],
+       ['hub.fRuntime', 'runtime', a.runtime_version],
+       ['hub.fChannel', 'channel', sigStatus(a)]
       ].forEach(function (row) {
-        if (!row[1]) return;
-        add(ids, 'dt', null, row[0]);
-        add(ids, 'dd', null, row[1]);
+        if (!row[2]) return;
+        add(ids, 'dt', null, t(row[0], row[1]));
+        add(ids, 'dd', null, row[2]);
       });
 
       var org = a.origin;
       if (org && org.kind === 'third-party') {
         var os = add(detailEl, 'section', 'ah-detail__section ah-detail__origin');
-        add(os, 'h4', null, 'Provenance');
+        add(os, 'h4', null, t('hub.provenance', 'Provenance'));
         var ot = add(os, 'p', null);
-        add(ot, 'strong', null, 'Third-party content. ');
+        add(ot, 'strong', null, t('hub.thirdPartyContent', 'Third-party content. '));
         add(ot, 'span', null,
-            (org.upstream_author ? 'Derived from ' + org.upstream_author + "'s project" : 'Derived from an external project')
+            (org.upstream_author
+              ? t('hub.derivedFromAuthor', "Derived from {author}'s project", { author: org.upstream_author })
+              : t('hub.derivedExternal', 'Derived from an external project'))
             + (org.summary ? ' \u2014 ' + org.summary : '')
-            + '. Published to this hub by the platform under the upstream license, which ships inside the package as LICENSE.');
+            + t('hub.publishedNote', '. Published to this hub by the platform under the upstream license, which ships inside the package as LICENSE.'));
         if (org.upstream_url) {
-          var ou = add(os, 'a', 'ah-link', 'Upstream project');
+          var ou = add(os, 'a', 'ah-link', t('hub.upstreamProject', 'Upstream project'));
           ou.href = org.upstream_url;
           ou.target = '_blank';
           ou.rel = 'noopener';
@@ -427,7 +447,7 @@
       var caps = a.capabilities || [];
       if (caps.length) {
         var cs = add(detailEl, 'section', 'ah-detail__section');
-        add(cs, 'h4', null, 'Capabilities');
+        add(cs, 'h4', null, t('hub.capabilities', 'Capabilities'));
         var ul = add(cs, 'ul', 'ah-detail__caps');
         caps.forEach(function (c) {
           var li = add(ul, 'li');
@@ -439,7 +459,7 @@
       var skills = a.skills || [];
       if (skills.length) {
         var ss = add(detailEl, 'section', 'ah-detail__section');
-        add(ss, 'h4', null, 'Skills');
+        add(ss, 'h4', null, t('hub.skills', 'Skills'));
         var sw = add(ss, 'div', 'ah-detail__chips');
         skills.forEach(function (s) { add(sw, 'span', 'ah-chip', s); });
       }
@@ -447,7 +467,7 @@
       var perms = a.permissions || [];
       if (perms.length) {
         var ps = add(detailEl, 'section', 'ah-detail__section');
-        add(ps, 'h4', null, 'Permissions');
+        add(ps, 'h4', null, t('hub.permissions', 'Permissions'));
         var pw = add(ps, 'div', 'ah-detail__chips');
         var risky = a.high_risk_permissions || [];
         perms.forEach(function (p) {
@@ -458,19 +478,19 @@
       var pkg = a.package || {};
       if (pkg.file) {
         var bs = add(detailEl, 'section', 'ah-detail__section');
-        add(bs, 'h4', null, 'Package');
+        add(bs, 'h4', null, t('hub.package', 'Package'));
         var bl = add(bs, 'dl', 'ah-detail__ids');
-        add(bl, 'dt', null, 'size');
+        add(bl, 'dt', null, t('hub.size', 'size'));
         add(bl, 'dd', null, formatBytes(pkg.size_bytes));
         if (pkg.sha256) {
-          add(bl, 'dt', null, 'sha256');
+          add(bl, 'dt', null, t('hub.sha256', 'sha256'));
           add(bl, 'dd', 'ah-detail__sha', pkg.sha256);
         }
         if (a.signature && a.signature.key_fingerprint) {
-          add(bl, 'dt', null, 'signer');
+          add(bl, 'dt', null, t('hub.signer', 'signer'));
           add(bl, 'dd', 'ah-detail__sha', a.signature.key_fingerprint);
         }
-        var dl = add(bs, 'a', 'btn btn--primary btn--sm', 'Download .bot');
+        var dl = add(bs, 'a', 'btn btn--primary btn--sm', t('hub.downloadBot', 'Download .bot'));
         dl.href = pkg.file;
         dl.setAttribute('download', '');
       }
@@ -482,14 +502,16 @@
         // that. One label that quietly means both is how a derivative ends up
         // looking like the original's official release.
         var repo = add(ln, 'a', 'ah-link',
-            (org && org.kind === 'third-party') ? 'Packaged source repository' : 'Source repository');
+            (org && org.kind === 'third-party')
+              ? t('hub.packagedSourceRepo', 'Packaged source repository')
+              : t('hub.sourceRepo', 'Source repository'));
         repo.href = a.repository;
         repo.target = '_blank';
         repo.rel = 'noopener';
       }
     }).catch(function (err) {
       detailEl.innerHTML = '';
-      add(detailEl, 'p', null, 'Could not load this bot: ' + err.message);
+      add(detailEl, 'p', null, t('hub.couldNotLoad', 'Could not load this bot: {msg}', { msg: err.message }));
     });
   }
 
@@ -512,7 +534,7 @@
 
     catsEl.innerHTML = '';
     var allBtn = el('button', 'ah-chip' + (state.cat === 'all' ? ' is-active' : ''),
-      'All (' + meta.total + ')');
+      t('hub.all', 'All ({n})', { n: meta.total }));
     allBtn.type = 'button';
     allBtn.addEventListener('click', function () { state.cat = 'all'; render(); });
     catsEl.appendChild(allBtn);
@@ -535,7 +557,7 @@
 
     labelsEl.innerHTML = '';
     var labelAll = el('button', 'ah-chip ah-chip--label' + (state.label === 'all' ? ' is-active' : ''),
-      'Any label');
+      t('hub.anyLabel', 'Any label'));
     labelAll.type = 'button';
     labelAll.addEventListener('click', function () { state.label = 'all'; render(); });
     labelsEl.appendChild(labelAll);
@@ -592,7 +614,7 @@
     getJson(META_URL, false).then(function (doc) {
       meta = doc;
       if (!meta || !meta.pages || !meta.pages.length) {
-        throw new Error('meta.json declares no page shards');
+        throw new Error(t('hub.noShards', 'meta.json declares no page shards'));
       }
       buildFacets();
       return loadPage(0);
@@ -606,9 +628,9 @@
       // more, by design — a snapshot in the HTML would be a second copy of
       // the registry that goes stale and is downloaded even when ignored.
       if (location.protocol === 'file:') {
-        $('ah-error-msg').textContent =
-          'This page must be served over HTTP (python -m http.server). ' +
-          'file:// cannot load the registry shards.';
+        $('ah-error-msg').textContent = t(
+          'hub.fileProtocol',
+          'This page must be served over HTTP (python -m http.server). file:// cannot load the registry shards.');
       }
     });
   }
@@ -668,6 +690,14 @@
       });
     });
   }
+
+  /* --- A language change redraws what this page renders itself: the
+     facet chips, the status line and the cards all carry chrome text. --- */
+  document.addEventListener('acowork:locale', function () {
+    if (!meta) return;
+    buildFacets();
+    render();
+  });
 
   boot();
 })();
