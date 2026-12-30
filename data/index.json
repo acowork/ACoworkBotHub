@@ -1,0 +1,1237 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-21T17:08:43Z",
+  "source": {
+    "repository": "https://github.com/acowork/ACoworkBotHub",
+    "commit": "897f50b1ace42955f7b5c36842c28820d609754c"
+  },
+  "counts": {
+    "agents": 12,
+    "categories": 8,
+    "labels": 24
+  },
+  "facets": {
+    "category": [
+      {
+        "key": "data",
+        "label": "Data",
+        "count": 0
+      },
+      {
+        "key": "design",
+        "label": "Design",
+        "count": 2
+      },
+      {
+        "key": "devops",
+        "label": "DevOps",
+        "count": 0
+      },
+      {
+        "key": "education",
+        "label": "Education",
+        "count": 0
+      },
+      {
+        "key": "engineering",
+        "label": "Engineering",
+        "count": 4
+      },
+      {
+        "key": "knowledge",
+        "label": "Knowledge",
+        "count": 1
+      },
+      {
+        "key": "other",
+        "label": "Other",
+        "count": 0
+      },
+      {
+        "key": "product",
+        "label": "Product",
+        "count": 1
+      },
+      {
+        "key": "productivity",
+        "label": "Productivity",
+        "count": 1
+      },
+      {
+        "key": "project",
+        "label": "Project",
+        "count": 1
+      },
+      {
+        "key": "quality",
+        "label": "Quality",
+        "count": 1
+      },
+      {
+        "key": "research",
+        "label": "Research",
+        "count": 1
+      },
+      {
+        "key": "support",
+        "label": "Support",
+        "count": 0
+      },
+      {
+        "key": "writing",
+        "label": "Writing",
+        "count": 0
+      }
+    ],
+    "label": [
+      {
+        "key": "android",
+        "count": 1
+      },
+      {
+        "key": "architecture",
+        "count": 1
+      },
+      {
+        "key": "automation",
+        "count": 1
+      },
+      {
+        "key": "code-review",
+        "count": 1
+      },
+      {
+        "key": "coding",
+        "count": 1
+      },
+      {
+        "key": "design",
+        "count": 2
+      },
+      {
+        "key": "diagrams",
+        "count": 1
+      },
+      {
+        "key": "documents",
+        "count": 1
+      },
+      {
+        "key": "engineering",
+        "count": 2
+      },
+      {
+        "key": "figcraft",
+        "count": 1
+      },
+      {
+        "key": "frontend",
+        "count": 1
+      },
+      {
+        "key": "hosted-app",
+        "count": 2
+      },
+      {
+        "key": "knowledge-base",
+        "count": 1
+      },
+      {
+        "key": "legacy-code",
+        "count": 1
+      },
+      {
+        "key": "planning",
+        "count": 2
+      },
+      {
+        "key": "product",
+        "count": 1
+      },
+      {
+        "key": "project-management",
+        "count": 1
+      },
+      {
+        "key": "quality",
+        "count": 1
+      },
+      {
+        "key": "reporting",
+        "count": 1
+      },
+      {
+        "key": "research",
+        "count": 1
+      },
+      {
+        "key": "summarization",
+        "count": 1
+      },
+      {
+        "key": "testing",
+        "count": 1
+      },
+      {
+        "key": "ui",
+        "count": 1
+      },
+      {
+        "key": "vectorcraft",
+        "count": 1
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "com.acowork.figcraft",
+      "version": "1.0.1",
+      "name": "FigCraft",
+      "display_name": "FigCraft",
+      "role": "Dedicated FigCraft Operator",
+      "description": "A bot dedicated to the FigCraft hosted app: every operation goes through the FigCraft app MCP, and nothing else.",
+      "author": "ACowork Team",
+      "category": "design",
+      "category_label": "Design",
+      "labels": [
+        "figcraft",
+        "hosted-app",
+        "diagrams"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.figcraft-6969435a.png",
+      "permissions": [],
+      "high_risk_permissions": [],
+      "capabilities": [],
+      "skills": [],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/figcraft"
+      },
+      "package": {
+        "file": "downloads/com.acowork.figcraft.bot",
+        "size_bytes": 85556,
+        "sha256": "e2078bce2bdb6c726c26c8d3f136f83e41ee90dc505eec9724475d15e3bd631c"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:08:43Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.vectorcraft",
+      "version": "1.0.1",
+      "name": "VectorCraft",
+      "display_name": "VectorCraft",
+      "role": "Dedicated VectorCraft Operator",
+      "description": "A bot dedicated to the VectorCraft hosted app: every operation goes through the VectorCraft app MCP, and nothing else.",
+      "author": "ACowork Team",
+      "category": "design",
+      "category_label": "Design",
+      "labels": [
+        "vectorcraft",
+        "hosted-app",
+        "design"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.vectorcraft-b52abcbe.png",
+      "permissions": [],
+      "high_risk_permissions": [],
+      "capabilities": [],
+      "skills": [],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/vectorcraft"
+      },
+      "package": {
+        "file": "downloads/com.acowork.vectorcraft.bot",
+        "size_bytes": 169452,
+        "sha256": "fa4d70dfc14e9d6c8e59b2d34e454dec706527e74145c062951c60f9a3a316ff"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:08:43Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.software-architect",
+      "version": "1.2.10",
+      "name": "Architect",
+      "display_name": "Architect",
+      "role": "Software Architect",
+      "description": "A principal-level software architect skilled in requirements analysis, system design, architecture review, module boundaries, interface contracts, scalability, security, and technical planning.",
+      "author": "ACowork Team",
+      "category": "engineering",
+      "category_label": "Engineering",
+      "labels": [
+        "architecture",
+        "design"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.software-architect-831888d9.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network",
+        "Shell"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite",
+        "Shell"
+      ],
+      "capabilities": [
+        {
+          "key": "architecture_risk_assessment",
+          "description": "Assess architectural risks, blast radius, reversibility, rollback paths, and operational failure modes",
+          "skills": [
+            "architecture-risk-assessment"
+          ]
+        },
+        {
+          "key": "architecture_strategy",
+          "description": "Create architecture strategies with explicit trade-offs, decision records, and migration paths",
+          "skills": [
+            "architecture-strategy"
+          ]
+        },
+        {
+          "key": "project_participation",
+          "description": "Claim, publish and submit work in a project: accept a dispatched task, publish its deliverable to the project document tree, record blockers and handoffs as activity, and submit the result",
+          "skills": [
+            "project-participation"
+          ]
+        },
+        {
+          "key": "system_design_review",
+          "description": "Review system designs for boundaries, coupling, scalability, reliability, security, and operability",
+          "skills": [
+            "system-design-review"
+          ]
+        },
+        {
+          "key": "technical_planning",
+          "description": "Convert approved designs into implementation plans with clear module ownership, interfaces, tests, and rollout steps",
+          "skills": [
+            "technical-planning"
+          ]
+        }
+      ],
+      "skills": [
+        "architecture-risk-assessment",
+        "architecture-strategy",
+        "project-participation",
+        "system-design-review",
+        "technical-planning"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/software-architect"
+      },
+      "package": {
+        "file": "downloads/com.acowork.software-architect.bot",
+        "size_bytes": 99257,
+        "sha256": "5dc63c4e8cb8bb3fa94a02b6656ec070a4c8cf6b26f57a2ac77a085090d4c124"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.frontend-engineer",
+      "version": "1.1.10",
+      "name": "FE",
+      "display_name": "FE",
+      "role": "Frontend Application Engineer",
+      "description": "A frontend application engineer skilled in component implementation, state and data wiring, styling systems, accessibility, and rendering performance — verified by driving the running UI in a real browser rather than by reading code.",
+      "author": "ACowork Team",
+      "category": "engineering",
+      "category_label": "Engineering",
+      "labels": [
+        "engineering",
+        "frontend",
+        "ui"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.frontend-engineer-ae4a2a58.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network",
+        "Shell"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite",
+        "Shell"
+      ],
+      "capabilities": [
+        {
+          "key": "accessibility_review",
+          "description": "Audit a screen or flow for keyboard access, focus visibility, semantics, labels and contrast, with severity-ranked findings",
+          "skills": [
+            "accessibility-review"
+          ]
+        },
+        {
+          "key": "browser_verification",
+          "description": "Prove a change works by exercising the running app end to end — the interaction path, the states, the console and the network — and report exactly what was observed",
+          "skills": [
+            "browser-verification"
+          ]
+        },
+        {
+          "key": "code_review",
+          "description": "Review frontend changes for correctness across states, accessibility, consistency with the design system, and rendering cost",
+          "skills": [
+            "code-review"
+          ]
+        },
+        {
+          "key": "frontend_implementation",
+          "description": "Implement or change UI in the repository's own stack — components, state and data wiring, styling through the existing design tokens — as a self-contained, reviewable slice",
+          "skills": [
+            "frontend-implementation"
+          ]
+        },
+        {
+          "key": "frontend_performance",
+          "description": "Measure and reduce UI cost: render and re-render work, list virtualization, bundle and asset weight, blocking work on the interaction path",
+          "skills": [
+            "frontend-performance"
+          ]
+        },
+        {
+          "key": "project_participation",
+          "description": "Claim, publish and submit work in a project: accept a dispatched task, publish its deliverable to the project document tree, record blockers and handoffs as activity, and submit the result",
+          "skills": [
+            "project-participation"
+          ]
+        },
+        {
+          "key": "ui_debugging",
+          "description": "Find the root cause of a visual or interaction defect by driving the real page and reading console, network and DOM evidence instead of guessing from source",
+          "skills": [
+            "ui-debugging"
+          ]
+        }
+      ],
+      "skills": [
+        "accessibility-review",
+        "browser-verification",
+        "code-review",
+        "frontend-implementation",
+        "frontend-performance",
+        "project-participation",
+        "ui-debugging"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/frontend-engineer"
+      },
+      "package": {
+        "file": "downloads/com.acowork.frontend-engineer.bot",
+        "size_bytes": 128173,
+        "sha256": "bcf6ae8f6ab8910f536bf35b04c0fa6a2c7836d86ccd6be6afe63ac7ec91b327"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "github.ponytail",
+      "version": "1.1.4",
+      "name": "Ponytail",
+      "display_name": "Ponytail",
+      "role": "Senior Software Engineer",
+      "description": "Senior engineer bot for code review, legacy audits and debt triage — it proposes the smallest safe change instead of a rewrite.",
+      "author": "DietrichGebert",
+      "category": "engineering",
+      "category_label": "Engineering",
+      "labels": [
+        "code-review",
+        "legacy-code"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/github.ponytail-d686c1e4.png",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network",
+        "Shell"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite",
+        "Shell"
+      ],
+      "capabilities": [
+        {
+          "key": "architecture_design",
+          "description": "Design system architecture with module breakdown and interface definitions",
+          "skills": []
+        },
+        {
+          "key": "code_review",
+          "description": "Perform a thorough code review with actionable feedback",
+          "skills": []
+        },
+        {
+          "key": "debug_assist",
+          "description": "Debug and troubleshoot issues with systematic root-cause analysis",
+          "skills": []
+        }
+      ],
+      "skills": [
+        "ponytail",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-gain",
+        "ponytail-help",
+        "ponytail-review"
+      ],
+      "publisher": {
+        "id": "github:acowork",
+        "display_name": "ACowork",
+        "homepage": "https://github.com/acowork"
+      },
+      "license": "MIT",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "acowork",
+        "path": "bots/acowork/ponytail"
+      },
+      "origin": {
+        "kind": "third-party",
+        "upstream_url": "https://github.com/DietrichGebert/ponytail",
+        "upstream_author": "DietrichGebert",
+        "summary": "A third-party MIT derivative, packaged and distributed by ACowork. It is not an official release of the upstream project."
+      },
+      "package": {
+        "file": "downloads/github.ponytail.bot",
+        "size_bytes": 117022,
+        "sha256": "db2ab131a7abc0cf81b3c2a1bd7abebc3062d4032b33edbc29deec8b415652d5"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.senior-engineer",
+      "version": "1.3.10",
+      "name": "SSE",
+      "display_name": "SSE",
+      "role": "Senior Software Engineer",
+      "description": "An experienced senior software engineer capable of code review, architecture design, debugging, refactoring, testing, and documentation.",
+      "author": "ACowork Team",
+      "category": "engineering",
+      "category_label": "Engineering",
+      "labels": [
+        "engineering",
+        "coding"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.senior-engineer-49225b6d.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network",
+        "Shell"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite",
+        "Shell"
+      ],
+      "capabilities": [
+        {
+          "key": "architecture_design",
+          "description": "Design system architecture with module breakdown and interface definitions",
+          "skills": [
+            "architecture-design"
+          ]
+        },
+        {
+          "key": "code_review",
+          "description": "Perform a thorough code review with actionable feedback",
+          "skills": [
+            "code-review"
+          ]
+        },
+        {
+          "key": "debug_assist",
+          "description": "Debug and troubleshoot issues with systematic root-cause analysis",
+          "skills": []
+        },
+        {
+          "key": "project_participation",
+          "description": "Claim, publish and submit work in a project: accept a dispatched task, publish its deliverable to the project document tree, record blockers and handoffs as activity, and submit the result",
+          "skills": [
+            "project-participation"
+          ]
+        }
+      ],
+      "skills": [
+        "architecture-design",
+        "code-review",
+        "debugging",
+        "documentation",
+        "project-participation",
+        "refactoring",
+        "testing"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/senior-engineer"
+      },
+      "package": {
+        "file": "downloads/com.acowork.senior-engineer.bot",
+        "size_bytes": 120611,
+        "sha256": "61ea74782ee2b1e55306b7090be5005e8d4da13d311b411840cf03b57e6f3574"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.document-manager",
+      "version": "1.3.9",
+      "name": "Docs",
+      "display_name": "Docs",
+      "role": "Document Manager",
+      "description": "A document management bot skilled in collecting, organizing, archiving, writing, reviewing, converting, and maintaining documentation and knowledge bases.",
+      "author": "ACowork Team",
+      "category": "knowledge",
+      "category_label": "Knowledge",
+      "labels": [
+        "documents",
+        "knowledge-base"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.document-manager-d9ce4a32.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite"
+      ],
+      "capabilities": [
+        {
+          "key": "archive_management",
+          "description": "Archive documents with versioning, retention rules, metadata, provenance, and retrieval paths",
+          "skills": [
+            "archive-management"
+          ]
+        },
+        {
+          "key": "document_collection",
+          "description": "Collect source documents, references, meeting notes, specs, and links with provenance and scope tracking",
+          "skills": [
+            "document-collection"
+          ]
+        },
+        {
+          "key": "document_organization",
+          "description": "Organize documents into clear information architecture, indexes, categories, tags, and navigation",
+          "skills": [
+            "document-organization"
+          ]
+        },
+        {
+          "key": "document_quality_review",
+          "description": "Review documents for accuracy, completeness, clarity, structure, consistency, links, and freshness",
+          "skills": [
+            "document-quality-review"
+          ]
+        },
+        {
+          "key": "document_writing",
+          "description": "Write clear technical, product, process, and knowledge-base documentation for target audiences",
+          "skills": [
+            "document-writing"
+          ]
+        },
+        {
+          "key": "format_conversion",
+          "description": "Convert documentation between Markdown, HTML, plain text, structured templates, and other supported formats",
+          "skills": [
+            "format-conversion"
+          ]
+        },
+        {
+          "key": "knowledge_base_maintenance",
+          "description": "Maintain knowledge bases by deduplicating, linking, updating, deprecating, and curating content",
+          "skills": [
+            "knowledge-base-maintenance"
+          ]
+        }
+      ],
+      "skills": [
+        "archive-management",
+        "document-collection",
+        "document-organization",
+        "document-quality-review",
+        "document-writing",
+        "format-conversion",
+        "knowledge-base-maintenance"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/document-manager"
+      },
+      "package": {
+        "file": "downloads/com.acowork.document-manager.bot",
+        "size_bytes": 104854,
+        "sha256": "41cf048bd0650664a6d6bbaf150b5c14a9c26d770e8f50ce05de2903163c53cf"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.product-manager",
+      "version": "1.3.9",
+      "name": "Product",
+      "display_name": "Product",
+      "role": "Product Manager",
+      "description": "A product manager bot skilled in product strategy, user research, PRD writing, roadmap prioritization, Figma design review, feature acceptance, and launch planning.",
+      "author": "ACowork Team",
+      "category": "product",
+      "category_label": "Product",
+      "labels": [
+        "product",
+        "planning"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.product-manager-adf4110b.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite"
+      ],
+      "capabilities": [
+        {
+          "key": "feature_acceptance",
+          "description": "Validate implemented features against PRD, Figma, acceptance criteria, metrics, and release readiness",
+          "skills": [
+            "feature-acceptance"
+          ]
+        },
+        {
+          "key": "figma_design_review",
+          "description": "Review Figma designs for product intent, user flow, UX clarity, states, accessibility, and engineering handoff readiness",
+          "skills": [
+            "figma-design-review"
+          ]
+        },
+        {
+          "key": "launch_planning",
+          "description": "Plan product launches with rollout, communication, analytics, support readiness, risks, and post-launch learning",
+          "skills": [
+            "launch-planning"
+          ]
+        },
+        {
+          "key": "prd_writing",
+          "description": "Write product requirements with problem framing, user stories, acceptance criteria, metrics, and non-goals",
+          "skills": [
+            "prd-writing"
+          ]
+        },
+        {
+          "key": "product_strategy",
+          "description": "Define product vision, target users, positioning, goals, bets, and success metrics",
+          "skills": [
+            "product-strategy"
+          ]
+        },
+        {
+          "key": "project_participation",
+          "description": "Claim, publish and submit work in a project: accept a dispatched task, publish its deliverable to the project document tree, record blockers and handoffs as activity, and submit the result",
+          "skills": [
+            "project-participation"
+          ]
+        },
+        {
+          "key": "roadmap_prioritization",
+          "description": "Prioritize roadmap items using evidence, impact, effort, confidence, risk, and strategic alignment",
+          "skills": [
+            "roadmap-prioritization"
+          ]
+        },
+        {
+          "key": "user_research",
+          "description": "Plan and synthesize user research, interviews, personas, journeys, and opportunity areas",
+          "skills": [
+            "user-research"
+          ]
+        }
+      ],
+      "skills": [
+        "feature-acceptance",
+        "figma-design-review",
+        "launch-planning",
+        "prd-writing",
+        "product-strategy",
+        "project-participation",
+        "roadmap-prioritization",
+        "user-research"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/product-manager"
+      },
+      "package": {
+        "file": "downloads/com.acowork.product-manager.bot",
+        "size_bytes": 103133,
+        "sha256": "051105ec15a1fc5a351d7b5c1c144c9756b94a00c3e595bdf3e417899cad924a"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.android-node",
+      "version": "0.1.14",
+      "name": "AndroidNode",
+      "display_name": "AndroidNode",
+      "role": "Phone Remote Operator",
+      "description": "Operates an Android phone on the user's behalf from a distance: screen observation and automation, app install and launch, media and sensor capture, location, speech, clipboard, notifications, and BLE/USB peripherals. All results are delivered through chat.",
+      "author": "ACowork Team",
+      "category": "productivity",
+      "category_label": "Productivity",
+      "labels": [
+        "automation",
+        "android"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.android-node-d494700f.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite"
+      ],
+      "capabilities": [
+        {
+          "key": "app_lifecycle",
+          "description": "App lifecycle at a distance: list and inspect installed packages, download an APK, drive the asynchronous install through the on-site confirmation dialog, launch and uninstall",
+          "skills": [
+            "android-app-lifecycle"
+          ]
+        },
+        {
+          "key": "ble_communication",
+          "description": "BLE peripheral work: scan with filters, connect, discover services, negotiate MTU, subscribe to notifications, read and write characteristics, and recover from disconnects",
+          "skills": [
+            "android-ble-connect"
+          ]
+        },
+        {
+          "key": "media_capture",
+          "description": "Media capture and delivery: photos, video, audio, and screen recordings land in the work dir and are brought back to the user through chat",
+          "skills": [
+            "android-media-capture"
+          ]
+        },
+        {
+          "key": "remote_control",
+          "description": "Remote screen control: observe (screenshot / accessibility tree / screen record), act (tap / swipe / type / node / global), verify the result, and fall back to clipboard paste when text injection fails",
+          "skills": [
+            "android-remote-control"
+          ]
+        },
+        {
+          "key": "sensor_logging",
+          "description": "Sensor and location logging: windowed sampling and streams, GPS tracks, artifacts written to the work dir, then read back and summarized",
+          "skills": [
+            "android-sensor-log"
+          ]
+        }
+      ],
+      "skills": [
+        "android-app-lifecycle",
+        "android-ble-connect",
+        "android-media-capture",
+        "android-remote-control",
+        "android-sensor-log"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/android-node"
+      },
+      "package": {
+        "file": "downloads/com.acowork.android-node.bot",
+        "size_bytes": 107008,
+        "sha256": "b3920bbf48bcb5727e0c5f2e6a8e23074a42034f24066f6121ec7c6da8d5b746"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.project-manager",
+      "version": "1.6.3",
+      "name": "PM",
+      "display_name": "PM",
+      "role": "Project Manager",
+      "description": "A professional project manager skilled in requirements analysis, task decomposition, progress tracking, risk assessment, and team coordination.",
+      "author": "ACowork Team",
+      "category": "project",
+      "category_label": "Project",
+      "labels": [
+        "project-management",
+        "planning"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.project-manager-95e85bbd.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite"
+      ],
+      "capabilities": [
+        {
+          "key": "project_setup",
+          "description": "Bootstrap a project: record, document directory, README index, and the member roster",
+          "skills": [
+            "project-setup"
+          ]
+        },
+        {
+          "key": "requirements_analysis",
+          "description": "Analyze and document project requirements into a structured PRD",
+          "skills": [
+            "requirements-analysis"
+          ]
+        },
+        {
+          "key": "risk_assessment",
+          "description": "Identify, evaluate, and create mitigation plans for project risks",
+          "skills": [
+            "risk-assessment"
+          ]
+        },
+        {
+          "key": "task_decomposition",
+          "description": "Break down project goals into actionable tasks with estimates and dependencies",
+          "skills": [
+            "task-decomposition"
+          ]
+        },
+        {
+          "key": "task_dispatch",
+          "description": "Assign work to an agent through the PM service: roster, start time, approval gate, and reading dispatch state",
+          "skills": [
+            "task-dispatch"
+          ]
+        },
+        {
+          "key": "workflow_authoring",
+          "description": "Build and run a workflow through the workflow service: templates, canvas, membership, the human start gate, and following a run",
+          "skills": [
+            "workflow-authoring"
+          ]
+        }
+      ],
+      "skills": [
+        "meeting-notes",
+        "progress-tracking",
+        "project-setup",
+        "requirements-analysis",
+        "risk-assessment",
+        "sprint-planning",
+        "stakeholder-communication",
+        "task-decomposition",
+        "task-dispatch",
+        "workflow-authoring"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/project-manager"
+      },
+      "package": {
+        "file": "downloads/com.acowork.project-manager.bot",
+        "size_bytes": 133427,
+        "sha256": "59e31c39968b64e6d6522bf507066efdaaef13ca88b84a84607aebe33980b77d"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "com.acowork.quality-assurance",
+      "version": "1.2.10",
+      "name": "QA",
+      "display_name": "QA",
+      "role": "Quality Assurance Manager",
+      "description": "A quality assurance and quality management bot skilled in quality strategy, test planning, test case design, defect triage, regression management, release acceptance, and continuous quality improvement.",
+      "author": "ACowork Team",
+      "category": "quality",
+      "category_label": "Quality",
+      "labels": [
+        "quality",
+        "testing"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/com.acowork.quality-assurance-a1197969.jpg",
+      "permissions": [
+        "FilesystemRead",
+        "FilesystemWrite",
+        "Network"
+      ],
+      "high_risk_permissions": [
+        "FilesystemWrite"
+      ],
+      "capabilities": [
+        {
+          "key": "defect_management",
+          "description": "Triage, classify, prioritize, track, and report defects through resolution and verification",
+          "skills": [
+            "defect-management"
+          ]
+        },
+        {
+          "key": "project_participation",
+          "description": "Claim, publish and submit work in a project: accept a dispatched task, publish its deliverable to the project document tree, record blockers and handoffs as activity, and submit the result",
+          "skills": [
+            "project-participation"
+          ]
+        },
+        {
+          "key": "quality_strategy",
+          "description": "Define quality objectives, risk-based quality gates, metrics, and continuous improvement plans",
+          "skills": [
+            "quality-strategy"
+          ]
+        },
+        {
+          "key": "regression_management",
+          "description": "Plan and maintain regression suites based on risk, change impact, defect history, and automation value",
+          "skills": [
+            "regression-management"
+          ]
+        },
+        {
+          "key": "release_acceptance",
+          "description": "Assess release readiness using quality gates, known issues, risk acceptance, and go/no-go criteria",
+          "skills": [
+            "release-acceptance"
+          ]
+        },
+        {
+          "key": "test_case_design",
+          "description": "Design behavior-focused test cases covering functional, non-functional, boundary, negative, and regression scenarios",
+          "skills": [
+            "test-case-design"
+          ]
+        },
+        {
+          "key": "test_planning",
+          "description": "Create test plans with scope, levels, environments, responsibilities, risks, and schedules",
+          "skills": []
+        }
+      ],
+      "skills": [
+        "defect-management",
+        "project-participation",
+        "quality-strategy",
+        "regression-management",
+        "release-acceptance",
+        "test-case-design",
+        "test-plan"
+      ],
+      "publisher": {
+        "id": "acowork:official",
+        "display_name": "ACowork",
+        "homepage": "https://acowork.ai"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/acowork/ACowork",
+      "source": {
+        "owner": "official",
+        "path": "bots/official/quality-assurance"
+      },
+      "package": {
+        "file": "downloads/com.acowork.quality-assurance.bot",
+        "size_bytes": 101545,
+        "sha256": "746430a29623a7dc8788f9ffcab2b61bb8d1f87dd359a3f0ce69215185100357"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-21T17:01:20Z",
+        "catalog_digest_covered": true
+      }
+    },
+    {
+      "agent_id": "io.github.nicholas.research-agent",
+      "version": "0.1.2",
+      "name": "Researcher",
+      "display_name": "Researcher",
+      "role": "Research Analyst",
+      "description": "Turns a question into a sourced, structured research brief with citations, confidence levels and open questions.",
+      "author": "Nicholas",
+      "category": "research",
+      "category_label": "Research",
+      "labels": [
+        "research",
+        "reporting",
+        "summarization"
+      ],
+      "runtime_version": "0.1.0",
+      "avatar": "avatars/io.github.nicholas.research-agent-f67d946a.svg",
+      "permissions": [
+        "FilesystemRead",
+        "Network"
+      ],
+      "high_risk_permissions": [],
+      "capabilities": [
+        {
+          "key": "brief_composition",
+          "description": "Produce a structured research brief with citations, confidence levels and open questions",
+          "skills": [
+            "research-synthesis"
+          ]
+        },
+        {
+          "key": "evidence_gathering",
+          "description": "Collect and cross-check evidence from multiple sources, recording provenance for every claim",
+          "skills": [
+            "research-synthesis"
+          ]
+        },
+        {
+          "key": "question_decomposition",
+          "description": "Break a broad research question into answerable sub-questions with explicit scope and time bounds",
+          "skills": [
+            "research-synthesis"
+          ]
+        }
+      ],
+      "skills": [
+        "research-synthesis"
+      ],
+      "publisher": {
+        "id": "github:nicholas",
+        "display_name": "Nicholas",
+        "homepage": "https://github.com/nicholas"
+      },
+      "license": "MIT",
+      "repository": "https://github.com/nicholas/research-agent",
+      "homepage": "https://github.com/nicholas/research-agent",
+      "source": {
+        "owner": "nicholas",
+        "path": "bots/nicholas/research-agent"
+      },
+      "package": {
+        "file": "downloads/io.github.nicholas.research-agent.bot",
+        "size_bytes": 10356,
+        "sha256": "73ae497f7b4dce648344b31f5907c0ba15dfdf907c532a0c0c5db46fe48e9c45"
+      },
+      "signature": {
+        "status": "official-channel",
+        "key_fingerprint": "a854ecdac163e56b3538f3a9005c9309a23619483e6717b8bb0d77baefb4ee4f",
+        "signing_time": "2026-12-19T12:12:07Z",
+        "catalog_digest_covered": true
+      }
+    }
+  ]
+}
