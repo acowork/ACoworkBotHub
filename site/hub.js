@@ -651,5 +651,23 @@
   });
   backdropEl.addEventListener('click', closeDetail);
 
+  /* --- Mobile menu toggle ---
+     The bar is shared with the main site, so the hamburger behaves the same
+     way there: one class on the header, aria-expanded on the button. */
+  var nav = document.querySelector('.nav');
+  var navToggle = document.getElementById('nav-toggle');
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-menu-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('.nav__links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('is-menu-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   boot();
 })();
