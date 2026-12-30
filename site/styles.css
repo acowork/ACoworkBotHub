@@ -145,11 +145,13 @@ code.inline {
   color: var(--text-mute); border-left: 1px solid var(--line-2); padding-left: 10px;
 }
 .nav__links { display: flex; gap: 12px; margin-left: 20px; flex: 1; }
-/* 15px/400 on all three sites, with the same padding as the main site, so
+/* 14px/400 on all three sites, with the same padding as the main site, so
    the first link starts at the same x everywhere and the labels read the
-   same weight. --text-nav is nav-scoped: --text-dim also drives body copy. */
+   same weight. 14px is the mainstream nav norm; at 15px Inter's cap height
+   was 12px against 11px for a system-ui face, which read too big and too
+   bold. --text-nav is nav-scoped: --text-dim also drives body copy. */
 .nav__links a {
-  color: var(--text-nav); font-size: 15px; font-weight: 400;
+  color: var(--text-nav); font-size: 14px; font-weight: 400;
   padding: 8px 12px; border-radius: var(--radius-pill);
   transition: color .2s ease, background .2s ease;
 }
